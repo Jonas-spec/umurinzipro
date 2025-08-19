@@ -12,6 +12,10 @@
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
+        <a href="/businessperson/meetings" class="admin-menu-item">
+            <i class="fa fa-calendar-alt"></i>
+            <span class="admin-label">Meetings</span>
+        </a>
         <a href="/bookings" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>

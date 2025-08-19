@@ -44,4 +44,21 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Get all enrollments for the user.
+     */
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
+    /**
+     * Get all transactions for this client.
+     */
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class, 'client_id'); 
+        // 'client_id' is the foreign key in the transactions table
+    }
 }

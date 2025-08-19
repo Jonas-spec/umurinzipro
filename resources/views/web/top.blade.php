@@ -129,7 +129,7 @@
       <span class="dot" onclick="showSlide(2)"></span>
       <span class="dot" onclick="showSlide(3)"></span>
     </div>
-      <p class="hero-tagline">Manage and Grow your <br> business with ease</p>
+      <p class="hero-tagline">Secure Your Business <br> & Assets</p>
 
       <p class="hero-subtext">
       UMURINZI empowers local entrepreneurs with smart tools to streamline sales, monitor stock, <br> and grow customer loyalty — Designed for small businesses <br> across Africa.

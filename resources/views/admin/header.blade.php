@@ -23,7 +23,6 @@
 
         <button class="umurinzi-icon-button" aria-label="Messages">✉️</button>
 
-        <a href="{{ route('profile.show') }}">
             @auth
                 @if(Auth::user()->profile_image)
                     <img src="{{ asset('storage/profile_images/' . Auth::user()->profile_image) }}" alt="User Avatar" class="umurinzi-avatar-img">

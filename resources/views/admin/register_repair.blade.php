@@ -18,51 +18,6 @@
     .bg-overlay {
       background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
     }
-    #modalBackdrop {
-      background-color: rgba(0,0,0,0.6);
-      position: fixed;
-      inset: 0;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-    }
-    #modalContent {
-      background: white;
-      width: 85vw;
-      max-width: 750px;
-      height: 75vh;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    }
-    #modalHeader {
-      padding: 0.5rem 1rem;
-      border-bottom: 1px solid #ddd;
-      display: flex;
-      justify-content: flex-end;
-      background-color: #f9fafb;
-    }
-    #modalIframe {
-      flex-grow: 1;
-      border: none;
-      width: 100%;
-    }
-    #modalCancelBtn {
-      background-color: #ef4444;
-      color: white;
-      padding: 0.25rem 1rem;
-      font-weight: 500;
-      font-size: 0.75rem;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    #modalCancelBtn:hover {
-      background-color: #b91c1c;
-    }
     .link-button {
       display: inline-flex;
       align-items: center;
@@ -125,32 +80,29 @@
       </div>
 
       <div class="space-y-3 w-full max-w-md" data-aos="fade-right">
-        <a href="{{ url('register_device') }}" id="btnRegister" class="link-button link-button-indigo" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-        <i class="fa-solid fa-shield-alt"></i> Register Device
+        <a href="{{ url('register_device') }}" class="link-button link-button-indigo" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa-solid fa-shield-alt"></i> Register Device
         </a>
 
-        <a href="{{ url('reports') }}" id="" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-        <i class="fa fa-users"></i> Reports
+        <a href="{{ url('reports') }}" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa fa-users"></i> Reports
         </a>
 
-        <a href="{{ url('repair_device') }}" id="btnManage" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-        <i class="fa fa-users"></i> Repair Device
+        <a href="{{ url('repair_device') }}" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa fa-users"></i> Repair Device
         </a>
 
-        <a href="{{ route('admin.register_view_data') }}" id="btnReports" class="link-button link-button-blue-light" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-         <i class="fa fa-bar-chart"></i> Device Owners
+        <a href="{{ route('admin.register_view_data') }}" class="link-button link-button-blue-light" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa fa-bar-chart"></i> Device Owners
         </a>
 
-
-        <a href="{{ route('admin.device') }}" id="btnManage" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-        <i class="fa fa-users"></i> Registered Devices
+        <a href="{{ route('admin.device') }}" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa fa-users"></i> Registered Devices
         </a>
 
-        <a href="{{ route('admin.technicians') }}" id="btnManage" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-        <i class="fa fa-users"></i> Technicians Actions
+        <a href="{{ route('admin.technicians') }}" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <i class="fa fa-users"></i> Technicians Actions
         </a>
-        
-        
       </div>
 
       <div data-aos="fade-up" data-aos-delay="300" class="w-full max-w-md">
@@ -165,56 +117,9 @@
     </div>
   </div>
 
-  <!-- Modal -->
-  <div id="modalBackdrop" class="flex">
-    <div id="modalContent">
-      <div id="modalHeader">
-        <button id="modalCancelBtn">Cancel</button>
-      </div>
-      <iframe id="modalIframe" src=""></iframe>
-    </div>
-  </div>
-
-  <!-- Scripts -->
   <script>
     AOS.init({ duration: 800, once: true });
-
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const modalIframe = document.getElementById('modalIframe');
-    const modalCancelBtn = document.getElementById('modalCancelBtn');
-
-    const urls = {
-      btnRegister: '{{ route("admin.register_device") }}',
-      btnReports: '/reports',
-      btnManage: '/manage-members'
-    };
-
-    function showModal(url) {
-      modalIframe.src = url;
-      modalBackdrop.style.display = 'flex';
-    }
-
-    function hideModal() {
-      modalIframe.src = '';
-      modalBackdrop.style.display = 'none';
-    }
-
-    document.getElementById('btnRegister').addEventListener('click', (e) => {
-      e.preventDefault();
-      showModal(urls.btnRegister);
-    });
-
-   
-
-    document.getElementById('btnManage').addEventListener('click', (e) => {
-      e.preventDefault();
-      showModal(urls.btnManage);
-    });
-
-    modalCancelBtn.addEventListener('click', hideModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) hideModal();
-    });
   </script>
 </body>
 </html>
+@include('admin.footer')

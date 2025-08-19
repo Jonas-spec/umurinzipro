@@ -11,6 +11,15 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+  public function show()
+{
+    $profile = auth()->user();
+    return view('profile.show', compact('profile'));
+}
+
+
+
+
     /**
      * Display the user's profile form.
      */

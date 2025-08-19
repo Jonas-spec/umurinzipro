@@ -76,5 +76,7 @@ class Kernel extends HttpKernel
         'craftsperson' => \App\Http\Middleware\CraftsPersonMiddleware::class,
         'mediator' => \App\Http\Middleware\MediatorMiddleware::class,
         'client' => \App\Http\Middleware\ClientMiddleware::class,
-    ];
+        'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
+
+       ];
 }

@@ -1,135 +1,69 @@
-
+@include('admin.header')
+@include('admin.sidebar')
+@include('admin.connect')
 <!DOCTYPE html>
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Register Client, Device, Technician</title>
-  <meta name="csrf-token" content="{{ csrf_token() }}">
   <style>
-    /* Reset and basic */
-    *, *::before, *::after { box-sizing: border-box; }
+    /* Basic styles, border-bottom only, concise height */
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0; padding: 20px; background: #f5f7fa; color: #333;
+      padding: 20px; background: #f5f7fa; color: #333;
+      margin-top:40px;
       min-height: 100vh;
       display: flex; flex-direction: column; align-items: center;
     }
-
     h2 {
       margin-bottom: 15px;
       color: #222;
     }
-
-    /* Prompt box */
-    .prompt {
-      background: white;
-      max-width: 400px;
-      width: 90vw;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
-      position: relative;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .prompt .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      font-weight: bold;
-      font-size: 22px;
-      color: #666;
-      cursor: pointer;
-      user-select: none;
-    }
-    .prompt p {
-      font-size: 1.1rem;
-      margin: 0 0 20px 0;
-    }
-    .prompt-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-    }
-    .prompt-buttons button {
-      flex: 1;
-      padding: 10px 0;
-      font-size: 1rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      font-weight: 600;
-    }
-    .prompt-buttons button.yes {
-      background-color: #00C853;
-      color: white;
-    }
-    .prompt-buttons button.no {
-      background-color: #6c757d;
-      color: white;
-    }
-    .prompt-buttons button.yes:hover {
-      background-color: #00C853;
-    }
-    .prompt-buttons button.no:hover {
-      background-color: #5a6268;
-    }
-
-    /* Forms */
     form {
       background: white;
       max-width: 600px;
       width: 90vw;
-      padding: 25px;
+      padding: 15px 25px 20px 25px;
       border-radius: 8px;
       box-shadow: 0 2px 10px rgb(0 0 0 / 0.1);
-      display: none;
-      flex-direction: column;
+      margin-bottom: 30px;
     }
-
-    form.active {
-      display: flex;
-    }
-
     form h3 {
       margin-top: 0;
       margin-bottom: 15px;
       color: #00C853;
     }
-
     label {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 15px;
+      display: block;
+      margin-bottom: 10px;
       font-weight: 600;
       font-size: 0.9rem;
       color: #333;
     }
-
     input, select, textarea {
-      margin-top: 5px;
-      padding: 8px 12px;
+      width: 100%;
+      padding: 6px 10px;
       font-size: 1rem;
-      border: 1.5px solid #ced4da;
-      border-radius: 5px;
+      border: none;
+      border-bottom: 2px solid #ced4da;
+      border-radius: 0;
       transition: border-color 0.3s ease;
+      height: 30px;
+      box-sizing: border-box;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #00C853;
-      box-shadow: 0 0 6px #0A1128;
+      border-bottom-color: #00C853;
+      box-shadow: 0 2px 6px #00C853a0;
     }
-
     textarea {
       resize: vertical;
-      min-height: 70px;
-      max-height: 150px;
+      min-height: 40px;
+      max-height: 90px;
     }
-
     button[type="submit"] {
-      align-self: flex-start;
+      margin-top: 15px;
       padding: 10px 25px;
       background-color: #00C853;
       color: white;
@@ -138,426 +72,267 @@
       border-radius: 6px;
       cursor: pointer;
       transition: background-color 0.3s ease;
+      height: 38px;
     }
     button[type="submit"]:hover {
-      background-color: #00C853;
+      background-color: #008f3e;
     }
-
-    .message {
-      margin-top: 15px;
-      font-weight: 700;
-      color: #28a745;
-      font-size: 1.1rem;
-      display: none;
-    }
-
-    /* Validation error styles */
-    .error-messages {
-      margin-top: -10px;
-      margin-bottom: 10px;
+    .error {
       color: #dc3545;
-      font-size: 0.875rem;
-      font-weight: 600;
-      list-style-type: none;
-      padding-left: 0;
+      font-size: 0.85rem;
+      margin-top: 5px;
     }
-    .error-messages li {
-      margin-left: 0;
-    }
-
-    /* Final Thank you */
-    #finalThankYou {
-      font-size: 1.4rem;
-      color: #155724;
+    .success-message {
       background-color: #d4edda;
-      padding: 25px 40px;
-      border-radius: 10px;
       border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 25px;
       max-width: 600px;
       width: 90vw;
       text-align: center;
-      margin-top: 30px;
-      display: none;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 480px) {
-      body {
-        padding: 15px 10px;
-        margin-top:90px;
-      }
-      form {
-        padding: 20px;
-      }
-      .prompt {
-        padding: 15px;
-      }
-      label {
-        font-size: 0.85rem;
-      }
-      button[type="submit"], .prompt-buttons button {
-        font-size: 0.9rem;
-        padding: 10px;
-      }
     }
   </style>
 </head>
 <body>
-<!-- Everything else below remains unchanged from your code -->
-<!-- Keep your HTML body and script intact as you shared it -->
 
 <h2>Data Registration Workflow</h2>
 
-<div id="promptContainer"></div>
+@if(session('success'))
+  <div class="success-message">{{ session('success') }}</div>
+@endif
 
-<!-- CLIENT FORM -->
-<form id="clientForm" novalidate>
-  <h3>Register Client</h3>
-  <label>Name*:
-    <input type="text" name="name" required placeholder="Full name" />
-    <ul class="error-messages" id="client-name-errors"></ul>
-  </label>
-  <label>Phone*:
-    <input type="tel" name="phone" required placeholder="+250 7XXXXXXXX" />
-    <ul class="error-messages" id="client-phone-errors"></ul>
-  </label>
-  <label>Email:
-    <input type="email" name="email" placeholder="email@example.com" />
-    <ul class="error-messages" id="client-email-errors"></ul>
-  </label>
-  <label>Address:
-    <input type="text" name="address" placeholder="Street address" />
-    <ul class="error-messages" id="client-address-errors"></ul>
-  </label>
-  <label>City:
-    <input type="text" name="city" placeholder="City" />
-    <ul class="error-messages" id="client-city-errors"></ul>
-  </label>
-  <label>Country:
-    <input type="text" name="country" value="Rwanda" />
-    <ul class="error-messages" id="client-country-errors"></ul>
-  </label>
-  <label>National ID:
-    <input type="text" name="national_id" placeholder="ID number" />
-    <ul class="error-messages" id="client-national_id-errors"></ul>
-  </label>
-  <label>Gender:
-    <select name="gender">
-      <option value="">Select gender</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Other">Other</option>
-    </select>
-    <ul class="error-messages" id="client-gender-errors"></ul>
-  </label>
-  <label>Date of Birth:
-    <input type="date" name="date_of_birth" />
-    <ul class="error-messages" id="client-date_of_birth-errors"></ul>
-  </label>
-  <label>Notes:
-    <textarea name="notes" placeholder="Additional info"></textarea>
-    <ul class="error-messages" id="client-notes-errors"></ul>
-  </label>
-  <button type="submit">Save Client</button>
-  <div class="message" id="clientSuccess">Client saved successfully!</div>
-</form>
+{{-- Step 1: Client Form --}}
+@if($step === 1)
+  <form method="POST" action="{{ route('clients.store') }}">
+    @csrf
+    <h3>Register Client</h3>
 
-<!-- DEVICE FORM -->
-<form id="deviceForm" novalidate>
-  <h3>Register Device</h3>
-  <input type="hidden" name="client_id" id="deviceClientId" />
-  <label>Brand*:
-    <input type="text" name="brand" required placeholder="Brand" />
-    <ul class="error-messages" id="device-brand-errors"></ul>
-  </label>
-  <label>Model*:
-    <input type="text" name="model" required placeholder="Model" />
-    <ul class="error-messages" id="device-model-errors"></ul>
-  </label>
-  <label>Serial Number*:
-    <input type="text" name="serial_number" required placeholder="Serial Number" />
-    <ul class="error-messages" id="device-serial_number-errors"></ul>
-  </label>
-  <label>IMEI 1:
-    <input type="text" name="imei_1" placeholder="IMEI 1" />
-    <ul class="error-messages" id="device-imei_1-errors"></ul>
-  </label>
-  <label>IMEI 2:
-    <input type="text" name="imei_2" placeholder="IMEI 2" />
-    <ul class="error-messages" id="device-imei_2-errors"></ul>
-  </label>
-  <label>IMEI 3 / MAC / Plate:
-    <input type="text" name="imei_3_or_mac_or_plate" placeholder="IMEI 3 / MAC / Plate" />
-    <ul class="error-messages" id="device-imei_3_or_mac_or_plate-errors"></ul>
-  </label>
-  <label>Type:
-    <input type="text" name="type" placeholder="Device type" />
-    <ul class="error-messages" id="device-type-errors"></ul>
-  </label>
-  <label>Operating System:
-    <input type="text" name="os" placeholder="OS" />
-    <ul class="error-messages" id="device-os-errors"></ul>
-  </label>
-  <label>Status:
-    <select name="status">
-      <option value="active" selected>Active</option>
-      <option value="inactive">Inactive</option>
-      <option value="under_repair">Under Repair</option>
-      <option value="lost">Lost</option>
-      <option value="stolen">Stolen</option>
-      <option value="repair_approved">Repair Approved</option>
-    </select>
-    <ul class="error-messages" id="device-status-errors"></ul>
-  </label>
-  <label>Purchase Date:
-    <input type="date" name="purchase_date" />
-    <ul class="error-messages" id="device-purchase_date-errors"></ul>
-  </label>
-  <label>Warranty Expiry:
-    <input type="date" name="warranty_expiry" />
-    <ul class="error-messages" id="device-warranty_expiry-errors"></ul>
-  </label>
-  <label>Location:
-    <input type="text" name="location" placeholder="Location" />
-    <ul class="error-messages" id="device-location-errors"></ul>
-  </label>
-  <label>Notes:
-    <textarea name="notes" placeholder="Additional info"></textarea>
-    <ul class="error-messages" id="device-notes-errors"></ul>
-  </label>
-  <button type="submit">Save Device</button>
-  <div class="message" id="deviceSuccess">Device saved successfully!</div>
-</form>
+    <label>Name*:
+      <input type="text" name="name" value="{{ old('name') }}" required />
+      @error('name') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-<!-- TECHNICIAN FORM -->
-<form id="technicianForm" novalidate>
-  <h3>Register Technician</h3>
-  <input type="hidden" name="device_id" id="techDeviceId" />
-  <label>Name*:
-    <input type="text" name="name" required placeholder="Technician full name" />
-    <ul class="error-messages" id="tech-name-errors"></ul>
-  </label>
-  <label>Email:
-    <input type="email" name="email" placeholder="email@example.com" />
-    <ul class="error-messages" id="tech-email-errors"></ul>
-  </label>
-  <label>Phone:
-    <input type="tel" name="phone" placeholder="+250 7XXXXXXXX" />
-    <ul class="error-messages" id="tech-phone-errors"></ul>
-  </label>
-  <label>Expertise*:
-    <input type="text" name="expertise" required placeholder="e.g., Hardware, Software" />
-    <ul class="error-messages" id="tech-expertise-errors"></ul>
-  </label>
-  <label>Years of Experience:
-    <input type="number" min="0" name="experience_years" placeholder="Number of years" />
-    <ul class="error-messages" id="tech-experience_years-errors"></ul>
-  </label>
-  <label>Certifications:
-    <input type="text" name="certifications" placeholder="Certifications" />
-    <ul class="error-messages" id="tech-certifications-errors"></ul>
-  </label>
-  <label>Status:
-    <select name="status">
-      <option value="active" selected>Active</option>
-      <option value="inactive">Inactive</option>
-      <option value="on_leave">On Leave</option>
-    </select>
-    <ul class="error-messages" id="tech-status-errors"></ul>
-  </label>
-  <label>Location:
-    <input type="text" name="location" placeholder="Location" />
-    <ul class="error-messages" id="tech-location-errors"></ul>
-  </label>
-  <label>Notes:
-    <textarea name="notes" placeholder="Additional info"></textarea>
-    <ul class="error-messages" id="tech-notes-errors"></ul>
-  </label>
-  <label>Registered On:
-    <input type="date" name="registered_on" />
-    <ul class="error-messages" id="tech-registered_on-errors"></ul>
-  </label>
-  <label>Received By:
-    <input type="text" name="received_by" placeholder="Who received the technician" />
-    <ul class="error-messages" id="tech-received_by-errors"></ul>
-  </label>
-  <label>Position:
-    <input type="text" name="position" placeholder="Position" />
-    <ul class="error-messages" id="tech-position-errors"></ul>
-  </label>
-  <button type="submit">Save Technician</button>
-  <div class="message" id="techSuccess">Technician saved successfully!</div>
-</form>
+    <label>Phone*:
+      <input type="tel" name="phone" value="{{ old('phone') }}" required />
+      @error('phone') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-<div id="finalThankYou">Thank you! All data processing completed.</div>
+    <label>Email:
+      <input type="email" name="email" value="{{ old('email') }}" />
+      @error('email') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-<script>
-  const promptContainer = document.getElementById('promptContainer');
+    <label>Address:
+      <input type="text" name="address" value="{{ old('address') }}" />
+      @error('address') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  const forms = {
-    client: document.getElementById('clientForm'),
-    device: document.getElementById('deviceForm'),
-    technician: document.getElementById('technicianForm'),
-  };
+    <label>City:
+      <input type="text" name="city" value="{{ old('city') }}" />
+      @error('city') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  const successMsgs = {
-    client: document.getElementById('clientSuccess'),
-    device: document.getElementById('deviceSuccess'),
-    technician: document.getElementById('techSuccess'),
-  };
+    <label>Country:
+      <input type="text" name="country" value="{{ old('country', 'Rwanda') }}" />
+      @error('country') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  const finalThankYou = document.getElementById('finalThankYou');
-  let currentStep = 0;
-  let clientId = null;
-  let deviceId = null;
+    <label>National ID:
+      <input type="text" name="national_id" value="{{ old('national_id') }}" />
+      @error('national_id') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  const steps = [
-    {name: 'client', label: 'client'},
-    {name: 'device', label: 'device'},
-    {name: 'technician', label: 'technician'}
-  ];
+    <label>Gender:
+      <select name="gender">
+        <option value="" @if(old('gender') === '') selected @endif>Select gender</option>
+        <option value="Male" @if(old('gender') === 'Male') selected @endif>Male</option>
+        <option value="Female" @if(old('gender') === 'Female') selected @endif>Female</option>
+        <option value="Other" @if(old('gender') === 'Other') selected @endif>Other</option>
+      </select>
+      @error('gender') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function createPrompt(label) {
-    return `
-      <div class="prompt" id="promptBox">
-        <span class="close-btn" id="closePrompt">&times;</span>
-        <p>Do you want to record <b>${label}</b> data?</p>
-        <div class="prompt-buttons">
-          <button class="yes" id="yesBtn">Yes</button>
-          <button class="no" id="noBtn">No</button>
-        </div>
-      </div>
-    `;
-  }
+    <label>Date of Birth:
+      <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" />
+      @error('date_of_birth') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function showPrompt() {
-    if (currentStep >= steps.length) {
-      promptContainer.innerHTML = '';
-      hideAllForms();
-      finalThankYou.style.display = 'block';
-      return;
-    }
+    <label>Notes:
+      <textarea name="notes">{{ old('notes') }}</textarea>
+      @error('notes') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-    const step = steps[currentStep];
-    promptContainer.innerHTML = createPrompt(step.label);
+    <button type="submit">Save Client</button>
+  </form>
+@endif
 
-    document.getElementById('yesBtn').onclick = () => {
-      promptContainer.innerHTML = '';
-      showForm(step.name);
-    };
+{{-- Step 2: Device Form --}}
+@if($step === 2)
+  <form method="POST" action="{{ route('devices.store') }}">
+    @csrf
+    <input type="hidden" name="client_id" value="{{ $client_id }}" />
 
-    document.getElementById('noBtn').onclick = skipStep;
-    document.getElementById('closePrompt').onclick = skipStep;
-  }
+    <h3>Register Device</h3>
 
-  function showForm(name) {
-    hideAllForms();
-    const form = forms[name];
+    <label>Brand*:
+      <input type="text" name="brand" value="{{ old('brand') }}" required />
+      @error('brand') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-    if (name === 'device' && clientId) {
-      form.querySelector('#deviceClientId').value = clientId;
-    }
-    if (name === 'technician' && deviceId) {
-      form.querySelector('#techDeviceId').value = deviceId;
-    }
+    <label>Model*:
+      <input type="text" name="model" value="{{ old('model') }}" required />
+      @error('model') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-    form.classList.add('active');
-  }
+    <label>Serial Number*:
+      <input type="text" name="serial_number" value="{{ old('serial_number') }}" required />
+      @error('serial_number') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function hideAllForms() {
-    Object.values(forms).forEach(f => {
-      f.classList.remove('active');
-      successMsgs.client.style.display = 'none';
-      successMsgs.device.style.display = 'none';
-      successMsgs.technician.style.display = 'none';
-      clearFormErrors(f);
-    });
-    finalThankYou.style.display = 'none';
-  }
+    <label>IMEI 1:
+      <input type="text" name="imei_1" value="{{ old('imei_1') }}" />
+      @error('imei_1') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function skipStep() {
-    currentStep++;
-    hideAllForms();
-    showPrompt();
-  }
+    <label>IMEI 2:
+      <input type="text" name="imei_2" value="{{ old('imei_2') }}" />
+      @error('imei_2') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function clearFormErrors(form) {
-    form.querySelectorAll('.error-messages').forEach(ul => {
-      ul.innerHTML = '';
-    });
-  }
+    <label>IMEI 3 / MAC / Plate:
+      <input type="text" name="imei_3_or_mac_or_plate" value="{{ old('imei_3_or_mac_or_plate') }}" />
+      @error('imei_3_or_mac_or_plate') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function showFormErrors(form, errors) {
-    for (const [field, messages] of Object.entries(errors)) {
-      const errorList = form.querySelector(`#${form.id}-${field.replace(/[\[\]]+/g, '-')}-errors`);
-      if (errorList) {
-        errorList.innerHTML = '';
-        messages.forEach(msg => {
-          const li = document.createElement('li');
-          li.textContent = msg;
-          errorList.appendChild(li);
-        });
-      }
-    }
-  }
+    <label>Type:
+      <input type="text" name="type" value="{{ old('type') }}" />
+      @error('type') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function getRouteForForm(name) {
-    switch(name) {
-      case 'client': return '/clients';
-      case 'device': return '/devices';
-      case 'technician': return '/technicians';
-      default: return '/';
-    }
-  }
+    <label>Operating System:
+      <input type="text" name="os" value="{{ old('os') }}" />
+      @error('os') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  function handleSubmit(formName, formElement, successCallback) {
-    formElement.addEventListener('submit', function(e) {
-      e.preventDefault();
-      clearFormErrors(formElement);
-      const formData = new FormData(formElement);
-      const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    <label>Status:
+      <select name="status">
+        <option value="active" @if(old('status') === 'active') selected @endif>Active</option>
+        <option value="inactive" @if(old('status') === 'inactive') selected @endif>Inactive</option>
+        <option value="under_repair" @if(old('status') === 'under_repair') selected @endif>Under Repair</option>
+        <option value="lost" @if(old('status') === 'lost') selected @endif>Lost</option>
+        <option value="stolen" @if(old('status') === 'stolen') selected @endif>Stolen</option>
+        <option value="repair_approved" @if(old('status') === 'repair_approved') selected @endif>Repair Approved</option>
+      </select>
+      @error('status') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-      fetch(getRouteForForm(formName), {
-        method: 'POST',
-        headers: {
-          'X-CSRF-TOKEN': csrfToken
-        },
-        body: formData
-      })
-      .then(res => res.json())
-      .then(data => {
-        if(data.success){
-          successMsgs[formName].style.display = 'block';
+    <label>Purchase Date:
+      <input type="date" name="purchase_date" value="{{ old('purchase_date') }}" />
+      @error('purchase_date') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-          if (formName === 'client') clientId = data.client_id;
-          if (formName === 'device') deviceId = data.device_id;
+    <label>Warranty Expiry:
+      <input type="date" name="warranty_expiry" value="{{ old('warranty_expiry') }}" />
+      @error('warranty_expiry') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-          setTimeout(() => {
-            formElement.classList.remove('active');
-            successMsgs[formName].style.display = 'none';
-            currentStep++;
-            showPrompt();
-          }, 1500);
+    <label>Location:
+      <input type="text" name="location" value="{{ old('location') }}" />
+      @error('location') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-          if (typeof successCallback === 'function') successCallback(data);
-        } else if(data.errors) {
-          showFormErrors(formElement, data.errors);
-        } else {
-          alert(`Error saving ${formName} data.`);
-        }
-      }).catch(() => alert('Network error, please try again.'));
-    });
-  }
+    <label>Notes:
+      <textarea name="notes">{{ old('notes') }}</textarea>
+      @error('notes') <div class="error">{{ $message }}</div> @enderror
+    </label>
 
-  // Attach submit handlers
-  handleSubmit('client', forms.client);
-  handleSubmit('device', forms.device);
-  handleSubmit('technician', forms.technician);
+    <button type="submit">Save Device</button>
+  </form>
+@endif
 
-  // Start first prompt
-  showPrompt();
-</script>
+{{-- Step 3: Technician Form --}}
+@if($step === 3)
+  <form method="POST" action="{{ route('technicians.store') }}">
+    @csrf
+    <input type="hidden" name="device_id" value="{{ $device_id }}" />
 
+    <h3>Register Technician</h3>
+
+    <label>Name*:
+      <input type="text" name="name" value="{{ old('name') }}" required />
+      @error('name') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Email:
+      <input type="email" name="email" value="{{ old('email') }}" />
+      @error('email') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Phone:
+      <input type="tel" name="phone" value="{{ old('phone') }}" />
+      @error('phone') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Expertise*:
+      <input type="text" name="expertise" value="{{ old('expertise') }}" required />
+      @error('expertise') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Years of Experience:
+      <input type="number" min="0" name="experience_years" value="{{ old('experience_years') }}" />
+      @error('experience_years') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Certifications:
+      <input type="text" name="certifications" value="{{ old('certifications') }}" />
+      @error('certifications') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Status:
+      <select name="status">
+        <option value="active" @if(old('status') === 'active') selected @endif>Active</option>
+        <option value="inactive" @if(old('status') === 'inactive') selected @endif>Inactive</option>
+        <option value="on_leave" @if(old('status') === 'on_leave') selected @endif>On Leave</option>
+      </select>
+      @error('status') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Location:
+      <input type="text" name="location" value="{{ old('location') }}" />
+      @error('location') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Notes:
+      <textarea name="notes">{{ old('notes') }}</textarea>
+      @error('notes') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Registered On:
+      <input type="date" name="registered_on" value="{{ old('registered_on') }}" />
+      @error('registered_on') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Received By:
+      <input type="text" name="received_by" value="{{ old('received_by') }}" />
+      @error('received_by') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <label>Position:
+      <input type="text" name="position" value="{{ old('position') }}" />
+      @error('position') <div class="error">{{ $message }}</div> @enderror
+    </label>
+
+    <button type="submit">Save Technician</button>
+  </form>
+@endif
+
+{{-- Final thank you message --}}
+@if($step === 4)
+  <div class="success-message">Thank you! All data processing completed.</div>
+@endif
 
 </body>
 </html>
+@include('admin.footer')

@@ -5,7 +5,7 @@
 
 <aside class="admin-sidebar" id="adminSidebar">
     <nav class="admin-menu">
-        <a href="{{ route('dashboard') }}" class="admin-menu-item active">
+        <a href="{{ url('admin/index') }}" class="admin-menu-item active">
         <i class="fa fa-dashboard"></i>
         <span class="admin-label">Dashboard</span>
        </a>
@@ -17,53 +17,67 @@
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="/clients" class="admin-menu-item">
-            <i class="fa fa-user"></i>
-            <span class="admin-label">Clients</span>
-        </a>
         <a href="/meetings" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
-        <a href="/stock" class="admin-menu-item">
+
+        <a href="/create_updates" class="admin-menu-item">
+             <i class="fa fa-cloud-upload-alt"></i>
+            <span class="admin-label">Manage Updates (Web)</span>
+        </a>
+
+        <a href="/create_team" class="admin-menu-item">
+          <i class="fa fa-user-cog"></i>
+            <span class="admin-label">Manage Team (Web)</span>
+        </a>
+
+        <a href="/create_products" class="admin-menu-item">
+            <i class="fa fa-box"></i>        
+            <span class="admin-label">Manage Products (Web)</span>
+        </a>
+
+        <a href="{{ route('admin.stock') }}" class="admin-menu-item">
             <i class="fa fa-boxes"></i>
             <span class="admin-label">Stock Management</span>
         </a>
-        <a href="/transactions" class="admin-menu-item">
+        <a href="{{ url('admin/invoices_payments') }}" class="admin-menu-item">
             <i class="fa fa-file-invoice-dollar"></i>
-            <span class="admin-label">Invoices & Transactions</span>
+            <span class="admin-label">Invoices & payments</span>
         </a>
         <a href="/bookings" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>
-        <a href="/learning" class="admin-menu-item">
+        <a href="{{ url('admin/learning') }}" class="admin-menu-item">
             <i class="fa fa-graduation-cap"></i>
             <span class="admin-label">Online Learning</span>
         </a>
-        <a href="/notifications" class="admin-menu-item">
+        <a href="{{ url('/notifications_sms') }}" class="admin-menu-item">
             <i class="fa fa-bell"></i>
             <span class="admin-label">Notifications / SMS</span>
         </a>
-        <a href="/connections" class="admin-menu-item">
+        <a href="{{ url('/admin/connections') }}" class="admin-menu-item">
             <i class="fa fa-network-wired"></i>
             <span class="admin-label">Connections</span>
         </a>        
-        <a href="/roles" class="admin-menu-item">
+        <a href="{{ url('admin/roles_permissions') }}" class="admin-menu-item">
             <i class="fa fa-user-shield"></i>
             <span class="admin-label">Admin Roles & Permissions</span>
         </a>
-        <a href="/settings" class="admin-menu-item">
-            <i class="fa fa-cogs"></i>
-            <span class="admin-label">System Settings</span>
-        </a>
+        
         <a href="/reports" class="admin-menu-item">
             <i class="fa fa-trophy"></i>
             <span class="admin-label">Reports & Analytics</span>
         </a>
-        <a href="/feedback" class="admin-menu-item">
+        <a href="{{url('/admin/feedback')}}" class="admin-menu-item">
             <i class="fa fa-comments"></i>
             <span class="admin-label">User Feedback</span>
+        </a>
+
+        <a href="{{url('/admin/settings')}}" class="admin-menu-item">
+            <i class="fa fa-cogs"></i>
+            <span class="admin-label">System Settings</span>
         </a>
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">

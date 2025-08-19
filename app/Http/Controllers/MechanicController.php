@@ -9,4 +9,9 @@ class MechanicController extends Controller
     {
         return view('mechanic.index'); 
     }
+
+     public function dashboard()
+    {
+        return view('mechanic.index'); // create this Blade file
+    }
 }

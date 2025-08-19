@@ -74,7 +74,7 @@
 
     .option-title {
       font-weight: bold;
-      font-size: 30px;
+      font-size: 1.2rem;
       color: #0A1128;
     }
 
@@ -106,7 +106,7 @@
 <body>
 
 <div class="header">
-  UMURINZI
+  IVARA
 </div>
 
 <div class="container">
@@ -114,77 +114,43 @@
   <div class="subtitle">Select your membership type</div>
 
   <form id="businessForm">
-    <div class="option" onclick="selectOption(this)" data-value="BusinessPerson">
-      <div class="icon">💼</div>
-      <div class="option-info">
-        <div class="option-title">BusinessPerson</div>
-        <div class="option-desc">Entrepreneurs, Freelancers</div>
-      </div>
-    </div>
+    @php
+      $options = [
+        'BusinessPerson' => ['icon' => '💼', 'desc' => 'Entrepreneurs, Freelancers'],
+        'Technician'     => ['icon' => '🔧', 'desc' => 'Electronics, Repair Services'],
+        'Mechanic'       => ['icon' => '🚗', 'desc' => 'Auto repair, Garage Services'],
+        'Tailor'         => ['icon' => '🧵', 'desc' => 'Clothing & Alterations'],
+        'Craftsperson'   => ['icon' => '🎨', 'desc' => 'Woodwork, Handicrafts'],
+        'Mediator'       => ['icon' => '🤝', 'desc' => 'Negotiation, Conflict Resolution'],
+        'Client'         => ['icon' => '👤', 'desc' => 'Customer looking for services'],
+      ];
+    @endphp
 
-    <div class="option" onclick="selectOption(this)" data-value="Technician">
-      <div class="icon">🔧</div>
-      <div class="option-info">
-        <div class="option-title">Technician</div>
-        <div class="option-desc">Electronics, Repair Services</div>
+    @foreach($options as $key => $val)
+      <div class="option" onclick="selectOption(this)" data-value="{{ $key }}">
+        <div class="icon">{{ $val['icon'] }}</div>
+        <div class="option-info">
+          <div class="option-title">{{ $key }}</div>
+          <div class="option-desc">{{ $val['desc'] }}</div>
+        </div>
       </div>
-    </div>
-
-    <div class="option" onclick="selectOption(this)" data-value="Mechanic">
-      <div class="icon">🚗</div>
-      <div class="option-info">
-        <div class="option-title">Mechanician</div>
-        <div class="option-desc">Auto repair, Garage Services</div>
-      </div>
-    </div>
-
-    <div class="option" onclick="selectOption(this)" data-value="Tailor">
-      <div class="icon">🧵</div>
-      <div class="option-info">
-        <div class="option-title">Tailor</div>
-        <div class="option-desc">Clothing & Alterations</div>
-      </div>
-    </div>
-
-    <div class="option" onclick="selectOption(this)" data-value="Craftsperson">
-      <div class="icon">🎨</div>
-      <div class="option-info">
-        <div class="option-title">Craftsperson</div>
-        <div class="option-desc">Woodwork, Handicrafts</div>
-      </div>
-    </div>
-
-    <div class="option" onclick="selectOption(this)" data-value="Mediator">
-      <div class="icon">🤝</div>
-      <div class="option-info">
-        <div class="option-title">Mediator</div>
-        <div class="option-desc">Negotiation, Conflict Resolution</div>
-      </div>
-    </div>
-
-    <div class="option" onclick="selectOption(this)" data-value="Client">
-      <div class="icon">👤</div>
-      <div class="option-info">
-        <div class="option-title">Client</div>
-        <div class="option-desc">Customer looking for services</div>
-      </div>
-    </div>
+    @endforeach
 
     <input type="hidden" name="business_type" id="businessType">
-
     <button type="submit" class="submit-btn">Continue</button>
   </form>
 </div>
 
 <script>
+  // Map each type to the correct route
   const routeMap = {
     'BusinessPerson': "{{ route('business.index') }}",
-    'Technician': "{{ route('technician.index') }}",
-    'Mechanic': "{{ route('mechanic.index') }}",
-    'Tailor': "{{ route('tailor.index') }}",
-    'Craftsperson': "{{ route('craftperson.index') }}",
-    'Mediator': "{{ route('mediator.index') }}",
-    'Client': "{{ route('client.index') }}"
+    'Technician': "{{ route('technician.dashboard') }}",
+    'Mechanic': "{{ route('mechanic.dashboard') }}",
+    'Tailor': "{{ route('tailor.dashboard') }}",
+    'Craftsperson': "{{ route('craftsperson.dashboard') }}",
+    'Mediator': "{{ route('mediator.dashboard') }}",
+    'Client': "{{ route('client.dashboard') }}"
   };
 
   function selectOption(element) {
@@ -193,7 +159,7 @@
     document.getElementById('businessType').value = element.getAttribute('data-value');
   }
 
-  document.getElementById('businessForm').addEventListener('submit', function (e) {
+  document.getElementById('businessForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const selected = document.getElementById('businessType').value;
     if (selected && routeMap[selected]) {
@@ -206,4 +172,5 @@
 
 </body>
 </html>
+
 @include('layouts.footer')

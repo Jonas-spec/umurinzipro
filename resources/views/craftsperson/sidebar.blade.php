@@ -20,7 +20,7 @@
             <span class="admin-label">Clients</span>
         </a>
 
-        <a href="/meetings" class="admin-menu-item">
+        <a href="/craftsperson/meetings" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>

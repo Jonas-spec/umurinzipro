@@ -13,16 +13,29 @@ class AuthenticatedSessionController extends Controller
 {
     /**
      * Show the login form.
+     * Redirect logged-in users to their respective dashboards.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
-        return view('auth.login');
+        // Redirect logged-in users based on role
+        if (auth()->check()) {
+            $role = strtolower(auth()->user()->role);
+            return match ($role) {
+                'admin' => redirect()->route('admin.dashboard'),
+                'manager' => redirect()->route('manager.dashboard'),
+                'supervisor' => redirect()->route('supervisor.dashboard'),
+                default => redirect()->route('register2'),
+            };
+        }
+
+        // Show login form for guests
+        return view('auth.login'); // points to resources/views/auth/login.blade.php
     }
 
     /**
      * Optional alias for showing login.
      */
-    public function showLogin(): View
+    public function showLogin(): View|RedirectResponse
     {
         return $this->create();
     }
@@ -53,7 +66,7 @@ class AuthenticatedSessionController extends Controller
             'craftsperson'  => redirect()->route('craftsperson.dashboard'),
             'mediator'      => redirect()->route('mediator.dashboard'),
             'client'        => redirect()->route('client.dashboard'),
-            default         => redirect()->route('dashboard'),
+            default         => redirect()->route('register2'), // all other roles go to auth.register2
         };
     }
 

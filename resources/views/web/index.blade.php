@@ -1,8 +1,4 @@
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,10 +44,10 @@
    @include('web.why')
    @include('web.connect')
    @include('web.modules')
+   @include('web.contact')
    @include('web.try')
    @include('web.chatboot')
    @include('layouts.footer')
-
 
     <!-- Scroll to Top Button -->
     <button id="scrollToTopBtn" title="Go to top">↑</button>

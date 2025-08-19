@@ -160,7 +160,7 @@
             <p>
               Keep track of your stock levels, monitor sales in real-time, and set up automatic reordering to ensure you never run out of essential items.
             </p>
-            <button class="biz-start-button">Get started →</button>
+            
           </div>
           <div class="biz-image">
             <img src="{{asset('images/reparts.png')}}" alt="Dashboard" />
@@ -176,7 +176,6 @@
             <p>
               Record sales, manage invoices, and access transaction history to stay on top of your financials.
             </p>
-            <button class="biz-start-button">Get started →</button>
           </div>
           <div class="biz-image">
             <img src="{{asset('images/banner.jpeg')}}" alt="Transactions" />
@@ -192,7 +191,6 @@
             <p>
               Use analytics and reports to make informed decisions and scale your business strategically.
             </p>
-            <button class="biz-start-button">Get started →</button>
           </div>
           <div class="biz-image">
             <img src="{{asset('images/show.png')}}" alt="Growth" />

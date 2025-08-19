@@ -7,7 +7,7 @@
     <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;">
 
       <!-- Box 1 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           🛡️
         </div>
@@ -18,7 +18,7 @@
       </div>
 
       <!-- Box 2 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           📍
         </div>
@@ -29,7 +29,7 @@
       </div>
 
       <!-- Box 3 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           🤝
         </div>
@@ -40,7 +40,7 @@
       </div>
 
       <!-- Box 4 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           🌍
         </div>
@@ -51,7 +51,7 @@
       </div>
 
       <!-- Box 5 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           <i class="fa fa-chart-bar"></i>
         </div>
@@ -62,7 +62,7 @@
       </div>
 
       <!-- Box 6 -->
-      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left;">
+      <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
           ⚙️
         </div>

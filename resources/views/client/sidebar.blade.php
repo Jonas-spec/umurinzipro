@@ -13,7 +13,7 @@
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="/meetings" class="admin-menu-item">
+       <a href="/client/meetings" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>

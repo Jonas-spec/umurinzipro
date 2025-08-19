@@ -1,3 +1,4 @@
+@extends('layouts.app')
 <style>
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -83,9 +84,9 @@
 
 <div class="section">
   <div class="label">Stay Connected</div>
-  <div class="heading">Why UMURINZI comes?</div>
+  <div class="heading">Why IVARA comes?</div>
   <div class="content" id="evuba-text">
-    UMURINZI saves you invaluable time streamlining processes that once took days into just minutes. Even first-time users can navigate the system effortlessly, enabling your team to focus on what truly matters: delivering exceptional service and growing your business.
+    IVARA saves you invaluable time streamlining processes that once took days into just minutes. Even first-time users can navigate the system effortlessly, enabling your team to focus on what truly matters: delivering exceptional service and growing your business.
   </div>
 
   <div class="controls">
@@ -98,13 +99,13 @@
   const content = document.getElementById("evuba-text");
 
   const textSlides = [
-  `UMURINZI’s mission is to empower communities by providing reliable, fast, and secure access to essential digital services. We simplify processes and improve everyday efficiency for all users.`,
+  `IVARA’s mission is to empower communities by providing reliable, fast, and secure access to essential digital services. We simplify processes and improve everyday efficiency for all users.`,
 
   `Our vision is to become the leading platform for digital trust and transformation in Africa—supporting growth, collaboration, and empowerment through technology everyone can access.`,
 
-  `We uphold core values of transparency, innovation, and service. At UMURINZI, we believe in putting people first, building trust, and continuously improving to meet real-world needs.`,
+  `We uphold core values of transparency, innovation, and service. At IVARA, we believe in putting people first, building trust, and continuously improving to meet real-world needs.`,
 
-  `Through every feature, UMURINZI reflects our commitment to accessibility, data protection, and user-centered design—ensuring a secure and dependable experience at every step.`
+  `Through every feature, IVARA reflects our commitment to accessibility, data protection, and user-centered design—ensuring a secure and dependable experience at every step.`
    ];
 
   let currentIndex = 0;

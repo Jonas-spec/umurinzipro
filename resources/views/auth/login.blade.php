@@ -173,7 +173,7 @@
 
         .login-right {
             flex: 1;
-            background-image: url('{{asset('images/banner.jpeg')}}');
+            background-image: url('{{asset('images/register.jpeg')}}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;

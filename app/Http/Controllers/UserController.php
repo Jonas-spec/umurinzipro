@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
+
 class UserController extends Controller
 {
     /**
@@ -14,13 +15,13 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::paginate(10);
-        $roles = Role::all(); // Pass roles to view
+        $users = User::with('roles')->paginate(10);
+        $roles = Role::all();
         return view('admin.users', compact('users', 'roles'));
     }
 
     /**
-     * Optional method to list users (reuse index).
+     * Optional: Alias to index()
      */
     public function users()
     {
@@ -28,41 +29,69 @@ class UserController extends Controller
     }
 
     /**
-     * Toggle the user's active/inactive status.
+     * Create and store a new user.
      */
-    public function toggleStatus(User $user)
+    public function store(Request $request)
     {
-        $user->status = $user->status === 'active' ? 'inactive' : 'active';
-        $user->save();
+        $request->validate([
+            'name'          => 'required|string|max:255',
+            'username'      => 'required|string|max:255|unique:users,username',
+            'phone'         => 'required|string|max:20',
+            'country_code'  => 'nullable|string|max:10',
+            'email'         => 'required|email|unique:users,email',
+            'password'      => 'required|string|min:6|confirmed',
+            'roles'         => 'nullable|array',
+            'roles.*'       => 'exists:roles,name',
+        ]);
 
-        return redirect()->back()->with('success', 'User status updated successfully.');
+        $user = User::create([
+            'name'         => $request->name,
+            'username'     => $request->username,
+            'phone'        => $request->phone,
+            'country_code' => $request->country_code,
+            'email'        => $request->email,
+            'password'     => Hash::make($request->password),
+        ]);
+
+        if ($request->filled('roles')) {
+            $user->syncRoles($request->roles); // assign multiple roles by name
+        }
+
+        return redirect()->route('admin.users.index')->with('success', 'User added successfully.');
     }
 
     /**
-     * Update user information.
+     * Update existing user.
      */
     public function update(Request $request, User $user)
     {
         $request->validate([
-            'name' => 'required',
-            'username' => 'required',
-            'phone' => 'required',
-            'country_code' => 'nullable',
-            'email' => 'required|email',
-            'password' => 'nullable|min:6',
+            'name'          => 'required',
+            'username'      => 'required|unique:users,username,' . $user->id,
+            'phone'         => 'required',
+            'country_code'  => 'nullable',
+            'email'         => 'required|email|unique:users,email,' . $user->id,
+            'password'      => 'nullable|min:6',
+            'roles'         => 'nullable|array',
+            'roles.*'       => 'exists:roles,name',
         ]);
 
-        $user->name = $request->name;
-        $user->username = $request->username;
-        $user->phone = $request->phone;
-        $user->country_code = $request->country_code;
-        $user->email = $request->email;
+        $user->update([
+            'name'         => $request->name,
+            'username'     => $request->username,
+            'phone'        => $request->phone,
+            'country_code' => $request->country_code,
+            'email'        => $request->email,
+        ]);
 
-        if ($request->password) {
+        if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
+            $user->save();
         }
 
-        $user->save();
+        if ($request->filled('roles')) {
+            $user->syncRoles($request->roles); // update user roles
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'User updated successfully.');
     }
@@ -77,7 +106,18 @@ class UserController extends Controller
     }
 
     /**
-     * Change the role of a user.
+     * Toggle active/inactive status.
+     */
+    public function toggleStatus(User $user)
+    {
+        $user->status = $user->status === 'active' ? 'inactive' : 'active';
+        $user->save();
+
+        return redirect()->back()->with('success', 'User status updated successfully.');
+    }
+
+    /**
+     * Change user role by name (overwrites existing roles).
      */
     public function changeRole(Request $request, User $user)
     {
@@ -91,39 +131,41 @@ class UserController extends Controller
     }
 
     /**
-     * Store a newly created user.
+     * Assign multiple roles by ID (optional use of role IDs).
      */
-    public function store(Request $request)
+    public function assignRolesById(Request $request, $userId)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:users,username',
-            'phone' => 'required|string|max:20',
-            'country_code' => 'nullable|string|max:10',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6|confirmed',  // Ensure you have a password_confirmation input in your form
+            'role_ids'   => 'required|array',
+            'role_ids.*' => 'exists:roles,id',
         ]);
 
-        $user = new User();
-        $user->name = $request->name;
-        $user->username = $request->username;
-        $user->phone = $request->phone;
-        $user->country_code = $request->country_code;
-        $user->email = $request->email;
-        $user->password = Hash::make($request->password);
+        $user = User::findOrFail($userId);
+        $user->roles()->sync($request->role_ids);
 
-        $user->save();
-
-        return redirect()->route('admin.users.index')->with('success', 'User added successfully.');
+        return back()->with('success', 'Roles assigned by ID successfully.');
     }
 
-        public function user()
-    {
-        $rows = request('rows', 10); // Default to 10 if not provided in the query
-        $users = \App\Models\User::paginate($rows); // Use pagination instead of all()
+    /**
+     * Paginated user fetcher.
+     */
+   
 
-        return view('admin.users', compact('users'));
+    public function user()
+    {
+        $users = User::paginate(10);
+        $roles = Role::all(); // fetch roles
+
+        return view('admin.users', compact('users', 'roles'));
     }
     
+  
+
+// ...
+public function feedbackForm()
+{
+    $roles = Role::pluck('name')->toArray();
+    return view('manager.feedback', compact('roles'));
+}
 
 }

@@ -13,7 +13,7 @@
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
-        <a href="/meetings" class="admin-menu-item">
+        <a href="/supervisor/meetings" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>

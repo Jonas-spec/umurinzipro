@@ -1,51 +1,57 @@
-<footer class="footer">
-  <div class="footer-column">
-    <h3>UMURINZI</h3>
+<footer class="umur-footer">
+  <div class="umur-footer-column">
+    <h3>IVARA</h3>
     <p>Subscribe</p>
     <p>Get 10% off your first order</p>
-    <form>
-      <input type="email" placeholder="Enter your email" />
-      <button>&gt;</button>
+    @if(session('success'))
+      <p style="color: #b6e56d;">{{ session('success') }}</p>
+    @endif
+    <form action="{{ route('subscribe') }}" method="POST">
+      @csrf
+      <input type="email" name="email" placeholder="Enter your email" required />
+      <button type="submit" id="sub">&gt;</button>
     </form>
   </div>
 
-  <div class="footer-column">
+  <div class="umur-footer-column">
     <h3>Support</h3>
     <p>Rwanda, Kigali,<br>Remera</p>
-    <p>umurinzi@gmail.com</p>
-    <p>+250 777 777 777</p>
+    <p>info@ivara.rw</p>
+    <p>+250 788 446 936</p>
   </div>
 
-  <div class="footer-column">
+  <div class="umur-footer-column">
     <h3>Account</h3>
-    <a href="#">My Account</a>
-    <a href="#">Login / Register</a>
+    <a href="{{ route('register') }}">Login / Register</a>
     <a href="#">Cart</a>
     <a href="#">Wishlist</a>
     <a href="#">Shop</a>
   </div>
 
-  <div class="footer-column">
+  <div class="umur-footer-column">
     <h3>Quick Link</h3>
-    <a href="#">Privacy Policy</a>
-    <a href="#">Terms Of Use</a>
-    <a href="#">FAQ</a>
-    <a href="#">Contact</a>
+    <a href="{{url('privacy_policy')}}" id="privacyPolicyLink">Privacy Policy</a>
+    <a href="{{ url('terms') }}" id="termsOfUseLink">Terms Of Use</a>
+    <a href="https://whatsapp.com/channel/0029Vb71aae5K3zPRP2rw63F" target="_blank" rel="noopener noreferrer">Follow us on Whatsapp</a>
+    <a href="{{ url('quick-access') }}">Quick Access</a>
   </div>
 
-  <div class="footer-column download-app">
+  <div class="umur-footer-column umur-download-app">
     <h3>Download App</h3>
     <p>Save $3 with App New User Only</p>    
-    <div class="footer-icons">
+    <div class="umur-footer-icons">
       <a href="#"><i class="fab fa-facebook-f"></i></a>
       <a href="#"><i class="fab fa-twitter"></i></a>
       <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-telegram"></i></a>
       <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
     </div>
   </div>
 </footer>
 
-<div class="footer-bottom">
+<div class="umur-footer-bottom">
   © Copyright UMURINZI 2022. All rights reserved
 </div>
 
@@ -53,7 +59,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
-  .footer {
+  .umur-footer {
     background:#2A2A2A;
     color: #fff;
     padding: 40px 20px;
@@ -64,18 +70,18 @@
     margin-top:30px;
   }
 
-  .footer-column {
+  .umur-footer-column {
     flex: 1 1 180px;
     margin: 10px;
   }
 
-  .footer h3 {
+  .umur-footer h3 {
     font-size: 16px;
     margin-bottom: 10px;
   }
 
-  .footer p,
-  .footer a {
+  .umur-footer p,
+  .umur-footer a {
     font-size: 14px;
     color: #ccc;
     text-decoration: none;
@@ -83,14 +89,14 @@
     margin-bottom: 8px;
   }
 
-  .footer input[type="email"] {
+  .umur-footer input[type="email"] {
     padding: 8px;
     width: 70%;
     border: none;
     border-radius: 2px;
   }
 
-  .footer button {
+  .umur-footer #sub{
     padding: 8px 12px;
     background: transparent;
     border: 1px solid #fff;
@@ -98,19 +104,19 @@
     cursor: pointer;
   }
 
-  .download-app img {
+  .umur-download-app img {
     width: 110px;
     margin-bottom: 8px;
     display: block;
   }
 
-  .footer-icons {
+  .umur-footer-icons {
     display: flex;
     gap: 10px;
     margin-top: 10px;
   }
 
-  .footer-icons a {
+  .umur-footer-icons a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -123,11 +129,11 @@
     transition: background 0.3s;
   }
 
-  .footer-icons a:hover {
-    background-color:rgb(255, 182, 0);
+  .umur-footer-icons a:hover {
+    background-color: rgb(255, 182, 0);
   }
 
-  .footer-bottom {
+  .umur-footer-bottom {
     text-align: center;
     font-size: 12px;
     color: #888;
@@ -136,16 +142,16 @@
   }
 
   @media (max-width: 768px) {
-    .footer {
+    .umur-footer {
       flex-direction: column;
       align-items: flex-start;
     }
 
-    .download-app img {
+    .umur-download-app img {
       width: 90px;
     }
 
-    .footer-icons {
+    .umur-footer-icons {
       margin-bottom: 20px;
     }
   }

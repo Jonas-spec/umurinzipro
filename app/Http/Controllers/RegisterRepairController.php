@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 
 class RegisterRepairController extends Controller
 {
+    // Display paginated list of repairs with status counts
     public function index()
     {
         $repairs = RegisterRepair::paginate(10);
@@ -26,11 +27,13 @@ class RegisterRepairController extends Controller
         ));
     }
 
+    // Show form to create a new repair
     public function create()
     {
         return view('admin.register_device');
     }
 
+    // Store new repair in database
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -57,16 +60,19 @@ class RegisterRepairController extends Controller
         return redirect()->route('admin.register_repair')->with('success', 'Repair registered successfully.');
     }
 
+    // Show details of a specific repair
     public function show(RegisterRepair $register_repair)
     {
         return view('admin.register_repair_show', compact('register_repair'));
     }
 
+    // Show form to edit an existing repair
     public function edit(RegisterRepair $register_repair)
     {
         return view('admin.register_repair_edit', compact('register_repair'));
     }
 
+    // Update a repair entry
     public function update(Request $request, RegisterRepair $register_repair)
     {
         $validated = $request->validate([
@@ -93,6 +99,7 @@ class RegisterRepairController extends Controller
         return redirect()->route('admin.register_repair')->with('success', 'Repair updated successfully.');
     }
 
+    // Delete a repair entry
     public function destroy(RegisterRepair $register_repair)
     {
         $register_repair->delete();
@@ -100,6 +107,7 @@ class RegisterRepairController extends Controller
         return redirect()->route('admin.register_repair')->with('success', 'Repair deleted successfully.');
     }
 
+    // Update the repair status (pending, completed, in progress)
     public function changeStatus(Request $request, $id)
     {
         $request->validate([
@@ -113,11 +121,7 @@ class RegisterRepairController extends Controller
         return redirect()->back()->with('success', 'Repair status updated successfully.');
     }
 
-    public function showRegisterDevice()
-    {
-        return view('admin.register_device');
-    }
-
+    // Show data needed for registration views: clients, devices, technicians
     public function showRegisterViewData()
     {
         $clients = Client::all();
@@ -127,11 +131,14 @@ class RegisterRepairController extends Controller
         return view('admin.register_view_data', compact('clients', 'devices', 'technicians'));
     }
 
-    public function registerViewData()
-    {
-        $repairs = RegisterRepair::with(['client', 'device', 'technician'])->get();
-        $clients = Client::all();
+    public function registerDevice()
+{
+    // Default step is 1 (or whatever your logic is)
+    $step = 1;
 
-        return view('manager.view_data', compact('repairs', 'clients'));
-    }
+    return view('admin.register_device', compact('step'));
+}
+
+    
+
 }

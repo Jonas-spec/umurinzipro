@@ -7,32 +7,49 @@ use App\Models\Client;
 
 class ClientController extends Controller
 {
-    // Show client form or list view
+    // Show client registration form (optional, if you want a separate page)
     public function index()
     {
-        return view('client.index');
+        return view('client.index'); // Create this view if needed, or remove this method if unused
     }
 
-    // Handle form submission and save client data, then return JSON response
+        public function dashboard()
+    {
+        $client = auth()->user(); // get logged-in client
+
+        // Optional: fetch client-related data if needed
+        $transactions = $client->transactions()->orderBy('created_at', 'desc')->get();
+
+        return view('client.index', compact('client', 'transactions'));
+    }
+
+
+
+    // Handle form submission and save client data, then redirect to step 2
     public function store(Request $request)
     {
-        $request->validate([
-            'name'         => 'required|string|max:255',
-            'phone'        => 'required|string|max:255',
-            'email'        => 'nullable|email|max:255',
-            'address'      => 'nullable|string|max:255',
-            'city'         => 'nullable|string|max:255',
-            'country'      => 'nullable|string|max:255',
-            'national_id'  => 'nullable|string|max:255',
-            'gender'       => 'nullable|in:Male,Female,Other',
-            'date_of_birth'=> 'nullable|date',
-            'notes'        => 'nullable|string',
+        // Validate incoming request
+        $validated = $request->validate([
+            'name'          => 'required|string|max:255',
+            'phone'         => 'required|string|max:25',
+            'email'         => 'nullable|email|max:255',
+            'address'       => 'nullable|string|max:255',
+            'city'          => 'nullable|string|max:100',
+            'country'       => 'nullable|string|max:100',
+            'national_id'   => 'nullable|string|max:100',
+            'gender'        => 'nullable|in:Male,Female,Other',
+            'date_of_birth' => 'nullable|date',
+            'notes'         => 'nullable|string|max:500',
         ]);
 
-        $client = Client::create($request->only([
-            'name', 'phone', 'email', 'address', 'city', 'country', 'national_id', 'gender', 'date_of_birth', 'notes'
-        ]));
+        // Create client record in database
+        $client = Client::create($validated);
 
-        return response()->json(['success' => true, 'client_id' => $client->id]);
+        // Save client ID in session for use in next step (device registration)
+        session(['client_id' => $client->id]);
+
+        // Redirect to step 2 with success message
+        return redirect()->route('register.step', ['step' => 2])
+                         ->with('success', 'Client saved successfully! Now register Device.');
     }
 }

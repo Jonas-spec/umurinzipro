@@ -20,6 +20,11 @@
             <span class="admin-label">Bookings & Services</span>
         </a>
 
+         <a href="/tailor/meetings" class="admin-menu-item">
+            <i class="fa fa-calendar-alt"></i>
+            <span class="admin-label">Meetings</span>
+        </a>
+
         <a href="/stock" class="admin-menu-item">
             <i class="fa fa-boxes"></i>
             <span class="admin-label">Stock Management</span>

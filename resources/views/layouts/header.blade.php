@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UMURINZI</title>
+  <title>IVARA</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -53,7 +53,8 @@
       text-decoration: none;
       color: #ccc;
       font-size: 14px;
-      padding-bottom: 5px;
+      padding: 8px 12px; /* increased padding for better click area */
+      border-radius: 4px; /* subtle rounding for better UX */
       transition: 0.2s;
     }
 
@@ -65,6 +66,7 @@
     nav a:hover {
       border-bottom: 2px solid white;
       color: orange;
+      background-color: rgba(255, 165, 0, 0.1); /* subtle highlight on hover */
     }
 
     .auth-links {
@@ -119,17 +121,16 @@
 
 <header>
   <div class="logo" id="logo-text">
-    <img src="{{asset('images/umurinzi.png')}}" alt="UMURINZI Logo">
-    UMURINZI
+    <img src="{{asset('images/logo.jpg')}}" alt="IVARA Logo">
+    IVARA
   </div>
 
   <nav>
-    <a href="#" class="active" data-i18n="nav_watch">Watch Guide</a>
-    <a href="#" data-i18n="nav_about">About</a>
-    <a href="#" data-i18n="nav_support">Support</a>
-    <a href="#" data-i18n="nav_support">Products</a>
-    <a href="#" data-i18n="nav_support">Team</a>
-    <a href="#" data-i18n="nav_support">Contacts</a>
+    <a href="{{ url('index') }}" class="active" data-i18n="nav_watch">Watch Guide</a>
+    <a href="{{ url('aboutus') }}" data-i18n="nav_about">About</a>
+    <a href="{{ url('products') }}" data-i18n="nav_support">Products</a>
+    <a href="{{ url('team') }}" data-i18n="nav_support">Team</a>
+    <a href="{{ url('support') }}" data-i18n="nav_support">Contacts</a>
   </nav>
 
   <div class="auth-links">
@@ -150,46 +151,46 @@
 <script>
   const translations = {
     en: {
-      logo: "UMURINZI",
+      logo: "IVARA",
       nav_watch: "Watch Guide",
       nav_about: "About",
       nav_support: "Support",
       signup: "Sign Up",
       login: "Login",
-      welcome: "Welcome to UMURINZI",
+      welcome: "Welcome to IVARA",
       description: "Find the best local services in your area fast and reliably.",
       search_placeholder: "What are you looking for?"
     },
     rw: {
-      logo: "UMURINZI",
+      logo: "IVARA",
       nav_watch: "Reba Ubuyobozi",
       nav_about: "Ibyerekeye",
       nav_support: "Inkunga",
       signup: "Iyandikishe",
       login: "Injira",
-      welcome: "Ikaze kuri UMURINZI",
+      welcome: "Ikaze kuri IVARA",
       description: "Shakisha serivisi zizewe hafi yawe vuba.",
       search_placeholder: "Urimo gushakisha iki?"
     },
     sw: {
-      logo: "UMURINZI",
+      logo: "IVARA",
       nav_watch: "Mwongozo wa Kutazama",
       nav_about: "Kuhusu",
       nav_support: "Usaidizi",
       signup: "Jisajili",
       login: "Ingia",
-      welcome: "Karibu UMURINZI",
+      welcome: "Karibu IVARA",
       description: "Tafuta huduma bora karibu nawe kwa haraka na kwa uhakika.",
       search_placeholder: "Unatafuta nini?"
     },
     fr: {
-      logo: "UMURINZI",
+      logo: "IVARA",
       nav_watch: "Guide Vidéo",
       nav_about: "À propos",
       nav_support: "Support",
       signup: "S'inscrire",
       login: "Connexion",
-      welcome: "Bienvenue sur UMURINZI",
+      welcome: "Bienvenue sur IVARA",
       description: "Trouvez les meilleurs services locaux rapidement et sûrement.",
       search_placeholder: "Que cherchez-vous?"
     }
@@ -214,7 +215,10 @@
 
     document.getElementById('logo-text').childNodes[1].textContent = translations[lang].logo;
   }
+
+  
 </script>
+
 
 </body>
 </html>

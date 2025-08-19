@@ -8,8 +8,8 @@
       Experience secure, efficient<br> community protection with <br> UMURINZI!
     </h2>
 
-    <a href="#get-started" style="background: #ffb700; color: #000; text-decoration: none; font-weight: bold; padding: 0.75rem 2rem; border-radius: 999px; display: inline-block; transition: background 0.3s;">
-      TRY UMURINZI NOW! &rarr;
+    <a href="{{ route('register') }}" style="background: #ffb700; color: #000; text-decoration: none; font-weight: bold; padding: 0.75rem 2rem; border-radius: 999px; display: inline-block; transition: background 0.3s;">
+      Be Part Of Us Now! &rarr;
     </a>
   </div>
 </section>

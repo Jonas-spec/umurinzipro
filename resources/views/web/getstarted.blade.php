@@ -91,8 +91,9 @@
   <div class="floating-cta-wrapper">
     <section class="cta-buttons-section">
       <div class="cta-buttons">
-        <button class="btn-primary" onclick="handleGetStarted()">Get Started <span>→</span></button>
-        <button class="btn-outline" onclick="handleBookDemo()">Book a Service <span>→</span></button>
+        <button class="btn-primary" onclick="window.location.href='{{ route('register') }}'">Get Started <span>→</span></button>
+
+       <button class="btn-outline" onclick="handleBookDemo()">Quick Access <span>→</span></button>
       </div>
     </section>
   </div>
@@ -105,6 +106,10 @@
     function handleBookDemo() {
       window.location.href = '/book-demo'; // Update as needed
     }
+
+    function handleBookDemo() {
+    window.location.href = "{{ route('quick.access') }}";
+}
   </script>
 
 </body>

@@ -22,8 +22,8 @@
       <img src="{{asset('images/itel.png')}}" alt="MTN MoMo" style="height: 40px; object-fit: contain;" />
     </div>
 
-    <a href="#" style="display: inline-block; background-color: #ffb700; color: #071839; padding: 0.75rem 1.5rem; border-radius: 2rem; font-weight: bold; text-decoration: none; transition: background 0.3s;">
-      Get Started for Free →
+    <a href="{{ route('web.updates') }}" style="display: inline-block; background-color: #ffb700; color: #071839; padding: 0.75rem 1.5rem; border-radius: 2rem; font-weight: bold; text-decoration: none; transition: background 0.3s;">
+      Get Coming Updates →
     </a>
   </div>
 </section>

@@ -35,21 +35,21 @@
       margin-right: 0.4rem;
     }
     .link-button-indigo {
-      background-color: #28150aff;
+      background-color: #4f46e5;
       color: white;
     }
     .link-button-indigo:hover {
       background-color: #FFB700;
     }
     .link-button-blue-light {
-      background-color: #bfdbfe;
-      color: #1e40af;
+      background-color: #4f46e5;
+      color: white;
     }
     .link-button-blue-light:hover {
       background-color: #FFB700;
     }
     .link-button-green {
-      background-color: #22c55e;
+      background-color: #4f46e5;
       color: white;
     }
     .link-button-green:hover {

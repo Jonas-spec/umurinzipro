@@ -1,7 +1,12 @@
 @include('admin.header')
 @include('admin.sidebar')
 @include('admin.connect')
-@include('admin.fruits')
+
+use as:@php
+$companyLogo = $companyLogo ?? asset('images/company_logo.png');
+$companyName = $companyName ?? 'IVARA';
+@endphp
+
 
 <!DOCTYPE html>
 <html>
@@ -9,60 +14,61 @@
 <meta charset="UTF-8">
 <title>Dashboard Report</title>
 <style>
-    .reports-container {width:80%; margin-left:240px;margin-top:80px; padding:20px; font-family:Arial,sans-serif;}
-    .kpi-cards {display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:30px;}
-    .card {background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center;}
-    .card h2 {font-size:22px; margin:0; color:#333;}
-    .card p {font-size:16px; margin-top:10px; color:#777;}
-    .section {margin-bottom:40px;}
-    table {width:100%; border-collapse:collapse; margin-top:15px;}
-    th,td {border:1px solid #ddd; padding:12px; text-align:left;}
-    th {background:#f4f4f4;}
-    .actions button {background:crimson; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;}
-    .actions button:hover {background:darkred;}
-    .chart-container {margin-top:30px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
-    #exportPdfBtn,#exportReportBtn {margin-top:15px; padding:10px 20px; color:white; border:none; border-radius:8px; cursor:pointer;}
-    #exportPdfBtn {background:#2196F3;}
-    #exportReportBtn {background:#4CAF50;}
-    #filterControls {margin-bottom:20px;}
-    #filterControls select, #filterControls input {padding:6px 12px; margin-right:10px; border-radius:6px; border:1px solid #ccc;}
+.reports-container {width:80%; margin-left:240px; margin-top:80px; padding:20px; font-family:Arial,sans-serif;}
+.kpi-cards {display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:30px;}
+.card {background:#f0f4f8; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center; border:1px solid #ddd;}
+.card h2 {font-size:22px; margin:0; color:#333;}
+.card p {font-size:16px; margin-top:10px; color:#555;}
+.section {margin-bottom:40px;}
+table {width:100%; border-collapse:collapse; margin-top:15px; background:#fff;}
+th,td {border:1px solid #ddd; padding:12px; text-align:left;}
+th {background:#4f46e5; color:#fff; position:sticky; top:0; z-index:2;}
+tr:nth-child(even){background:#f9f9f9;}
+.actions button {background:crimson; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;}
+.actions button:hover {background:darkred;}
+.chart-container {margin-top:30px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+#exportPdfBtn,#exportReportBtn {margin-top:15px; padding:10px 20px; color:white; border:none; border-radius:8px; cursor:pointer;}
+#exportPdfBtn {background:#4f46e5;}
+#exportReportBtn {background:#4CAF50;}
+#filterControls {margin-bottom:20px;}
+#filterControls select, #filterControls input {padding:6px 12px; margin-right:10px; border-radius:6px; border:1px solid #ccc;}
 </style>
 </head>
 <body>
 
 @php
-    $deviceCost = 50;
-    $subscriptionCostRate = 0.3;
-    $defaultInventoryCost = 20;
+$deviceCost = 50;
+$subscriptionCostRate = 0.3;
+$defaultInventoryCost = 20;
 
-    $devicesCount = $devices->count();
-    $devicesCost = $devicesCount * $deviceCost;
-    $deviceRevenuePerUnit = $totalSales ? ($totalRevenue / $totalSales) : 0;
-    $deviceRevenue = $deviceRevenuePerUnit * $devicesCount;
-    $deviceProfit = $deviceRevenue - $devicesCost;
+$devicesCount = $devices->count();
+$devicesCost = $devicesCount * $deviceCost;
+$deviceRevenuePerUnit = $totalSales ? ($totalRevenue / $totalSales) : 0;
+$deviceRevenue = $deviceRevenuePerUnit * $devicesCount;
+$deviceProfit = $deviceRevenue - $devicesCost;
 
-    $subscriptionsRevenue = 0;
-    $subscriptionsCost = 0;
-    foreach($subscriptions as $sub) {
-        $price = $sub->price ?? 0;
-        $subscriptionsRevenue += $price;
-        $subscriptionsCost += $price * $subscriptionCostRate;
-    }
-    $subscriptionProfit = $subscriptionsRevenue - $subscriptionsCost;
+$subscriptionsRevenue = 0;
+$subscriptionsCost = 0;
+foreach($subscriptions as $sub) {
+    $price = $sub->price ?? 0;
+    $subscriptionsRevenue += $price;
+    $subscriptionsCost += $price * $subscriptionCostRate;
+}
+$subscriptionProfit = $subscriptionsRevenue - $subscriptionsCost;
 
-    $inventoryRevenue = 0;
-    $inventoryCost = 0;
-    foreach($inventory as $item) {
-        $unitCost = $item->cost ?? $defaultInventoryCost;
-        $inventoryCost += $item->quantity * $unitCost;
-        $itemPrice = $item->price ?? $unitCost * 1.5;
-        $inventoryRevenue += $item->quantity * $itemPrice;
-    }
-    $inventoryProfit = $inventoryRevenue - $inventoryCost;
+$inventoryRevenue = 0;
+$inventoryCost = 0;
+foreach($inventory as $item) {
+    $unitCost = $item->cost ?? $defaultInventoryCost;
+    $inventoryCost += $item->quantity * $unitCost;
+    $itemPrice = $item->price ?? $unitCost * 1.5;
+    $inventoryRevenue += $item->quantity * $itemPrice;
+}
+$inventoryProfit = $inventoryRevenue - $inventoryCost;
 
-    $totalCosts = $devicesCost + $subscriptionsCost + $inventoryCost;
-    $totalProfits = $deviceProfit + $subscriptionProfit + $inventoryProfit;
-    $totalLosses = max($totalCosts - $totalRevenue, 0);
+$totalCosts = $devicesCost + $subscriptionsCost + $inventoryCost;
+$totalProfits = $deviceProfit + $subscriptionProfit + $inventoryProfit;
+$totalLosses = max($totalCosts - $totalRevenue, 0);
 @endphp
 
 <div class="reports-container">
@@ -190,7 +196,7 @@ const stackedChart = new Chart(stackedCanvas, {
         labels:['Devices','Subscriptions','Inventory'],
         datasets:[
             {label:'Cost', data:[{{ $devicesCost }}, {{ $subscriptionsCost }}, {{ $inventoryCost }}], backgroundColor:['#E53935','#8E24AA','#FF5722']},
-            {label:'Profit', data:[{{ $deviceProfit }}, {{ $subscriptionProfit }}, {{ $inventoryProfit }}], backgroundColor:['#4CAF50','#2196F3','#FFC107']}
+            {label:'Profit', data:[{{ $deviceProfit }}, {{ $subscriptionProfit }}, {{ $inventoryProfit }}], backgroundColor:['#4CAF50','#4f46e5','#FFC107']}
         ]
     },
     options:{responsive:true, plugins:{legend:{position:'top'}}, scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}
@@ -200,7 +206,7 @@ const pieChart = new Chart(pieCanvas, {
     type:'pie',
     data:{
         labels:['Devices','Subscriptions','Inventory'],
-        datasets:[{data:[{{ $deviceRevenue }}, {{ $subscriptionsRevenue }}, {{ $inventoryRevenue }}], backgroundColor:['#4CAF50','#2196F3','#FFC107']}]
+        datasets:[{data:[{{ $deviceRevenue }}, {{ $subscriptionsRevenue }}, {{ $inventoryRevenue }}], backgroundColor:['#4CAF50','#4f46e5','#FFC107']}]
     },
     options:{
         responsive:true,
@@ -250,7 +256,6 @@ function filterTables() {
             row.style.display = text.includes(query)? '' : 'none';
         });
     });
-    // Optionally, recalc KPIs & charts here using filtered rows
 }
 
 searchBox.addEventListener('input', filterTables);
@@ -276,32 +281,45 @@ document.getElementById('exportReportBtn').addEventListener('click', function(){
     document.body.removeChild(link);
 });
 
-// --- Multi-page PDF Export ---
+// --- PDF Export with page numbers, repeated headers, polished colors ---
 document.getElementById('exportPdfBtn').addEventListener('click', async function(){
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF('p','pt','a4');
     const pdfWidth = pdf.internal.pageSize.getWidth();
     const pdfHeight = pdf.internal.pageSize.getHeight();
-    const sections = document.querySelectorAll('.reports-container > div, .chart-container');
-    let currentHeight = 20;
+    const pageMargin = 20;
+    let currentHeight = pageMargin;
 
+    // Clone container to hide buttons
+    const cloneContainer = document.querySelector('.reports-container').cloneNode(true);
+    cloneContainer.querySelectorAll('#exportPdfBtn,#exportReportBtn').forEach(el=>el.remove());
+    document.body.appendChild(cloneContainer);
+
+    const sections = Array.from(cloneContainer.children);
     for(let i=0;i<sections.length;i++){
         const section = sections[i];
-        const canvas = await html2canvas(section, { scale:2 });
+        const canvas = await html2canvas(section,{scale:2, backgroundColor:'#ffffff'});
         const imgData = canvas.toDataURL('image/png');
         const imgProps = pdf.getImageProperties(imgData);
-        const imgWidth = pdfWidth - 40;
+        const imgWidth = pdfWidth - 2*pageMargin;
         const imgHeight = (imgProps.height * imgWidth) / imgProps.width;
 
-        if(currentHeight + imgHeight > pdfHeight){
+        if(currentHeight + imgHeight > pdfHeight - pageMargin){
             pdf.addPage();
-            currentHeight = 20;
+            currentHeight = pageMargin;
         }
 
-        pdf.addImage(imgData,'PNG',20,currentHeight,imgWidth,imgHeight);
-        currentHeight += imgHeight + 20;
+        pdf.addImage(imgData,'PNG',pageMargin,currentHeight,imgWidth,imgHeight);
+
+        // Add page number at bottom
+        const pageNumber = pdf.getCurrentPageInfo().pageNumber;
+        pdf.setFontSize(10);
+        pdf.text(`Page ${pageNumber}`, pdfWidth - 50, pdfHeight - 10);
+
+        currentHeight += imgHeight + 15;
     }
 
+    document.body.removeChild(cloneContainer);
     pdf.save('dashboard_report.pdf');
 });
 </script>

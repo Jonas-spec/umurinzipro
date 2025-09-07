@@ -32,4 +32,9 @@ class LearningController extends Controller
 
         return view('admin.learning', compact('products', 'clients'));
     }
+
+    public function eLearning()  
+    {
+        return view('manager.e-learning'); 
+    }
 }

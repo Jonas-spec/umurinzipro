@@ -23,4 +23,7 @@ class Device extends Model
     {
         return $this->belongsTo(Technician::class, 'assigned_technician_id');
     }
+    public function repairs() {
+    return $this->hasMany(Repair::class);
+    }
 }

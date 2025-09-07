@@ -9,7 +9,7 @@
       <!-- Box 1 -->
       <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
-          🛡️
+          <i class="fa fa-shield-alt"></i>
         </div>
         <h4 style="margin-bottom: 0.5rem; color:#071839;">Focused on Community Protection</h4>
         <p style="font-size: 0.9rem; color: #333;">
@@ -20,7 +20,7 @@
       <!-- Box 2 -->
       <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
-          📍
+          <i class="fa fa-map-marker"></i>
         </div>
         <h4 style="margin-bottom: 0.5rem; color:#071839;">Real-Time Tracking</h4>
         <p style="font-size: 0.9rem; color: #333;">
@@ -31,7 +31,7 @@
       <!-- Box 3 -->
       <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
-          🤝
+          <i class="fa fa-briefcase"></i>
         </div>
         <h4 style="margin-bottom: 0.5rem; color:#071839;">Strong Partnerships</h4>
         <p style="font-size: 0.9rem; color: #333;">
@@ -42,7 +42,7 @@
       <!-- Box 4 -->
       <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
-          🌍
+          <i class="fa fa-globe-africa"></i>
         </div>
         <h4 style="margin-bottom: 0.5rem; color:#071839;">Designed for Africa</h4>
         <p style="font-size: 0.9rem; color: #333;">
@@ -64,7 +64,7 @@
       <!-- Box 6 -->
       <div style="background:white; padding: 1.5rem; border-radius: 1rem; flex: 1 1 300px; max-width: 360px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-align: left; margin-bottom: 1.5rem;">
         <div style="background:#28a745; width: 36px; height: 36px; border-radius: 50%; color:#fff; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.75rem;">
-          ⚙️
+          <i class="fa fa-hand-pointer"></i>
         </div>
         <h4 style="margin-bottom: 0.5rem; color:#071839;">Easy to Use</h4>
         <p style="font-size: 0.9rem; color: #333;">

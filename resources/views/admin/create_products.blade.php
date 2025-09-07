@@ -17,7 +17,7 @@
   h1 {
     text-align: center;
     font-size: 2rem;
-    color: #071839;
+    color: #4f46e5;
     margin-bottom: 20px;
   }
   .product-form {
@@ -46,12 +46,12 @@
   }
   .product-form input:focus,
   .product-form textarea:focus {
-    border-bottom-color: #ff9800;
+    border-bottom-color: #4f46e5;
   }
   .product-form button {
     padding: 10px 18px;
-    background: linear-gradient(135deg, #ff9800, #ffb74d);
-    color: #071839;
+    background: linear-gradient(135deg, #4f46e5, #ffb74d);
+    color: #4f46e5;
     border: none;
     border-radius: 8px;
     font-weight: bold;
@@ -60,8 +60,8 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
   .product-form button:hover {
-    background: linear-gradient(135deg, #071839, #0d2557);
-    color: #ff9800;
+    background: linear-gradient(135deg, #4f46e5, #0d2557);
+    color: #4f46e5;
   }
   table {
     width: 100%;
@@ -78,7 +78,7 @@
     vertical-align: middle;
   }
   th {
-    background: #071839;
+    background: #4f46e5;
     color: #fff;
     font-weight: bold;
     font-size: 0.8rem;
@@ -87,7 +87,7 @@
     background: #f4f4f4;
   }
   tr:hover {
-    background: #ff9800;
+    background: #4f46e5;
     color: #fff;
   }
   .actions {
@@ -106,38 +106,38 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
   .actions .edit {
-    background: #071839;
+    background: #4f46e5;
     color: #fff;
     width:60px;
     height:26px;
   }
   .actions .edit:hover {
-    background: #ff9800;
-    color: #071839;
+    background: #4caf50;
+    color: #fff;
   }
   .actions .delete {
     background: #e53935;
     color: #fff;
   }
   .actions .delete:hover {
-    background: #ffb74d;
-    color: #071839;
+    background: #e53935;
+    color: #4f46e5;
   }
   .actions .publish {
     background: #4caf50;
     color: #fff;
   }
   .actions .publish:hover {
-    background: #388e3c;
+    background: #00C853;
     color: #fff;
   }
   .actions .unpublish {
-    background: #ff9800;
+    background: #00C853;
     color: #fff;
   }
   .actions .unpublish:hover {
-    background: #071839;
-    color: #ff9800;
+    background: #ffb74d;
+    color: #fff;
   }
   .message {
     padding: 10px 16px;
@@ -150,7 +150,7 @@
   .error { background: #e53935; color: #fff; }
   @media(max-width:1024px){
     .container {
-      width: 95%;
+      width: 80%;
       margin-left: 0;
       padding: 10px;
     }
@@ -238,7 +238,7 @@
       <tr>
         <td>{{ $product->id }}</td>
         <td>
-          <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+          <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;">
         </td>
         <td>{{ Str::limit($product->name, 20) }}</td>
         <td>{{ Str::limit($product->description, 30) }}</td>

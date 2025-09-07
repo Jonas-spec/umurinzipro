@@ -8,7 +8,7 @@
         margin-left: 240px;
         margin-top: 60px;
         padding: 10px;
-        font-size: 20px;
+        font-size: 17px;
         box-sizing: border-box;
     }
 
@@ -61,57 +61,75 @@
         display: inline-block;
         font-size: 10px;
         padding: 3px 6px;
-        border-radius: 3px;
+        border-radius: 5px;
         text-decoration: none;
         cursor: pointer;
         margin-right: 2px;
     }
 
-    .btn-primary { background: #007bff; color: #fff; border: none; }
-    .btn-primary:hover { background: #0056b3; }
-    .btn-success { background: #28a745; color: #fff; border: none; }
-    .btn-danger { background: #dc3545; color: #fff; border: none; }
-    .btn-warning { background: #ffc107; color: #000; border: none; }
+    .btn-primary { background: #00C853; color: #fff; border: none; width:45px;height:25px;font-size:14px; }
+    .btn-primary:hover{ background: #ffc107; }
+    .btn-update{ background: #4f46e5;width:55px;height:45px;font-size:14px;border: none;}
+    .btn-update:hover{ background: #ffc107;}
+    .btn-success { background: #4f46e5; color: #fff; border: none; width:45px;height:45px;font-size:14px;}
+    .btn-success:hover { background: #00C853; color: #fff;}
+    .btn-danger { background: #dc3545; color: #fff; border: none; width:55px;height:25px;font-size:14px;}
+    .btn-warning { background: #ffc107; color: #000; border: none; width:60px;height:25px;font-size:14px;}
+    .btn-warning:hover { background: #00C853;}
 
     .modal {
-        display: none;
-        position: fixed;
-        z-index: 1050;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        overflow: auto;
-        background-color: rgba(0, 0, 0, 0.6);
-        justify-content: center;
-        align-items: center;
-        display: none;
-    }
+    display: none;
+    position: fixed;
+    z-index: 1050;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
 
-    .modal-content {
-        background: #fff;
-        padding: 10px;
-        border-radius: 6px;
-        width: 350px;
-        max-width: 95%;
-        font-size: 20px;
-    }
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 550px;              /* increased width */
+    max-width: 95%;
+    max-height: 75vh;          /* reduce height */
+    overflow-y: auto;          /* scroll if content too long */
+    font-size: 18px;
+    border: none;              /* remove all borders */
+    border-bottom: 3px solid #4f46e5; /* keep only bottom border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* subtle shadow */
+    transition: all 0.3s ease; /* smooth opening animation */
+}
 
-    .modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 8px;
-    }
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee; /* thin separator for clarity */
+    padding-bottom: 8px;
+}
 
-    .modal-header h5 {
-        margin: 0;
-        font-size: 17px;
-    }
+.modal-header h5 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
 
-    .close {
-        cursor: pointer;
-        font-size: 1.8rem;
-        color: #aaa;
-    }
+.close {
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #e74c3c;
+}
+
 
     .form-group {
         margin-bottom: 8px;
@@ -151,15 +169,15 @@
     .pagination button {
         padding: 3px 6px;
         font-size: 20px;
-        border: 1px solid #007bff;
+        border: 1px solid #4f46e5;
         background: white;
-        color: #007bff;
+        color: #4f46e5;
         cursor: pointer;
         border-radius: 3px;
     }
 
     .pagination button.active {
-        background: #007bff;
+        background: #4f46e5;
         color: white;
     }
 
@@ -171,15 +189,15 @@
     }
 
     /* View button styling */
-    .btn-info { background: #17a2b8; color: #fff; border: none; }
-    .btn-info:hover { background: #117a8b; }
+    .btn-info { background: #4f46e5; color: #fff; border: none;width:45px;height:25px;font-size:14px; }
+    .btn-info:hover { background: #ffc107; }
 
-    #add_user{width:100px;height:40px;font-size: 17px;margin-left:90.5%;}
+    #add_user{width:100px;height:40px;font-size: 17px;border-radius:5px;margin-left:90.5%;}
 
 </style>
 
 <div class="container">
-    <h2>User Management</h2>
+    <h2 style="color:#4f46e5; font-size:25px;">User Management</h2>
 
     <!-- Success/Error Alerts -->
     @if(session('success'))
@@ -194,22 +212,24 @@
         <div class="card total">
             <p>Total Users</p>
             <h2>{{ $users->total() }}</h2>
-            <span>📊 This month</span>
+            <i class="fa fa-calendar" style="color:#4f46e5;"></i> <span>This month</span>
         </div>
         <div class="card active">
             <p>Active Users</p>
             <h2>{{ $users->where('status', 'active')->count() }}</h2>
-            <span>✅ Active status</span>
+            <i class="fa fa-check-circle" style="color:#4f46e5;"></i> <span>Active status</span>
         </div>
         <div class="card inactive">
             <p>Inactive Users</p>
             <h2>{{ $users->where('status', 'inactive')->count() }}</h2>
-            <span>⚠️ Needs review</span>
+            <i class="fa fa-exclamation-circle" style="color:#4f46e5;"></i> <span>Needs review</span>
         </div>
         <div class="card admin">
             <p>Admin Users</p>
             <h2>{{ $users->filter(fn($u) => $u->hasRole('Admin'))->count() }}</h2>
-            <span>👮‍♂️ Admins</span>
+           <i class="fa fa-user-shield" style="color:#4f46e5;"></i> <span>Admins</span>
+
+
         </div>
     </div>
 
@@ -272,7 +292,7 @@
 <div id="viewUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h5>View User</h5>
+            <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">View User</i>
             <span class="close" onclick="closeModal('viewUserModal')">&times;</span>
         </div>
         <div class="form-group">
@@ -298,7 +318,7 @@
 <div id="addUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h5>Add User</h5>
+             <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Add User</i>
             <span class="close" onclick="closeModal('addUserModal')">&times;</span>
         </div>
         <form action="{{ route('admin.users.store') }}" method="POST">
@@ -335,7 +355,7 @@
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="btn btn-success">Save</button>
+            <button type="submit" class="btn btn-success" style="padding: 12px 30px; font-size: 18px; width: 200px;">Save</button>
         </form>
     </div>
 </div>
@@ -344,7 +364,7 @@
 <div id="editUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h5>Edit User</h5>
+            <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Edit User</i>
             <span class="close" onclick="closeModal('editUserModal')">&times;</span>
         </div>
         <form id="editUserForm" method="POST">
@@ -365,7 +385,8 @@
                 <label class="form-label">Phone</label>
                 <input type="text" id="edit_phone" name="phone" class="form-control">
             </div>
-            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="submit" class="btn btn-update" style="padding: 12px 30px; font-size: 18px; width: 200px;">Update</button>
+
         </form>
     </div>
 </div>

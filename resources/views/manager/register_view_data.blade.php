@@ -1,7 +1,7 @@
-@include('admin.header')
-@include('admin.sidebar')
-@include('admin.connect')
-@include('admin.fruits')
+@include('manager.header')
+@include('manager.sidebar')
+@include('manager.connect')
+@include('manager.fruits')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -227,4 +227,4 @@
 
 </body>
 </html>
-@include('admin.footer')
+@include('manager.footer')

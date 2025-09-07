@@ -16,6 +16,7 @@ class Payment extends Model
         'status',
         'paid_at',
         'meta',
+        'client_id', // Make sure this column exists in your payments table
     ];
 
     protected $casts = [
@@ -27,5 +28,11 @@ class Payment extends Model
     public function invoice()
     {
         return $this->belongsTo(Invoice::class);
+    }
+
+    // Payment belongs to a client
+    public function client()
+    {
+        return $this->belongsTo(Client::class);
     }
 }

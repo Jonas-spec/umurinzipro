@@ -17,7 +17,7 @@
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
-         <a href="/technician/meetings" class="admin-menu-item">
+         <a href="{{ url('/technician/meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
@@ -75,9 +75,9 @@
     transition: width 0.3s ease;
     overflow-x: hidden;
     z-index: 1000;
-    top: 80px;
+    top: 75px;
     left: 0; /* 👈 Fix sidebar to the left */
-    height: 525px;
+    height: 580px;
     margin-left: 0px;
 }
 

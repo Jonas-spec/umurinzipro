@@ -4,171 +4,150 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Meeting;
-use App\Models\Activity;
-use App\Events\ActivityCreated;
+use Illuminate\Support\Facades\Auth;
 
 class MeetingController extends Controller
 {
     // ============================
-    // Admin: List all meetings
+    // Admin/Manager/Supervisor CRUD
     // ============================
+
+    // Display all meetings (admin/manager/supervisor)
     public function index()
     {
-        $meetings = Meeting::orderBy('created_at', 'desc')->get();
+        $meetings = Meeting::all();
         return view('admin.meetings', compact('meetings'));
     }
 
-    // ============================
-    // Admin: Store new meeting
-    // ============================
+    // Store a new meeting
     public function store(Request $request)
     {
-        $request->validate([
-            'time' => 'required',
+        // Validate input
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
             'link' => 'required|url',
             'description' => 'nullable|string',
         ]);
 
-        $meeting = Meeting::create($request->all());
+        // Create meeting
+        Meeting::create($validated);
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'New meeting scheduled at ' . $meeting->time,
-            'icon' => 'fas fa-calendar-plus',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
-
-        return redirect()->route('admin.meetings')->with('success', 'Meeting created successfully.');
+        return redirect()->back()->with('success', 'Meeting created successfully!');
     }
 
-    // ============================
-    // Admin: Edit meeting form
-    // ============================
-    public function edit(Meeting $meeting)
+    // Update existing meeting
+    public function update(Request $request, $id)
     {
-        return view('admin.meetings-edit', compact('meeting'));
-    }
+        $meeting = Meeting::findOrFail($id);
 
-    // ============================
-    // Admin: Update meeting
-    // ============================
-    public function update(Request $request, Meeting $meeting)
-    {
-        $request->validate([
-            'time' => 'required',
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
             'link' => 'required|url',
             'description' => 'nullable|string',
         ]);
 
-        $meeting->update($request->all());
+        $meeting->update($validated);
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'Meeting updated at ' . $meeting->time,
-            'icon' => 'fas fa-calendar-edit',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
-
-        return redirect()->route('admin.meetings')->with('success', 'Meeting updated successfully.');
+        return redirect()->back()->with('success', 'Meeting updated successfully!');
     }
 
-    // ============================
-    // Admin: Delete meeting
-    // ============================
-    public function destroy(Meeting $meeting)
+    // Delete a meeting
+    public function destroy($id)
     {
-        $meetingTime = $meeting->time;
+        $meeting = Meeting::findOrFail($id);
         $meeting->delete();
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'Meeting deleted that was scheduled at ' . $meetingTime,
-            'icon' => 'fas fa-calendar-times',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
-
-        return redirect()->back()->with('success', 'Meeting deleted successfully.');
+        return redirect()->back()->with('success', 'Meeting deleted successfully!');
     }
 
-    // ============================
-    // Admin: Publish meeting
-    // ============================
+    // Publish a meeting
     public function publish(Request $request, $id)
     {
-        $request->validate([
-            'roles' => 'required|array',
-        ]);
-
-        $roles = array_map('trim', $request->roles);
-
         $meeting = Meeting::findOrFail($id);
-        $meeting->update([
-            'status' => 'published',
-            'roles' => $roles,
-        ]);
+        $roles = $request->input('roles', []);
+        $meeting->roles = json_encode($roles);
+        $meeting->status = 'Published';
+        $meeting->save();
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'Meeting published for roles: ' . implode(', ', $roles),
-            'icon' => 'fas fa-bullhorn',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
-
-        return redirect()->back()->with('success', 'Meeting published successfully.');
+        return redirect()->back()->with('success', 'Meeting published successfully!');
     }
 
-    // ============================
-    // Admin: Unpublish meeting
-    // ============================
+    // Unpublish a meeting
     public function unpublish($id)
     {
         $meeting = Meeting::findOrFail($id);
-        $meeting->update([
-            'status' => 'unpublished',
-            'roles' => null,
-        ]);
+        $meeting->status = 'Unpublished';
+        $meeting->save();
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'Meeting unpublished scheduled at ' . $meeting->time,
-            'icon' => 'fas fa-bullhorn-slash',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
-
-        return redirect()->back()->with('success', 'Meeting unpublished successfully.');
+        return redirect()->back()->with('success', 'Meeting unpublished successfully!');
     }
 
     // ============================
-    // Role-based meeting listing
+    // Role-based published meetings
     // ============================
-    public function managerMeeting() { return $this->meetingsByRole('Manager', 'manager.meetings'); }
-    public function managerMeetingsData()
-    {
-        $meetings = Meeting::where('status', 'published')
-            ->whereJsonContains('roles', 'Manager')
-            ->orderBy('created_at', 'desc')
-            ->get(['id','time','link','description','created_at']);
-        return response()->json($meetings);
-    }
-    public function supervisorMeeting() { return $this->meetingsByRole('Supervisor', 'supervisor.meetings'); }
-    public function mediatorMeeting() { return $this->meetingsByRole('Mediator', 'mediator.meetings'); }
-    public function clientMeeting() { return $this->meetingsByRole('Client', 'client.meetings'); }
-    public function technicianMeeting() { return $this->meetingsByRole('Technician', 'technician.meetings'); }
-    public function mechanicMeeting() { return $this->meetingsByRole('Mechanic', 'mechanic.meetings'); }
-    public function tailorMeeting() { return $this->meetingsByRole('Tailor', 'tailor.meetings'); }
-    public function businessPersonMeeting() { return $this->meetingsByRole('BusinessPerson', 'business.meetings'); }
-    public function craftPersonMeeting() { return $this->meetingsByRole('CraftsPerson', 'craftsperson.meetings'); }
 
-    // ============================
-    // Helper: Fetch meetings by role
-    // ============================
-    private function meetingsByRole(string $role, string $view)
+    public function roleIndex($role)
     {
-        $meetings = Meeting::where('status', 'published')
-            ->whereJsonContains('roles', $role)
-            ->orderBy('created_at', 'desc')
+        $user = Auth::user();
+
+        // Confirm that the role in URL matches the user's role
+        if (strtolower($user->role) !== strtolower($role)) {
+            abort(403, 'Unauthorized');
+        }
+
+        // Fetch only published meetings for this role
+        $meetings = Meeting::where('status', 'Published')
+            ->whereJsonContains('roles', strtolower($role))
             ->get();
 
-        return view($view, compact('meetings'));
+        return view('meetings.view', compact('meetings', 'role'));
     }
+    
+
+     public function roleMeetings(Request $request)
+{
+    // Get the role from route default
+    $role = $request->route('role'); // <- important
+
+    // Fetch meetings for this role
+    $meetings = Meeting::where('status', 'Published')
+                       ->whereJsonContains('roles', $role)
+                       ->orderBy('time', 'asc')
+                       ->get();
+
+    // Pass role and meetings to the view
+    return view("$role.meetings", compact('meetings', 'role'));
+}
+
+    public function technicianMeetings()
+{
+    $user = auth()->user();
+    $role = strtolower($user->role); // this will be 'technician'
+
+    $meetings = Meeting::where('status', 'Published')
+        ->whereJsonContains('roles', 'technician')
+        ->orderBy('time', 'asc')
+        ->get();
+
+    return view('technician.meetings', compact('role', 'meetings'));
+}
+
+    public function tailorMeetings()
+{
+    $user = auth()->user();
+    $role = strtolower($user->role); // this will be 'tailor'
+
+    $meetings = Meeting::where('status', 'Published')
+        ->whereJsonContains('roles', 'tailor')
+        ->orderBy('time', 'asc')
+        ->get();
+
+    return view('tailor.meetings', compact('role', 'meetings'));
+}
+
+public function supervisorMeetings()
+    {
+        return view('supervisor.meetings');
+    }
+
 }

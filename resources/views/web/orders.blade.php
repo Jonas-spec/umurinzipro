@@ -1,3 +1,5 @@
+
+
 <div class="container">
     <h1>My Orders</h1>
 
@@ -28,7 +30,10 @@
                 </thead>
                 <tbody>
                     @foreach($orders as $index => $order)
-                        @php $orderTotal = ($order->product->price ?? 0) * $order->quantity; $totalPrice += $orderTotal; @endphp
+                        @php
+                            $orderTotal = ($order->product->price ?? 0) * $order->quantity;
+                            $totalPrice += $orderTotal;
+                        @endphp
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $order->id }}</td>
@@ -107,127 +112,26 @@
 </div>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    padding: 10px;
-    margin: 0;
-}
-
-.container {
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-h1 {
-    text-align: center;
-    color: #333;
-    margin-bottom: 10px;
-    font-size:18px;
-}
-
-table {
-    border-collapse: collapse;
-    font-size:12px;
-    min-width: 700px;
-}
-
-thead {
-    background: #007bff;
-    color: white;
-}
-
-th, td {
-    padding: 6px 8px;
-    text-align: left;
-    white-space: nowrap;
-}
-
-tr:nth-child(even) {
-    background: #f2f2f2;
-}
-
-.btn {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size:11px;
-    display: inline-block;
-    cursor: pointer;
-    border: none;
-}
-
-.btn-edit {
-    background: #ffc107;
-    color: black;
-}
-
-.btn-edit:hover {
-    background: #e0a800;
-}
-
-.btn-delete {
-    background: #dc3545;
-    color: white;
-}
-
-.btn-delete:hover {
-    background: #c82333;
-}
-
-/* Modal Styles */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 999;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0,0,0,0.5);
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-content {
-    background: #fff;
-    padding: 15px;
-    border-radius: 6px;
-    max-width: 350px;
-    width: 90%;
-    position: relative;
-}
-
-.close {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.modal label {
-    display: block;
-    margin-top: 6px;
-}
-
-.modal input, .modal select {
-    width: 100%;
-    padding: 6px;
-    margin-top: 3px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
+body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 10px; margin: 0; }
+.container { background: #fff; padding: 10px; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.1); max-width: 100%; overflow-x: auto; }
+h1 { text-align: center; color: #333; margin-bottom: 10px; font-size:18px; }
+table { border-collapse: collapse; font-size:12px; min-width: 700px; }
+thead { background: #007bff; color: white; }
+th, td { padding: 6px 8px; text-align: left; white-space: nowrap; }
+tr:nth-child(even) { background: #f2f2f2; }
+.btn { padding: 4px 8px; border-radius: 4px; font-size:11px; display: inline-block; cursor: pointer; border: none; }
+.btn-edit { background: #ffc107; color: black; }
+.btn-edit:hover { background: #e0a800; }
+.btn-delete { background: #dc3545; color: white; }
+.btn-delete:hover { background: #c82333; }
+.modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+.modal-content { background: #fff; padding: 15px; border-radius: 6px; max-width: 350px; width: 90%; position: relative; }
+.close { position: absolute; right: 8px; top: 8px; font-size: 16px; cursor: pointer; }
+.modal label { display: block; margin-top: 6px; }
+.modal input, .modal select { width: 100%; padding: 6px; margin-top: 3px; border: 1px solid #ccc; border-radius: 4px; }
 @media screen and (max-width: 768px) {
-    table {
-        font-size: 11px;
-    }
-    .btn {
-        font-size: 10px;
-        padding: 3px 6px;
-    }
+    table { font-size: 11px; }
+    .btn { font-size: 10px; padding: 3px 6px; }
 }
 </style>
 

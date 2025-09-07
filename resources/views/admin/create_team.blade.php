@@ -22,9 +22,10 @@ img { border-radius:5px; max-width:40px; }
 
 /* Publish Button */
 button.toggle { padding:4px 8px; border:none; border-radius:4px; cursor:pointer; transition:0.3s; font-size:12px; }
-button.toggle:hover { opacity:0.8; }
-button.toggle.published { background:#28a745; color:#fff; }
-button.toggle.unpublished { background:#dc3545; color:#fff; }
+button.toggle.published { background:#4f46e5; color:#fff; }
+button.toggle.unpublished { background:#00C853; color:#fff; }
+button.toggle.published:hover{ background:#00C853; color:#fff; }
+button.toggle.unpublished:hover{ background:#ffb74d; color:#fff; }
 
 /* Responsive */
 @media(max-width:1200px){

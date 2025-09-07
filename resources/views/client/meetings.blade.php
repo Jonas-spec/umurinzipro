@@ -1,5 +1,5 @@
-@include('manager.header')
-@include('manager.sidebar')
+@include('client.header')
+@include('client.sidebar')
 
 <style>
 .meetings-page {
@@ -24,6 +24,7 @@
     padding: 10px;
     border-radius: 4px;
     margin-bottom: 20px;
+    display: none;
 }
 
 .meetings-table {
@@ -41,22 +42,37 @@
 
 .meetings-table th {
     background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+.meetings-table tr:hover {
+    background-color: #f1f1f1;
 }
 
 @media (max-width: 576px) {
-    .meetings-table th, .meetings-table td { font-size:0.85rem; padding:8px; }
+    .meetings-table th,
+    .meetings-table td {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+}
+
+.no-meetings {
+    text-align: center;
+    color: gray;
+    font-style: italic;
 }
 </style>
 
 <div class="meetings-page">
     <h1>Client Meetings</h1>
 
-    <div id="success-message" class="meetings-success-message" style="display:none;"></div>
+    <div id="success-message" class="meetings-success-message"></div>
 
     <table class="meetings-table">
         <thead>
             <tr>
-                <th>#</th> <!-- Numbering instead of ID -->
+                <th>#</th>
                 <th>Time</th>
                 <th>Link</th>
                 <th>Description</th>
@@ -65,7 +81,7 @@
         </thead>
         <tbody id="meetings-body">
             <tr>
-                <td colspan="5" style="text-align:center;">Loading meetings...</td>
+                <td colspan="5" class="no-meetings">Loading meetings...</td>
             </tr>
         </tbody>
     </table>
@@ -76,39 +92,41 @@ document.addEventListener("DOMContentLoaded", function() {
     fetchMeetings();
 
     function fetchMeetings() {
-        fetch("{{ route('manager.meetings.data') }}")
+        fetch("{{ route('client.meetings.data') }}")
         .then(response => response.json())
         .then(data => {
             const tbody = document.getElementById('meetings-body');
             tbody.innerHTML = '';
 
-            if(data.length === 0){
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No meetings available</td></tr>`;
+            if(!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="no-meetings">No meetings today!</td></tr>`;
                 return;
             }
 
-            data.forEach((meeting, index) => {  // <-- index added
+            data.forEach((meeting, index) => {
+                let linkHtml = meeting.link ? `<a href="${meeting.link}" target="_blank">Join</a>` : '<span style="color:gray;">N/A</span>';
+
                 let row = document.createElement('tr');
-
                 row.innerHTML = `
-                    <td>${index + 1}</td>  <!-- Numbering -->
-                    <td>${meeting.time}</td>
-                    <td><a href="${meeting.link}" target="_blank">Join</a></td>
+                    <td>${index + 1}</td>
+                    <td>${meeting.time ?? '-'}</td>
+                    <td>${linkHtml}</td>
                     <td>${meeting.description ?? '-'}</td>
-                    <td>${meeting.created_at}</td>
+                    <td>${meeting.created_at ?? '-'}</td>
                 `;
-
                 tbody.appendChild(row);
             });
         })
         .catch(error => {
             console.error('Error fetching meetings:', error);
+            const tbody = document.getElementById('meetings-body');
+            tbody.innerHTML = `<tr><td colspan="5" class="no-meetings">Error loading meetings.</td></tr>`;
         });
     }
 
-    // Optional: Refresh every 30 seconds
+    // Refresh meetings every 30 seconds
     setInterval(fetchMeetings, 30000);
 });
 </script>
 
-@include('manager.footer')
+@include('client.footer')

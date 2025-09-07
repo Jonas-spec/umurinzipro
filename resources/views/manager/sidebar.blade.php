@@ -13,7 +13,7 @@
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="/clients" class="admin-menu-item">
+        <a href="{{url('manager/clients')}}" class="admin-menu-item">
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
@@ -21,39 +21,54 @@
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
-        <a href="/stock" class="admin-menu-item">
+
+        <a href="{{ route('manager.create_updates') }}" class="admin-menu-item">
+             <i class="fa fa-cloud-upload-alt"></i>
+            <span class="admin-label">Manage Updates (Web)</span>
+        </a>
+
+        <a href="{{ route('manager.create_team') }}" class="admin-menu-item">
+          <i class="fa fa-user-cog"></i>
+            <span class="admin-label">Manage Team (Web)</span>
+        </a>
+
+        <a href="{{ route('manager.create_products') }}" class="admin-menu-item">
+            <i class="fa fa-box"></i>        
+            <span class="admin-label">Manage Products (Web)</span>
+        </a>
+
+        <a href="{{ route('manager.stock') }}" class="admin-menu-item">
             <i class="fa fa-boxes"></i>
             <span class="admin-label">Stock Management</span>
-        </a>
-        <a href="/transactions" class="admin-menu-item">
-            <i class="fa fa-file-invoice-dollar"></i>
-            <span class="admin-label">Invoices & Transactions</span>
         </a>
         <a href="/bookings" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>
-        <a href="/learning" class="admin-menu-item">
+        <a href="{{ route('manager.e-learning') }}" class="admin-menu-item">
             <i class="fa fa-graduation-cap"></i>
             <span class="admin-label">Online Learning</span>
         </a>
-        <a href="/notifications" class="admin-menu-item">
-            <i class="fa fa-bell"></i>
-            <span class="admin-label">Notifications / SMS</span>
-        </a>
-        <a href="/connections" class="admin-menu-item">
-            <i class="fa fa-network-wired"></i>
-            <span class="admin-label">Connections</span>
-        </a>
-        <a href="/reports" class="admin-menu-item">
-            <i class="fa fa-trophy"></i>
-            <span class="admin-label">Reports & Analytics</span>
-        </a>
-        <a href="/feedback" class="admin-menu-item">
-            <i class="fa fa-comments"></i>
-            <span class="admin-label">User Feedback</span>
-        </a>
+       <a href="{{ route('manager.notifications') }}" class="admin-menu-item">
+    <i class="fa fa-bell"></i>
+    <span class="admin-label">Notifications / SMS</span>
+    </a>
 
+    <a href="{{ route('manager.connections') }}" class="admin-menu-item">
+        <i class="fa fa-network-wired"></i>
+        <span class="admin-label">Connections</span>
+    </a>
+
+    <a href="{{ route('manager.reports') }}" class="admin-menu-item">
+        <i class="fa fa-trophy"></i>
+        <span class="admin-label">Reports & Analytics</span>
+    </a>
+
+    <a href="{{ route('manager.feedback') }}" class="admin-menu-item">
+        <i class="fa fa-comments"></i>
+        <span class="admin-label">User Feedback</span>
+    </a>
+    
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf
             <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">
@@ -80,7 +95,7 @@
     transition: width 0.3s ease;
     overflow-x: hidden;
     z-index: 1000;
-    top: 77px;
+    top: 75px;
     left: 0;
     height: 560px;
     margin-left: 0px;

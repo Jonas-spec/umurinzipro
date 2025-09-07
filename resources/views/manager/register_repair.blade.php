@@ -1,7 +1,6 @@
-@include('admin.header')
-@include('admin.sidebar')
-@include('admin.connect')
-@include('admin.fruits')
+@include('manager.header')
+@include('manager.sidebar')
+@include('manager.connect')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,15 +124,15 @@
       </div>
 
       <div class="space-y-3 w-full max-w-md" data-aos="fade-right">
-        <a href="{{ url('register_device') }}" id="btnRegister" class="link-button link-button-indigo" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        <a href="{{ route('manager.register_device') }}" id="btnRegister" class="link-button link-button-indigo" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
         <i class="fa-solid fa-shield-alt"></i> Register Device
         </a>
 
-        <a href="{{ url('reports') }}" id="" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        <a href="{{ route('manager.reports') }}" id="" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
         <i class="fa fa-users"></i> Reports
         </a>
 
-        <a href="{{ url('repair_device') }}" id="btnManage" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        <a href="{{ route('manager.repair_device') }}" id="btnManage" class="link-button link-button-green" style="max-width: 160px; padding: 6px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
         <i class="fa fa-users"></i> Repair Device
         </a>
 

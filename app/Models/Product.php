@@ -30,4 +30,12 @@ class Product extends Model
     {
         return $this->hasMany(Order::class);
     }
+
+    // Product belongs to many clients (many-to-many)
+    public function clients()
+    {
+        return $this->belongsToMany(Client::class)
+                    ->withPivot('quantity', 'price')
+                    ->withTimestamps();
+    }
 }

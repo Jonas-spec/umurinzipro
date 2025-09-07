@@ -23,7 +23,7 @@
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 700px; margin: auto; text-align: left;">
       <div style="flex: 1 1 300px;">
         <div style="background:#ffb700; width: 36px; height: 36px; border-radius: 50%; color:#071839; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.5rem;">
-          🛡️
+          <i class="fa fa-shield-alt"></i>
         </div>
         <h4 style="color:#ffb700; margin-bottom: 0.25rem;">Community Protection</h4>
         <p style="font-size: 0.85rem; color: #ddd;">
@@ -43,7 +43,7 @@
 
       <div style="flex: 1 1 300px;">
         <div style="background:#ffb700; width: 36px; height: 36px; border-radius: 50%; color:#071839; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.5rem;">
-          🤝
+         <i class="fa fa-handshake"></i>
         </div>
         <h4 style="color:#ffb700; margin-bottom: 0.25rem;">Partnerships</h4>
         <p style="font-size: 0.85rem; color: #ddd;">
@@ -53,7 +53,7 @@
 
       <div style="flex: 1 1 300px;">
         <div style="background:#ffb700; width: 36px; height: 36px; border-radius: 50%; color:#071839; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 0.5rem;">
-          🌱
+          <i class="fa fa-leaf"></i>
         </div>
         <h4 style="color:#ffb700; margin-bottom: 0.25rem;">Sustainable Growth</h4>
         <p style="font-size: 0.85rem; color: #ddd;">

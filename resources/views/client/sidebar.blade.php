@@ -5,30 +5,35 @@
 
 <aside class="admin-sidebar" id="adminSidebar">
     <nav class="admin-menu">
-        <a href="{{ route('client.index') }}" class="admin-menu-item active">
-            <i class="fa fa-dashboard"></i>
-            <span class="admin-label">Dashboard</span>
+    <a href="{{ route('client.index') }}" class="admin-menu-item active">
+        <i class="fa fa-dashboard"></i>
+        <span class="admin-label">Dashboard</span>
         </a>
-        <a href="/register_repair" class="admin-menu-item">
-            <i class="fa fa-tools"></i>
-            <span class="admin-label">Register & Repair</span>
-        </a>
-       <a href="/client/meetings" class="admin-menu-item">
-            <i class="fa fa-calendar-alt"></i>
-            <span class="admin-label">Meetings</span>
-        </a>
-        <a href="/bookings" class="admin-menu-item">
-            <i class="fa fa-calendar-check"></i>
-            <span class="admin-label">Bookings & Services</span>
-        </a>
-        <a href="/notifications" class="admin-menu-item">
-            <i class="fa fa-bell"></i>
-            <span class="admin-label">Notifications / SMS</span>
-        </a>
-        <a href="/feedback" class="admin-menu-item">
-            <i class="fa fa-comments"></i>
-            <span class="admin-label">User Feedback</span>
-        </a>
+        <a href="{{ route('client.reports') }}" class="admin-menu-item">
+    <i class="fa fa-tools"></i>
+        <span class="admin-label">Activities</span>
+    </a>
+
+    <a href="{{ url('client/meetings') }}" class="admin-menu-item">
+        <i class="fa fa-calendar-alt"></i>
+        <span class="admin-label">Meetings</span>
+    </a>
+
+    <a href="{{ url('client/bookings') }}" class="admin-menu-item">
+        <i class="fa fa-calendar-check"></i>
+        <span class="admin-label">Bookings & Services</span>
+    </a>
+
+    <a href="{{ url('client/notifications') }}" class="admin-menu-item">
+        <i class="fa fa-bell"></i>
+        <span class="admin-label">Notifications / SMS</span>
+    </a>
+
+    <a href="{{ url('client/feedback') }}" class="admin-menu-item">
+        <i class="fa fa-comments"></i>
+        <span class="admin-label">User Feedback</span>
+    </a>
+
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf
             <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">

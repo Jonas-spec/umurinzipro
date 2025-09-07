@@ -23,8 +23,8 @@
     }
     .container {
         padding: 10px;
-        max-width: 1200px;
-        margin: auto;
+        max-width: 80%;
+        margin-left:240px;
     }
     .widgets {
         display: flex;
@@ -122,7 +122,7 @@
         font-size: 0.9rem;
     }
     .form-box button {
-        background: #071839;
+        background: #4f46e5;
         color: white;
         padding: 6px 10px;
         border: none;
@@ -258,7 +258,7 @@
         type: 'pie',
         data: {
             labels: ['Fruits','Vegetables','Grains'],
-            datasets: [{ data: [30,50,20], backgroundColor: ['#FF6384','#36A2EB','#FFCE56'] }]
+            datasets: [{ data: [30,50,20], backgroundColor: ['#FF6384','#4f46e5','#FFCE56'] }]
         },
         options: { responsive: true, maintainAspectRatio: false }
     });

@@ -1,6 +1,6 @@
-@include('admin.header')
-@include('admin.sidebar')
-@include('admin.connect')
+@include('manager.header')
+@include('manager.sidebar')
+@include('manager.connect')
 
 <!DOCTYPE html>
 <html lang="en">
@@ -305,4 +305,4 @@
 </script>
 </body>
 </html>
-@include('admin.footer')
+@include('manager.footer')

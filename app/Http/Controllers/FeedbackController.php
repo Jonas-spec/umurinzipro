@@ -151,4 +151,9 @@ class FeedbackController extends Controller
 
         return redirect()->back()->with('success', 'Thank you for your feedback!');
     }
+
+     public function clientFeedback()
+    {
+        return "Client User Feedback page";
+    }
 }

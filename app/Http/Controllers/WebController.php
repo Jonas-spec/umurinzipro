@@ -25,16 +25,16 @@ class WebController extends Controller
     public function storeClient(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'nullable|string|max:255',
-            'city' => 'nullable|string|max:100',
-            'country' => 'nullable|string|max:100',
-            'national_id' => 'nullable|string|max:100',
-            'gender' => 'nullable|string|in:Male,Female,Other',
+            'name'          => 'required|string|max:255',
+            'phone'         => 'required|string|max:20',
+            'email'         => 'nullable|email|max:255',
+            'address'       => 'nullable|string|max:255',
+            'city'          => 'nullable|string|max:100',
+            'country'       => 'nullable|string|max:100',
+            'national_id'   => 'nullable|string|max:100',
+            'gender'        => 'nullable|string|in:Male,Female,Other',
             'date_of_birth' => 'nullable|date',
-            'notes' => 'nullable|string',
+            'notes'         => 'nullable|string',
         ]);
 
         $client = Client::create($validated);
@@ -42,7 +42,7 @@ class WebController extends Controller
         // Broadcast activity
         $activity = Activity::create([
             'message' => 'New client registered: ' . $client->name,
-            'icon' => 'fas fa-user',
+            'icon'    => 'fas fa-user',
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
@@ -54,20 +54,20 @@ class WebController extends Controller
     public function storeDevice(Request $request)
     {
         $validated = $request->validate([
-            'client_id' => 'required|exists:clients,id',
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-            'serial_number' => 'required|string|max:255',
-            'imei_1' => 'nullable|string|max:100',
-            'imei_2' => 'nullable|string|max:100',
-            'imei_3_or_mac_or_plate' => 'nullable|string|max:100',
-            'type' => 'nullable|string|max:100',
-            'os' => 'nullable|string|max:100',
-            'status' => 'nullable|string|in:active,inactive,under_repair,lost,stolen,repair_approved',
-            'purchase_date' => 'nullable|date',
-            'warranty_expiry' => 'nullable|date',
-            'location' => 'nullable|string|max:255',
-            'notes' => 'nullable|string',
+            'client_id'             => 'required|exists:clients,id',
+            'brand'                 => 'required|string|max:255',
+            'model'                 => 'required|string|max:255',
+            'serial_number'         => 'required|string|max:255',
+            'imei_1'                => 'nullable|string|max:100',
+            'imei_2'                => 'nullable|string|max:100',
+            'imei_3_or_mac_or_plate'=> 'nullable|string|max:100',
+            'type'                  => 'nullable|string|max:100',
+            'os'                    => 'nullable|string|max:100',
+            'status'                => 'nullable|string|in:active,inactive,under_repair,lost,stolen,repair_approved',
+            'purchase_date'         => 'nullable|date',
+            'warranty_expiry'       => 'nullable|date',
+            'location'              => 'nullable|string|max:255',
+            'notes'                 => 'nullable|string',
         ]);
 
         $device = Device::create($validated);
@@ -75,7 +75,7 @@ class WebController extends Controller
         // Broadcast activity
         $activity = Activity::create([
             'message' => 'New device registered: ' . $device->brand . ' ' . $device->model,
-            'icon' => 'fas fa-mobile-alt',
+            'icon'    => 'fas fa-mobile-alt',
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
@@ -86,28 +86,45 @@ class WebController extends Controller
     // Store technician, then show final thank you (step 4)
     public function storeTechnician(Request $request)
     {
-        $validated = $request->validate([
-            'device_id' => 'required|exists:devices,id',
-            'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255',
-            'phone' => 'nullable|string|max:20',
-            'expertise' => 'required|string|max:255',
+        $request->validate([
+            'name'             => 'required|string|max:255',
+            'email'            => 'nullable|email|max:255',
+            'phone'            => 'nullable|string|max:20',
+            'expertise'        => 'required|string|max:255',
             'experience_years' => 'nullable|integer|min:0',
-            'certifications' => 'nullable|string|max:255',
-            'status' => 'nullable|string|in:active,inactive,on_leave',
-            'location' => 'nullable|string|max:255',
-            'notes' => 'nullable|string',
-            'registered_on' => 'nullable|date',
-            'received_by' => 'nullable|string|max:255',
-            'position' => 'nullable|string|max:255',
+            'certifications'   => 'nullable|string|max:255',
+            'status'           => 'nullable|string|in:active,inactive,on_leave',
+            'location'         => 'nullable|string|max:255',
+            'notes'            => 'nullable|string',
+            'registered_on'    => 'nullable|date',
+            'received_by'      => 'nullable|string|max:255',
+            'position'         => 'nullable|string|max:255',
+            'device_id'        => 'nullable|exists:devices,id',
         ]);
 
-        $technician = Technician::create($validated);
+        // ✅ Prevent duplicate email
+        if ($request->filled('email') && Technician::where('email', $request->email)->exists()) {
+            return back()->withErrors(['email' => 'This email is already taken.'])->withInput();
+        }
+
+        $technician = Technician::create($request->only([
+            'name', 'email', 'phone', 'expertise', 'experience_years', 'certifications',
+            'status', 'location', 'notes', 'registered_on', 'received_by', 'position'
+        ]));
+
+        // ✅ Assign device if provided
+        if ($request->filled('device_id')) {
+            $device = Device::find($request->input('device_id'));
+            if ($device) {
+                $device->assigned_technician_id = $technician->id;
+                $device->save();
+            }
+        }
 
         // Broadcast activity
         $activity = Activity::create([
             'message' => 'New technician registered: ' . $technician->name,
-            'icon' => 'fas fa-user-cog',
+            'icon'    => 'fas fa-user-cog',
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 

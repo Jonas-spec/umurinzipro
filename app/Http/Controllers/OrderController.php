@@ -39,30 +39,43 @@ class OrderController extends Controller
         $request->validate([
             'product_id'     => 'required|exists:products,id',
             'quantity'       => 'required|integer|min:1',
-            'payment_method' => 'required|in:cash,card'
+            'payment_method' => 'required|string|in:cash,card',
         ]);
 
+        $product = Product::findOrFail($request->product_id);
+        $quantity = $request->quantity;
+        $totalAmount = $product->price * $quantity;
+
+        // Create order with total and amount
         $order = Order::create([
             'user_id'        => Auth::id(),
-            'product_id'     => $request->product_id,
-            'quantity'       => $request->quantity,
+            'product_id'     => $product->id,
+            'quantity'       => $quantity,
             'payment_method' => $request->payment_method,
-            'status'         => 'Pending'
+            'status'         => 'Pending',
+            'total'          => $totalAmount,
+            'amount'         => $totalAmount,
         ]);
 
         // Broadcast activity
-        $product = Product::find($request->product_id);
         $activity = Activity::create([
-            'message' => 'New order placed: ' . ($product->name ?? 'Product'),
+            'message' => 'New order placed: ' . $product->name,
             'icon' => 'fas fa-box',
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
         if ($request->ajax()) {
-            return response()->json(['success' => true, 'order' => $order]);
+            return response()->json([
+                'success'      => true,
+                'order_id'     => $order->id,
+                'product_name' => $product->name,
+                'quantity'     => $quantity,
+                'total'        => $totalAmount,
+                'amount'       => $totalAmount,
+            ]);
         }
 
-        return redirect()->route('orders.index')->with('success', 'Order placed successfully.');
+        return redirect()->back()->with('success', 'Order placed successfully.');
     }
 
     /**
@@ -85,17 +98,21 @@ class OrderController extends Controller
         $request->validate([
             'quantity'       => 'required|integer|min:1',
             'payment_method' => 'required|in:cash,card',
-            'status'         => 'required|in:Pending,Approved,Delivered'
+            'status'         => 'required|in:Pending,Approved,Delivered',
         ]);
 
         $order = Order::where('id', $id)
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
+        $totalAmount = $order->product->price * $request->quantity;
+
         $order->update([
             'quantity'       => $request->quantity,
             'payment_method' => $request->payment_method,
-            'status'         => $request->status
+            'status'         => $request->status,
+            'total'          => $totalAmount,
+            'amount'         => $totalAmount,
         ]);
 
         // Broadcast activity
@@ -109,7 +126,7 @@ class OrderController extends Controller
             return response()->json(['success' => true, 'order' => $order]);
         }
 
-        return redirect()->route('orders.index')->with('success', 'Order updated successfully.');
+        return redirect()->route('web.orders')->with('success', 'All orders confirmed successfully!');
     }
 
     /**
@@ -134,7 +151,8 @@ class OrderController extends Controller
             return response()->json(['success' => true]);
         }
 
-        return redirect()->route('orders.index')->with('success', 'Order deleted successfully.');
+        return redirect()->route('web.orders')->with('success', 'All orders confirmed successfully!');
+
     }
 
     /**
@@ -167,7 +185,7 @@ class OrderController extends Controller
             return response()->json(['success' => true]);
         }
 
-        return redirect()->route('orders.index')->with('success', 'Order marked as delivered.');
+        return redirect()->route('web.orders')->with('success', 'All orders confirmed successfully!');
     }
 
     /**
@@ -192,6 +210,6 @@ class OrderController extends Controller
         // Delete all orders after confirmation
         Order::where('user_id', Auth::id())->delete();
 
-        return redirect()->route('orders.index')->with('success', 'All orders confirmed successfully!');
+        return redirect()->route('web.orders')->with('success', 'All orders confirmed successfully!');
     }
 }

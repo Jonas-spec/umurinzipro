@@ -67,6 +67,8 @@ class Kernel extends HttpKernel
         'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
         'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
+
+        // Custom role middlewares
         'manager' => \App\Http\Middleware\ManagerMiddleware::class,
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
         'businessperson' => \App\Http\Middleware\BusinessPersonMiddleware::class,
@@ -76,7 +78,5 @@ class Kernel extends HttpKernel
         'craftsperson' => \App\Http\Middleware\CraftsPersonMiddleware::class,
         'mediator' => \App\Http\Middleware\MediatorMiddleware::class,
         'client' => \App\Http\Middleware\ClientMiddleware::class,
-        'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-
-       ];
+    ];
 }

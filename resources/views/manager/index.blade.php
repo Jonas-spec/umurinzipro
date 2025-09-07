@@ -1,10 +1,23 @@
 @include('manager.header')
 @include('manager.sidebar')
+
+@php
+    // Ensure chartData exists
+    $chartData = [
+        'months'   => $months ?? [],
+        'earnings' => $totals ?? [],
+        'customers' => [
+            'labels' => $customerLabels ?? [],
+            'data'   => $customerValues ?? [],
+        ]
+    ];
+@endphp
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard UI</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -21,18 +34,12 @@
       color: #333;
       padding: 20px;
       margin-top: 60px;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      overflow-x: hidden;
     }
 
     .dash-unique-wrapper {
       max-width: 1200px;
       margin-left: 240px;
-      width: calc(100% - 240px);
-      flex-grow: 1;
-      overflow-x: hidden;
+      width: 80%;
     }
 
     .dash-unique-header {
@@ -45,7 +52,13 @@
     .dash-unique-header h1 {
       font-size: 22px;
       font-weight: 600;
-      color: #00C853;
+      color: #4f46e5;
+    }
+
+    .username {
+      font-weight: 700;
+      color: #007B33;
+      white-space: nowrap;
     }
 
     .dash-unique-header input {
@@ -68,7 +81,6 @@
       padding: 20px;
       border-radius: 16px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      min-width: 200px;
     }
 
     .dash-unique-card h3 {
@@ -80,7 +92,7 @@
     .dash-unique-card p {
       font-size: 22px;
       font-weight: bold;
-      color: #00C853;
+      color: #4f46e5;
     }
 
     .dash-unique-charts {
@@ -88,7 +100,6 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 30px;
       margin-bottom: 40px;
-      overflow-x: hidden;
     }
 
     .dash-unique-chart-box {
@@ -101,7 +112,7 @@
     .dash-unique-chart-box h4 {
       margin-bottom: 15px;
       font-size: 16px;
-      color: #00C853;
+      color: #4f46e5;
     }
 
     .dash-unique-product-sell {
@@ -109,13 +120,12 @@
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      overflow-x: auto;
     }
 
     .dash-unique-product-sell h4 {
       font-size: 18px;
       margin-bottom: 20px;
-      color: #00C853;
+      color: #4f46e5;
     }
 
     .dash-unique-table-header,
@@ -126,7 +136,6 @@
       align-items: center;
       padding: 10px 0;
       border-bottom: 1px solid #f0f0f0;
-      min-width: 600px;
     }
 
     .dash-unique-table-header {
@@ -160,7 +169,7 @@
       .dash-unique-wrapper {
         margin-left: 0;
         width: 100%;
-        padding: 0 10px;
+        padding: 0 15px;
       }
 
       .dash-unique-header {
@@ -169,65 +178,119 @@
         gap: 10px;
       }
 
+      .username {
+        align-self: flex-end;
+        width: 100%;
+        text-align: right;
+      }
+
       .dash-unique-header input {
         width: 100%;
       }
+    }
+     .dash-unique-activity {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 40px;
+  }
 
-      .dash-unique-product-sell {
-        padding: 15px 10px;
-      }
+  .dash-unique-activity h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #4f46e5;
+    font-weight: 600;
+  }
 
-      .dash-unique-table-header,
-      .dash-unique-table-row {
-        grid-template-columns: 1.5fr 1fr 1fr 1fr;
-        min-width: auto;
-      }
+  .activity-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .activity-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    transition: background 0.3s, transform 0.2s;
+    cursor: default;
+  }
+
+  .activity-item:hover {
+    background-color: #e6f4ea;
+    transform: translateY(-2px);
+  }
+
+  .activity-icon {
+    width: 45px;
+    height: 45px;
+    background-color: #e0f2f1;
+    color: #4f46e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .activity-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .activity-time {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .activity-item {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    /* Footer styles */
-    footer {
-      text-align: center;
-      padding: 12px 10px;
-      background: #e0f2f1;
-      color: #333;
-      font-size: 13px;
-      border-top: 1px solid #ccc;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin-top: auto;
-      overflow-wrap: break-word;
+    .activity-icon {
+      margin-bottom: 5px;
     }
-    footer a {
-      color: #00C853;
-      text-decoration: none;
-      margin: 0 6px;
-      white-space: nowrap;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
+  }
   </style>
 </head>
 <body>
   <div class="dash-unique-wrapper">
     <div class="dash-unique-header">
       <h1>Hello, Manager 👋</h1>
+      <div class="username" data-gender="{{ Auth::user()->gender ?? 'male' }}">
+        {{ Auth::user()->name ?? 'Guest' }}
+      </div>
     </div>
 
+    <!-- Stats Cards -->
     <div class="dash-unique-stats">
       <div class="dash-unique-card">
-        <h3>Earnings</h3>
-        <p>$198k</p>
+        <h3><i class="fas fa-dollar-sign"></i> Earnings</h3>
+        <p>${{ number_format($stats['earnings'], 2) }}</p>
       </div>
       <div class="dash-unique-card">
-        <h3>Balance</h3>
-        <p>$2.4k</p>
+        <h3><i class="fas fa-wallet"></i> Balance</h3>
+        <p>${{ number_format($stats['balance'], 2) }}</p>
       </div>
       <div class="dash-unique-card">
-        <h3>Sales</h3>
-        <p>$89k</p>
+        <h3><i class="fas fa-shopping-cart"></i> Sales</h3>
+        <p>${{ number_format($stats['sales'], 2) }}</p>
       </div>
     </div>
 
+    <!-- Charts -->
     <div class="dash-unique-charts">
       <div class="dash-unique-chart-box">
         <h4>Monthly Earnings</h4>
@@ -239,6 +302,25 @@
       </div>
     </div>
 
+    <!-- Recent Activity -->
+    <div class="dash-unique-activity">
+      <h4>Recent Activity</h4>
+      <div class="activity-list">
+        @forelse($activities as $activity)
+        <div class="activity-item">
+          <div class="activity-icon"><i class="{{ $activity->icon ?? 'fas fa-info-circle' }}"></i></div>
+          <div class="activity-content">
+            <p>{{ $activity->message }}</p>
+            <span class="activity-time">{{ $activity->created_at->diffForHumans() }}</span>
+          </div>
+        </div>
+        @empty
+        <p>No recent activity yet.</p>
+        @endforelse
+      </div>
+    </div>
+
+    <!-- Products Table -->
     <div class="dash-unique-product-sell">
       <h4>Product Sell</h4>
       <div class="dash-unique-table-header">
@@ -248,66 +330,26 @@
         <span>Total Sales</span>
       </div>
 
+      @foreach($products as $product)
       <div class="dash-unique-table-row">
         <div class="dash-unique-product-image">
-          <img src="/images/abstract.jpg" alt="Abstract 3D" />
+          <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" />
           <div>
-            <div class="dash-unique-product-name">Abstract 3D</div>
-            <div class="dash-unique-product-desc">Lorem ipsum dolor sit amet</div>
+            <div class="dash-unique-product-name">{{ $product->name }}</div>
+            <div class="dash-unique-product-desc">{{ $product->description }}</div>
           </div>
         </div>
-        <div>23 in stock</div>
-        <div>$46.99</div>
-        <div>28</div>
-      </div>
-
-      <div class="dash-unique-table-row">
-        <div class="dash-unique-product-image">
-          <img src="/images/sapphire.jpg" alt="Sapphire Illustration" />
-          <div>
-            <div class="dash-unique-product-name">Sapphire Illustration</div>
-            <div class="dash-unique-product-desc">Lorem ipsum dolor sit amet</div>
-          </div>
+        <div>
+          <span class="stock-badge {{ $product->stock > 10 ? 'in-stock' : 'low-stock' }}">
+            {{ $product->stock }} in stock
+          </span>
         </div>
-        <div>23 in stock</div>
-        <div>$46.99</div>
-        <div>28</div>
+        <div>${{ number_format($product->price, 2) }}</div>
+        <div>{{ $product->total_sales }}</div>
       </div>
-
-      <div class="dash-unique-table-row">
-        <div class="dash-unique-product-image">
-          <img src="/images/landing.jpg" alt="Landing Page 3D" />
-          <div>
-            <div class="dash-unique-product-name">Landing Page 3D</div>
-            <div class="dash-unique-product-desc">Lorem ipsum dolor sit amet</div>
-          </div>
-        </div>
-        <div>23 in stock</div>
-        <div>$46.99</div>
-        <div>28</div>
-      </div>
-
-      <div class="dash-unique-table-row">
-        <div class="dash-unique-product-image">
-          <img src="/images/collab.jpg" alt="Collab Illustration" />
-          <div>
-            <div class="dash-unique-product-name">Collab Illustration</div>
-            <div class="dash-unique-product-desc">Lorem ipsum dolor sit amet</div>
-          </div>
-        </div>
-        <div>23 in stock</div>
-        <div>$46.99</div>
-        <div>28</div>
-      </div>
+      @endforeach
     </div>
   </div>
-
-  <footer>
-    &copy; 2025 Your Company Name. All rights reserved. |
-    <a href="/privacy-policy">Privacy Policy</a> |
-    Contact: <a href="mailto:support@yourcompany.com">support@yourcompany.com</a> |
-    Phone: <a href="tel:+1234567890">+1 (234) 567-890</a>
-  </footer>
 
   <script>
     const barCtx = document.getElementById('barChart').getContext('2d');
@@ -324,14 +366,8 @@
       },
       options: {
         responsive: true,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          y: {
-            beginAtZero: true
-          }
-        }
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
       }
     });
 
@@ -350,15 +386,17 @@
       options: {
         responsive: true,
         cutout: '70%',
-        plugins: {
-          legend: {
-            position: 'bottom'
-          }
-        }
+        plugins: { legend: { position: 'bottom' } }
       }
     });
+
+    const usernameDiv = document.querySelector('.username');
+    const name = usernameDiv.textContent.trim();
+    const gender = usernameDiv.getAttribute('data-gender');
+    let prefix = (gender === 'male') ? 'Mr. ' : 'Mrs. ';
+    usernameDiv.textContent = prefix + name + " — I'm Proud of you!";
   </script>
 </body>
 </html>
 
-
+@include('manager.footer')

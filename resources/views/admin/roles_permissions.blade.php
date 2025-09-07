@@ -17,7 +17,7 @@
     .container {
       width: 80%;
       margin-left: 240px;
-      margin-top: 70px;
+      margin-top: 60px;
       padding: 20px;
       box-sizing: border-box;
     }
@@ -79,7 +79,7 @@
       transition: background 0.3s ease;
       margin-top: 10px;
     }
-    button:hover { background-color: #3730a3; }
+    button:hover { background-color: #4f46e5; }
 
     .user-result-list {
       border: 1px solid #ccc;

@@ -11,4 +11,9 @@ class SalesController extends Controller
     {
         return view('admin.sales'); 
     }
+
+    public function managerSales()
+    {
+        return view('manager.sales');
+    }
 }

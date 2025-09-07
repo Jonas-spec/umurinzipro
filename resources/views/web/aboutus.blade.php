@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About UMURINZI</title>
+  <title>About IVARA</title>
   <style>
     /* Reset & Base */
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -132,7 +132,7 @@
 
     <!-- Header -->
     <div class="about-header">
-      <h1>About UMURINZI</h1>
+      <h1>About IVARA</h1>
       <p>Founder & CEO: A Visionary Leader Driving Innovation 🌟</p>
     </div>
 
@@ -143,7 +143,7 @@
       </div>
       <div class="about-content">
         <h2>Our Founder & Vision</h2>
-        <p><span class="emoji">💡</span>The UMURINZI was founded by a visionary leader committed to innovation and helping others achieve their dreams through technology and collaboration.</p>
+        <p><span class="emoji">💡</span>The IVARA was founded by a visionary leader committed to innovation and helping others achieve their dreams through technology and collaboration.</p>
         <p>He has a long-term vision to advance the fields of <span class="highlight">technology, mechanics, tailoring, crafts, business,</span> and various trades both regionally and globally.</p>
       </div>
     </div>
@@ -155,9 +155,9 @@
       </div>
       <div class="about-content">
         <h2>Empowering Communities</h2>
-        <p><span class="emoji">👩‍💻</span>Creating opportunities for youth, women, and girls through training, access to technology, and market linkages.</p>
+        <p><span class="emoji">👩</span>Creating opportunities for youth, women, and girls through training, access to technology, and market linkages.</p>
         <p><span class="emoji">🤝</span>Promoting hands-on and technical skills through engagement with experienced professionals, sharing knowledge, and learning together.</p>
-        <p><span class="emoji">🌍</span>Expanding market reach at an international level using technology and professionalism in business.</p>
+        <p><span class="emoji"><i class="fa fa-globe" style="color:blue;"></i></span>Expanding market reach at an international level using technology and professionalism in business.</p>
       </div>
     </div>
 
@@ -171,7 +171,7 @@
         <p>He also introduced a new model to teach children about entrepreneurship at an early age through <span class="highlight">Digital Service Link</span> projects, aiming to nurture innovation and foster contributions to national development.</p>
         <p>He envisions a future where every citizen has access to reliable services from anywhere and promotes collaboration among professionals in different trades through technology.</p>
         <div class="about-figure">
-          “UMURINZI is not just a business – it is a platform for support, collaboration, uniqueness, and growth rooted in the values of Integrity, Collaboration, Achievement, Innovation, and Excellence.”
+          “IVARA is not just a business – it is a platform for support, collaboration, uniqueness, and growth rooted in the values of Integrity, Collaboration, Achievement, Innovation, and Excellence.”
         </div>
       </div>
     </div>

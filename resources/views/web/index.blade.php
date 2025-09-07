@@ -10,7 +10,7 @@
         /* Scroll to Top Button Styles */
         #scrollToTopBtn {
             position: fixed;
-            bottom: 30px;
+            bottom: 75px;
             right: 30px;
             width: 36px;
             height: 36px;

@@ -8,79 +8,57 @@ use App\Models\Transaction;
 use App\Models\Activity;
 use App\Events\ActivityCreated;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Connection;
 
 class ConnectionController extends Controller
 {
     /**
-     * Redirect dashboard route to mediatorDashboard.
+     * Show mediator selection page.
      */
-    public function index()
+    public function showMediatorSelection()
     {
-        $user = auth()->user();
+        return view('mediator.select'); 
+    }
 
-        // Get mediator profile
-        $mediator = Mediator::where('user_id', $user->id)->first();
+    /**
+     * Handle mediator selection and redirect to dashboard.
+     */
+    public function goToMediatorDashboard(Request $request)
+    {
+        $user = Auth::user();
 
-        // Optional fallback
-        if (!$mediator) {
-            $mediator = (object) [
-                'level' => 'N/A',
-                'total_transactions' => 0,
-                'commission_percentage' => 0,
-                'status' => 'inactive',
-            ];
+        if (!$user->mediator) {
+            $user->mediator()->create([]);
         }
 
-        // Get mediator's transactions
-        $transactions = Transaction::where('mediator_id', $mediator->id ?? 0)
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('mediator.connections', compact('mediator', 'transactions'));
+        return redirect()->route('mediator.index');
     }
 
-    public function dashboard()
-    {
-        return $this->mediatorDashboard();
-    }
-
-    public function adminConnections()
-    {
-        $transactions = Transaction::with('mediator.user', 'client')->get();
-        $totalTransactions = $transactions->count();
-        $totalMediators = Mediator::count();
-        $totalClients = \App\Models\Client::count();
-        $mediators = Mediator::with('user')->get();
-
-        return view('admin.connections', compact(
-            'transactions',
-            'totalTransactions',
-            'totalMediators',
-            'totalClients',
-            'mediators'
-        ));
-    }
-
+    /**
+     * Mediator dashboard.
+     */
     public function mediatorDashboard()
     {
-        $mediator = Auth::user()->mediator; // One-to-one relation
+        $mediator = Auth::user()->mediator;
 
         if (!$mediator) {
             return redirect()->back()->with('error', 'No mediator profile found.');
         }
 
         $totalClients = $mediator->total_clients ?? Transaction::where('mediator_id', $mediator->id)
-            ->distinct('client_id')
-            ->count('client_id');
+            ->distinct('client_id')->count('client_id');
 
         $totalTransactions = $mediator->total_transactions ?? Transaction::where('mediator_id', $mediator->id)
             ->count();
 
         $level = ucfirst($mediator->level ?? 'junior');
 
-        return view('mediator.dashboard', compact('mediator', 'totalClients', 'totalTransactions', 'level'));
+        return view('mediator.index', compact('mediator', 'totalClients', 'totalTransactions', 'level'));
     }
 
+    /**
+     * Mediator's own transactions.
+     */
     public function myTransactions()
     {
         $mediator = Auth::user()->mediator;
@@ -96,16 +74,9 @@ class ConnectionController extends Controller
         return view('mediator.transactions', compact('transactions'));
     }
 
-    public function connections()
-    {
-        $mediators = Mediator::with('user')->get();
-        $transactions = Transaction::with(['mediator.user', 'client'])
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('admin.connections', compact('mediators', 'transactions'));
-    }
-
+    /**
+     * Admin: list all mediators and transactions.
+     */
     public function mediators()
     {
         $mediators = Mediator::with('user')->get();
@@ -116,13 +87,15 @@ class ConnectionController extends Controller
         return view('admin.mediators', compact('mediators', 'transactions'));
     }
 
+    /**
+     * Admin approves mediator.
+     */
     public function approveMediator($id)
     {
         $mediator = Mediator::findOrFail($id);
         $mediator->status = 'active';
         $mediator->save();
 
-        // Log activity
         $activity = Activity::create([
             'message' => 'Mediator approved: ' . $mediator->user->name,
             'icon'    => 'fas fa-user-check',
@@ -132,6 +105,9 @@ class ConnectionController extends Controller
         return redirect()->back()->with('success','Mediator activated successfully.');
     }
 
+    /**
+     * Admin approves transaction and updates mediator stats.
+     */
     public function approveTransaction($id)
     {
         $transaction = Transaction::findOrFail($id);
@@ -139,7 +115,6 @@ class ConnectionController extends Controller
         $transaction->save();
 
         $mediator = $transaction->mediator;
-
         $mediator->total_transactions = Transaction::where('mediator_id', $mediator->id)->count();
         $mediator->total_clients = Transaction::where('mediator_id', $mediator->id)
             ->distinct('client_id')
@@ -152,7 +127,6 @@ class ConnectionController extends Controller
 
         $mediator->save();
 
-        // Log activity
         $activity = Activity::create([
             'message' => 'Transaction approved (ID: ' . $transaction->id . ') by admin',
             'icon'    => 'fas fa-check-circle',
@@ -162,6 +136,9 @@ class ConnectionController extends Controller
         return redirect()->back()->with('success','Transaction approved successfully.');
     }
 
+    /**
+     * Update commission for transaction.
+     */
     public function updateCommission(Request $request, $id)
     {
         $request->validate([
@@ -173,7 +150,6 @@ class ConnectionController extends Controller
         $transaction->commission_amount = ($transaction->amount * $transaction->commission_percentage) / 100;
         $transaction->save();
 
-        // Log activity
         $activity = Activity::create([
             'message' => 'Commission updated for transaction ID: ' . $transaction->id,
             'icon'    => 'fas fa-percentage',
@@ -186,6 +162,9 @@ class ConnectionController extends Controller
         ]);
     }
 
+    /**
+     * Mark transaction as paid.
+     */
     public function markPaid($id)
     {
         $transaction = Transaction::findOrFail($id);
@@ -193,7 +172,6 @@ class ConnectionController extends Controller
         $transaction->paid_at = now();
         $transaction->save();
 
-        // Log activity
         $activity = Activity::create([
             'message' => 'Transaction marked as paid (ID: ' . $transaction->id . ')',
             'icon'    => 'fas fa-money-bill-wave',
@@ -204,5 +182,88 @@ class ConnectionController extends Controller
             'success' => true,
             'message' => 'Transaction marked as paid'
         ]);
+    }
+
+    /**
+     * Handle generic business type selection for user.
+     */
+    public function selectBusiness(Request $request)
+    {
+        $user = Auth::user();
+        $type = $request->input('business_type');
+
+        switch ($type) {
+            case 'Mediator':
+                if (!$user->mediator) $user->mediator()->create([]);
+                return redirect()->route('mediator.index');
+
+            case 'Tailor':
+                if (!$user->tailor) $user->tailor()->create([]);
+                return redirect()->route('tailor.dashboard');
+
+            case 'Technician':
+                if (!$user->technician) $user->technician()->create([]);
+                return redirect()->route('technician.dashboard');
+
+            case 'BusinessPerson':
+                return redirect()->route('businessperson.dashboard');
+
+            case 'Client':
+                return redirect()->route('client.dashboard');
+        }
+
+        return redirect()->back()->with('error', 'Invalid selection');
+    }
+
+    /**
+     * Admin: view all connections with pagination.
+     */
+    public function adminConnections(Request $request)
+    {
+        $perPage = $request->input('per_page', 15);
+
+        $connections = Connection::with(['mediator','client'])
+            ->latest()
+            ->paginate($perPage);
+
+        return view('admin.connections', compact('connections'));
+    }
+
+    /**
+     * Admin: View all mediator activities.
+     */
+    public function adminMediatorActivities()
+    {
+        $activities = Activity::with(['mediator','client'])
+                      ->orderBy('created_at','desc')
+                      ->paginate(20);
+        return view('admin.mediator_activities', compact('activities'));
+    }
+
+    /**
+     * Mediator: View own activities.
+     */
+    public function mediatorActivities()
+    {
+        $mediatorId = auth()->id();
+        $activities = Activity::with('client')
+                      ->where('mediator_id', $mediatorId)
+                      ->orderBy('created_at','desc')
+                      ->paginate(20);
+        return view('mediator.activities', compact('activities'));
+    }
+    
+    /**
+     * Manager: View connections.
+     */
+    public function managerConnections(Request $request)
+    {
+        $perPage = $request->input('per_page', 15);
+
+        $connections = Connection::with(['mediator','client'])
+            ->latest()
+            ->paginate($perPage);
+
+        return view('manager.connections', compact('connections'));
     }
 }

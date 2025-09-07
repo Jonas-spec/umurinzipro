@@ -15,12 +15,23 @@ class DevicesExport implements FromCollection, WithHeadings, WithStyles, WithDra
     protected $startDate;
     protected $endDate;
 
-    public function __construct($startDate, $endDate)
+    /**
+     * Constructor to accept start and end dates.
+     *
+     * @param string|null $startDate
+     * @param string|null $endDate
+     */
+    public function __construct($startDate = null, $endDate = null)
     {
         $this->startDate = $startDate;
         $this->endDate = $endDate;
     }
 
+    /**
+     * Collection of devices to export.
+     *
+     * @return \Illuminate\Support\Collection
+     */
     public function collection()
     {
         $query = Device::with(['client', 'technician']);
@@ -35,6 +46,7 @@ class DevicesExport implements FromCollection, WithHeadings, WithStyles, WithDra
 
         $devices = $query->get();
 
+        // Map devices to Excel rows
         return $devices->map(function ($device) {
             return [
                 $device->client->name ?? 'N/A',
@@ -48,6 +60,11 @@ class DevicesExport implements FromCollection, WithHeadings, WithStyles, WithDra
         });
     }
 
+    /**
+     * Headings for Excel sheet.
+     *
+     * @return array
+     */
     public function headings(): array
     {
         return [
@@ -61,6 +78,12 @@ class DevicesExport implements FromCollection, WithHeadings, WithStyles, WithDra
         ];
     }
 
+    /**
+     * Apply styles to the worksheet.
+     *
+     * @param Worksheet $sheet
+     * @return array
+     */
     public function styles(Worksheet $sheet)
     {
         return [
@@ -71,12 +94,17 @@ class DevicesExport implements FromCollection, WithHeadings, WithStyles, WithDra
         ];
     }
 
+    /**
+     * Add company logo to Excel sheet.
+     *
+     * @return Drawing|array
+     */
     public function drawings()
     {
         $drawing = new Drawing();
         $drawing->setName('Logo');
         $drawing->setDescription('Company Logo');
-        $drawing->setPath(public_path('images/company_logo.png')); // path to your logo
+        $drawing->setPath(public_path('images/company_logo.png')); // make sure logo exists
         $drawing->setHeight(70);
         $drawing->setCoordinates('A1');
 

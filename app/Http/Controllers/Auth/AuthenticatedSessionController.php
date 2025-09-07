@@ -64,7 +64,7 @@ class AuthenticatedSessionController extends Controller
             'mechanic'      => redirect()->route('mechanic.dashboard'),
             'tailor'        => redirect()->route('tailor.dashboard'),
             'craftsperson'  => redirect()->route('craftsperson.dashboard'),
-            'mediator'      => redirect()->route('mediator.dashboard'),
+            'mediator'      => redirect()->route('mediator.index'),
             'client'        => redirect()->route('client.dashboard'),
             default         => redirect()->route('register2'), // all other roles go to auth.register2
         };

@@ -50,7 +50,7 @@
         }
 
         .technician-modal-btn {
-            background-color: #007bff;
+            background-color: #4f46e5;
             color: white;
             padding: 8px 12px;
             border: none;
@@ -59,7 +59,7 @@
         }
 
         .technician-modal-btn:hover {
-            background-color: #0056b3;
+            background-color: #4f46e5;
         }
 
         /* Base Styling */
@@ -89,7 +89,7 @@
 
         .technician-add-button {
             display: inline-block;
-            background-color: #28a745;
+            background-color: #4f46e5;
             color: #fff;
             padding: 6px 12px;
             text-decoration: none;
@@ -138,7 +138,7 @@
         }
 
         .technician-view-btn {
-            color: #007bff;
+            color: #4f46e5;
         }
 
         .technician-edit-btn {

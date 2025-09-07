@@ -13,7 +13,7 @@
     /* Reset */
     body, html {
       margin: 0; padding: 0; height: 100%;
-      background: #0A1128;
+      background: #4f46e5;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
       justify-content: center;
@@ -32,9 +32,7 @@
       background-color: #fff;
       color: #071839;
     }
-    .shadow {
-      box-shadow: 0 8px 24px rgba(255, 182, 0, 0.4);
-    }
+    
     .rounded-lg {
       border-radius: 0.75rem;
     }
@@ -57,8 +55,7 @@
       font-weight: 700;
       margin-bottom: 1.5rem;
       text-align: center;
-      color: #FFB600;
-      text-shadow: 0 0 8px rgba(255, 182, 0, 0.8);
+      color: #4f46e5;
     }
 
     /* Buttons container */
@@ -93,18 +90,16 @@
     }
     a.bg-blue-600:hover {
       background-color: #1d4ed8;
-      box-shadow: 0 0 30px #FFB600;
       color: #0A1128;
     }
 
     a.bg-green-600 {
-      background-color: #16a34a;
+      background-color: #4f46e5;
       color: white;
-      box-shadow: 0 0 12px #16a34aaa;
+      box-shadow: 0 0 12px #4f46e5;
     }
     a.bg-green-600:hover {
-      background-color: #15803d;
-      box-shadow: 0 0 30px #FFB600;
+      background-color: #4f46e5;
       color: #0A1128;
     }
 

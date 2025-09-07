@@ -22,6 +22,11 @@ class InventoryController extends Controller
         // Broadcast activity to others
         broadcast(new ActivityCreated($activity))->toOthers();
 
-        return view('admin.inventory'); // Ensure this Blade exists
+        return view('admin.inventory'); 
+    }
+
+     public function managerInventory()
+    {
+        return view('manager.inventory');
     }
 }

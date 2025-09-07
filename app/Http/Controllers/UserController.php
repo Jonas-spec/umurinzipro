@@ -57,7 +57,7 @@ class UserController extends Controller
             $user->syncRoles($request->roles); // assign multiple roles by name
         }
 
-        return redirect()->route('admin.users.index')->with('success', 'User added successfully.');
+        return redirect()->route('admin.users')->with('success', 'User added successfully.');
     }
 
     /**
@@ -93,7 +93,7 @@ class UserController extends Controller
             $user->syncRoles($request->roles); // update user roles
         }
 
-        return redirect()->route('admin.users.index')->with('success', 'User updated successfully.');
+        return redirect()->route('admin.users')->with('success', 'User updated successfully.');
     }
 
     /**
@@ -102,7 +102,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $user->delete();
-        return redirect()->route('admin.users.index')->with('success', 'User deleted successfully.');
+        return redirect()->route('admin.users')->with('success', 'User deleted successfully.');
     }
 
     /**
@@ -127,7 +127,7 @@ class UserController extends Controller
 
         $user->syncRoles([$request->role]);
 
-        return redirect()->route('admin.users.index')->with('success', 'User role updated successfully.');
+        return redirect()->route('admin.users')->with('success', 'User role updated successfully.');
     }
 
     /**

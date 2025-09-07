@@ -18,6 +18,16 @@ class TeamController extends Controller
     }
 
     /**
+     * Display first team member in manager panel.
+     * (you can change this to all if you want a table)
+     */
+         public function managerIndex()
+     {
+         $team = Team::all();   
+         return view('manager.create_team', compact('team'));
+     }     
+
+    /**
      * Show form to create a new team member (Admin).
      */
     public function create()
@@ -33,13 +43,13 @@ class TeamController extends Controller
     {
         $request->validate([
             'full_name' => 'required|string|max:100',
-            'position' => 'required|string|max:100',
-            'contact' => 'nullable|string|max:50',
-            'email' => 'nullable|email|max:100',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'facebook' => 'nullable|url',
-            'twitter' => 'nullable|url',
-            'linkedin' => 'nullable|url',
+            'position'  => 'required|string|max:100',
+            'contact'   => 'nullable|string|max:50',
+            'email'     => 'nullable|email|max:100',
+            'image'     => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'facebook'  => 'nullable|url',
+            'twitter'   => 'nullable|url',
+            'linkedin'  => 'nullable|url',
             'instagram' => 'nullable|url',
         ]);
 
@@ -52,9 +62,10 @@ class TeamController extends Controller
         // Default status is unpublished
         $data['status'] = 'unpublished';
 
-        Team::create($data);
+        $team = Team::create($data);
 
-        return redirect()->back()->with('success', 'Team member added successfully!');
+        // $team is an Eloquent model, so we can safely use $team->id here
+        return redirect()->back()->with('success', 'Team member added successfully! ID: ' . $team->id);
     }
 
     /**
@@ -87,13 +98,13 @@ class TeamController extends Controller
 
         $request->validate([
             'full_name' => 'required|string|max:100',
-            'position' => 'required|string|max:100',
-            'contact' => 'nullable|string|max:50',
-            'email' => 'nullable|email|max:100',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'facebook' => 'nullable|url',
-            'twitter' => 'nullable|url',
-            'linkedin' => 'nullable|url',
+            'position'  => 'required|string|max:100',
+            'contact'   => 'nullable|string|max:50',
+            'email'     => 'nullable|email|max:100',
+            'image'     => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'facebook'  => 'nullable|url',
+            'twitter'   => 'nullable|url',
+            'linkedin'  => 'nullable|url',
             'instagram' => 'nullable|url',
         ]);
 
@@ -105,7 +116,7 @@ class TeamController extends Controller
 
         $member->update($data);
 
-        return redirect()->back()->with('success', 'Team member updated successfully!');
+        return redirect()->back()->with('success', 'Team member updated successfully! ID: ' . $member->id);
     }
 
     /**
@@ -122,7 +133,7 @@ class TeamController extends Controller
 
         $member->delete();
 
-        return redirect()->back()->with('success', 'Team member deleted successfully!');
+        return redirect()->back()->with('success', 'Team member deleted successfully! ID: ' . $member->id);
     }
 
     /**

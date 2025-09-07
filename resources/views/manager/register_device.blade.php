@@ -1,4 +1,5 @@
-
+@include('manager.header')
+@include('manager.sidebar')
 <!DOCTYPE html>
 <html lang="en" >
 <head>
@@ -11,7 +12,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0; padding: 20px; background: #f5f7fa; color: #333;
+      margin 0; padding: 20px; background: #f5f7fa; color: #333;
       min-height: 100vh;
       display: flex; flex-direction: column; align-items: center;
     }
@@ -561,3 +562,4 @@
 
 </body>
 </html>
+@include('manager.footer')

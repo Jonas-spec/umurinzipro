@@ -111,6 +111,22 @@
       color: red;
     }
 
+    .alert {
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .alert-danger {
+      background: #ffe6e6;
+      color: #cc0000;
+      border: 1px solid #cc0000;
+    }
+    .alert-success {
+      background: #e6ffed;
+      color: #008000;
+      border: 1px solid #008000;
+    }
+
     button[type="submit"] {
       background-color: rgb(255, 182, 0);
       color: white;
@@ -220,33 +236,51 @@
 <body>
   <div class="register-container">
     <div class="register-left">
-      <form method="POST" action="{{ route('register') }}">
-        @csrf
 
+      {{-- ✅ Show Success Message --}}
+      @if (session('success'))
+          <div class="alert alert-success">
+              {{ session('success') }}
+          </div>
+      @endif
+
+      {{-- ✅ Show Validation Errors --}}
+      @if ($errors->any())
+          <div class="alert alert-danger">
+              <ul>
+                  @foreach ($errors->all() as $error)
+                      <li>{{ $error }}</li>
+                  @endforeach
+              </ul>
+          </div>
+      @endif
+
+      <form method="POST" action="{{ route('register.submit') }}">
+         @csrf
         <div class="form-title">Create your account</div>
         <div class="form-subtitle">Join us and get unlimited access to data &amp; information.</div>
 
         <label for="name">Full Name *</label>
-        <input id="name" type="text" name="name" required placeholder="Enter your full name" oninput="validateField(this, /^[a-zA-Z\s]{3,}$/)" />
+        <input id="name" type="text" name="name" value="{{ old('name') }}" required placeholder="Enter your full name" oninput="validateField(this, /^[a-zA-Z\s]{3,}$/)" />
         <div id="name-feedback" class="feedback"></div>
 
         <label for="username">Username *</label>
-        <input id="username" type="text" name="username" required placeholder="Choose a username" oninput="validateField(this, /^[a-zA-Z0-9_]{3,}$/)" />
+        <input id="username" type="text" name="username" value="{{ old('username') }}" required placeholder="Choose a username" oninput="validateField(this, /^[a-zA-Z0-9_]{3,}$/)" />
         <div id="username-feedback" class="feedback"></div>
 
         <label for="phone">Phone Number *</label>
         <div class="phone-group">
           <select name="country_code" required>
-            <option value="RW - 250" selected>RW - 250</option>
-            <option value="US - 1">US - 1</option>
-            <option value="KE - 254">KE - 254</option>
+              <option value="250" {{ old('country_code') == '250' ? 'selected' : '' }}>RW - 250</option>
+              <option value="1" {{ old('country_code') == '1' ? 'selected' : '' }}>US - 1</option>
+              <option value="254" {{ old('country_code') == '254' ? 'selected' : '' }}>KE - 254</option>
           </select>
-          <input type="text" name="phone" placeholder="e.g. 787832490" required oninput="validateField(this, /^[0-9]{9}$/)" />
+          <input type="text" name="phone" value="{{ old('phone') }}" placeholder="e.g. 787832490" required oninput="validateField(this, /^[0-9]{9}$/)" />
         </div>
         <div id="phone-feedback" class="feedback"></div>
 
         <label for="email">Email *</label>
-        <input id="email" type="email" name="email" required placeholder="Enter your email address" oninput="validateEmail()" />
+        <input id="email" type="email" name="email" value="{{ old('email') }}" required placeholder="Enter your email address" oninput="validateEmail()" />
         <div id="email-feedback" class="feedback"></div>
 
         <label for="password">Password *</label>
@@ -287,12 +321,14 @@
 
     function validateField(input, regex) {
       const feedback = document.getElementById(input.id + '-feedback');
-      if (regex.test(input.value)) {
-        feedback.textContent = '✔ Accepted';
-        feedback.className = 'feedback accepted';
-      } else {
-        feedback.textContent = '✖ Not Accepted';
-        feedback.className = 'feedback not-accepted';
+      if (feedback) {
+        if (regex.test(input.value)) {
+          feedback.textContent = '✔ Accepted';
+          feedback.className = 'feedback accepted';
+        } else {
+          feedback.textContent = '✖ Not Accepted';
+          feedback.className = 'feedback not-accepted';
+        }
       }
     }
 

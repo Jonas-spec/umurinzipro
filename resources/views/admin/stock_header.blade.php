@@ -19,7 +19,7 @@
       display: flex;
       background-color: #1e293b; /* Dark blue-gray */
       padding: 0;
-      width: 100%;
+      width: 60%;
       margin-left: 5px;
       margin-top: 0px;
       list-style: none;
@@ -44,7 +44,7 @@
 
     /* Active link styling */
     .hsidebar-nav a.active {
-      background-color: #3b82f6; /* Highlighted blue */
+      background-color: #4f46e5; /* Highlighted blue */
     }
 
     /* Responsive: stack links on small screens */

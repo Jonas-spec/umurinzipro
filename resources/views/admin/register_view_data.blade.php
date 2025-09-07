@@ -70,7 +70,7 @@
             cursor: pointer;
         }
 
-        .view-btn { color: blue; }
+        .view-btn { color: #4f46e5; }
         .edit-btn { color: orange; }
         .delete-btn { color: red; }
 

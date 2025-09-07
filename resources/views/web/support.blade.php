@@ -91,9 +91,9 @@
 
 <!-- Floating emojis -->
 <span class="floating-emoji" style="top:10%; left:5%;">💡</span>
-<span class="floating-emoji" style="top:20%; left:85%;">🚀</span>
+<span class="floating-emoji" style="top:20%; left:85%;"><i class="fa fa-rocket" style="color:orange;"></i></span>
 <span class="floating-emoji" style="top:70%; left:10%;">🤝</span>
-<span class="floating-emoji" style="top:60%; left:75%;">📞</span>
+<span class="floating-emoji" style="top:60%; left:75%;"><i class="fa fa-phone" style="color:blue;"></i></span>
 
 <div class="container">
   <!-- Top Row -->
@@ -110,8 +110,8 @@
 
     <div class="center-section">
       <h2>Contact & Help</h2>
-      <p>📞 Call us anytime: <a href="tel:+250788446936">+250788446936</a></p>
-      <p>✉️ Email: <a href="mailto:info@ivara.rw">info@ivara.rw</a></p>
+      <p><i class="fa fa-phone" style="color:white;"></i> <a href="tel:+250788446936">+250788446936</a></p>
+      <p><i class="fa fa-envelope"></i> <a href="mailto:info@ivara.rw">info@ivara.rw</a></p>
       <p>Our team is ready to guide you through any challenges, provide solutions, and ensure your success!</p>
     </div>
 
@@ -123,15 +123,15 @@
   <!-- Bottom Row -->
   <div class="bottom-row">
     <div>
-      <h3>Community Support 🤝</h3>
+      <h3>Community Support <i class="fa fa-hand-holding-heart" style="color:orange;"></i></h3>
       <p>Engage with our network to share knowledge, skills, and mentorship.</p>
     </div>
     <div>
-      <h3>Workshops & Learning 📘</h3>
+      <h3>Workshops & Learning <i class="fa fa-book-open" style="color:blue;"></i></h3>
       <p>Access tutorials, workshops, and events to enhance technical and business skills.</p>
     </div>
     <div>
-      <h3>Innovation 💡</h3>
+      <h3>Innovation <i class="fa fa-brain" style="color:purple;"></i></h3>
       <p>Transform ideas into actionable solutions with guidance from our experts.</p>
     </div>
   </div>

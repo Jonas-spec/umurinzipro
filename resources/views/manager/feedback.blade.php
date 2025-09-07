@@ -1,3 +1,6 @@
+@include('manager.header')
+@include('manager.sidebar')
+@include('manager.connect')
 
 <!DOCTYPE html>
 <html lang="en">
@@ -235,3 +238,4 @@
 </body>
 </html>
 
+@include('manager.footer')

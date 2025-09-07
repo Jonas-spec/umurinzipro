@@ -17,12 +17,14 @@ class User extends Authenticatable
      * @var string[]
      */
     protected $fillable = [
-        'name',
-        'username',
-        'country_code',
-        'phone',
-        'email',
-        'password',
+    'name',
+    'username',
+    'country_code',
+    'phone',
+    'email',
+    'password',
+    'role',
+    'status',
     ];
 
     /**
@@ -61,4 +63,15 @@ class User extends Authenticatable
         return $this->hasMany(Transaction::class, 'client_id'); 
         // 'client_id' is the foreign key in the transactions table
     }
+    // app/Models/User.php
+    public function mediator()
+    {
+        return $this->hasOne(Mediator::class);
+    }
+     
+    public function devices()
+{
+    return $this->hasMany(Device::class, 'client_id'); // assumes Device has client_id column
+}
+
 }

@@ -128,15 +128,15 @@
 .invoice-container { width: 75%; margin-left: 260px; margin-top:45px; padding: 25px 35px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #222; }
 .invoice-container h1 { font-size: 28px; font-weight: 700; color: #0a0000ff; margin-bottom: 25px; }
 .invoice-container .form-label { font-size: 15px; color: #444; font-weight: 600;margin-bottom: 6px;display: block;transition: color 0.3s ease, transform 0.3s ease; }
-.invoice-container .form-label:hover {color: #2d6cdf;transform: translateX(3px);}
+.invoice-container .form-label:hover {color: #4f46e5;transform: translateX(3px);}
 .invoice-container input:focus + .form-label,
 .invoice-container select:focus + .form-label {color: #5f5c5c;font-weight: 700;}
 .invoice-container select.form-select, .invoice-container input.form-control, .invoice-container input.form-control-sm { border-radius: 6px; border: 1.5px solid #ced4da; padding: 8px 12px; font-size: 14px; transition: border-color 0.3s; }
 .invoice-container select.form-select:focus, .invoice-container input.form-control:focus, .invoice-container input.form-control-sm:focus { border-color: #5f5c5cff; box-shadow: 0 0 5px rgba(105,109,116,0.4); outline: none; }
-.invoice-container .btn-primary { background-color: #2d6cdf; border-color: #C0C0C0; font-weight: 600; padding: 10px 20px; border-radius: 6px; transition: background-color 0.3s; }
+.invoice-container .btn-primary { background-color: #4f46e5; border-color: #C0C0C0; font-weight: 600; padding: 10px 20px; border-radius: 6px; transition: background-color 0.3s; }
 .invoice-container .btn-primary:hover { background-color: #5f5c5cff; }
-.invoice-container .btn-success { background-color: #28a745; border-color: #28a745; font-weight: 600; padding: 10px 20px; border-radius: 6px; transition: background-color 0.3s; }
-.invoice-container .btn-success:hover { background-color: #1e7e34; }
+.invoice-container .btn-success { background-color: #4f46e5; border-color: #4f46e5; font-weight: 600; padding: 10px 20px; border-radius: 6px; transition: background-color 0.3s; }
+.invoice-container .btn-success:hover { background-color: #4f46e5; }
 .invoice-container .btn-danger { background-color: #dc3545; border-color: #dc3545; font-weight: 600; padding: 8px 18px; border-radius: 6px; transition: background-color 0.3s; }
 .invoice-container .btn-danger:hover { background-color: #b02a37; }
 
@@ -145,7 +145,7 @@
 #invoiceTable { width: 100%; border-collapse: collapse; font-size: 14px; }
 #invoiceTable th, #invoiceTable td { padding: 10px 12px; border-bottom: 1px solid #ddd; text-align: left; }
 #invoiceTable thead tr { background-color: #e6f0ff; }
-#invoiceTable th { font-weight: 600; color: #2d6cdf; }
+#invoiceTable th { font-weight: 600; color: #4f46e5; }
 #invoiceTable td { background-color: #fafafa; }
 .totals-box { background-color: #f0f4ff; padding: 20px; border-radius: 10px; font-size: 15px; box-shadow: inset 0 0 8px rgba(45,108,223,0.1); }
 
@@ -238,7 +238,7 @@
     box-shadow: 0 6px 14px rgba(0,0,0,0.25);
 }
 .payment-card.bank {
-    background: #28a745;
+    background: #4f46e5;
     color: #fff;
     border-radius: 10px;
     padding: 15px;

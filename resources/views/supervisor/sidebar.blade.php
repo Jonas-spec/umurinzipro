@@ -9,30 +9,42 @@
             <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
-        <a href="/clients" class="admin-menu-item">
+
+         <a href="{{ url('supervisor/task_oversight') }}" class="admin-menu-item">
+            <i class="fa fa-tasks"></i>
+            <span class="admin-label">Team & Task Oversight</span>
+        </a>
+
+        <a href="{{ url('supervisor/clients') }}" class="admin-menu-item">
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
-        <a href="/supervisor/meetings" class="admin-menu-item">
+
+        <a href="{{ url('supervisor/meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
-        <a href="/stock" class="admin-menu-item">
+
+        <a href="{{ url('supervisor/stock') }}" class="admin-menu-item">
             <i class="fa fa-boxes"></i>
             <span class="admin-label">Stock Management</span>
         </a>
-        <a href="/transactions" class="admin-menu-item">
+
+        <a href="{{ url('supervisor/daily-transactions') }}" class="admin-menu-item">
             <i class="fa fa-file-invoice-dollar"></i>
             <span class="admin-label">Invoices & Transactions</span>
         </a>
-        <a href="/bookings" class="admin-menu-item">
+
+        <a href="{{ url('supervisor/bookings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>
-        <a href="/reports" class="admin-menu-item">
+
+        <a href="{{ url('supervisor/reports') }}" class="admin-menu-item">
             <i class="fa fa-trophy"></i>
             <span class="admin-label">Reports & Analytics</span>
         </a>
+        
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf
             <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">

@@ -1,114 +1,64 @@
-@include('manager.header')
-@include('manager.sidebar')
+@include($role . '.header')
+@include($role . '.sidebar')
+@include($role . '.connect')
 
 <style>
-.meetings-page {
+/* Container */
+.container {
     width: 80%;
     margin-left: 240px;
-    margin-top: 40px;
-    padding: 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 50px;
+    padding: 1rem;
 }
 
-@media (max-width: 992px) {
-    .meetings-page {
-        width: 100%;
-        margin-left: 0;
-        padding: 15px;
-    }
-}
+/* Headings */
+h1, h2, h3 { font-family: 'Inter', sans-serif; }
+h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
 
-.meetings-success-message {
-    background: #d4edda;
-    color: #155724;
-    padding: 10px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-}
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { border: 1px solid #e5e7eb; padding: 0.75rem 1rem; text-align: left; vertical-align: middle; }
+thead tr { background-color: #f3f4f6; }
+tbody tr:hover { background-color: #f9fafb; }
 
-.meetings-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-.meetings-table th,
-.meetings-table td {
-    border-bottom: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
-}
-
-.meetings-table th {
-    background-color: #f8f9fa;
-}
-
-@media (max-width: 576px) {
-    .meetings-table th, .meetings-table td { font-size:0.85rem; padding:8px; }
-}
+/* Alert messages */
+.bg-green-100 { background-color: #d1fae5; color: #047857; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
 </style>
 
-<div class="meetings-page">
-    <h1>Mediator Meetings</h1>
 
-    <div id="success-message" class="meetings-success-message" style="display:none;"></div>
+<div class="container mx-auto px-4 py-6">
+    <h1 class="text-2xl font-bold mb-4">Mediator Meetings</h1>
 
-    <table class="meetings-table">
-        <thead>
-            <tr>
-                <th>#</th> <!-- Numbering instead of ID -->
-                <th>Time</th>
-                <th>Link</th>
-                <th>Description</th>
-                <th>Created At</th>
-            </tr>
-        </thead>
-        <tbody id="meetings-body">
-            <tr>
-                <td colspan="5" style="text-align:center;">Loading meetings...</td>
-            </tr>
-        </tbody>
-    </table>
+    @if($meetings->isEmpty())
+        <div class="bg-red-100 text-red-800 p-4 rounded">No meeting published!</div>
+    @else
+        <table class="min-w-full bg-white border border-gray-200">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b">Time</th>
+                    <th class="py-2 px-4 border-b">Link</th>
+                    <th class="py-2 px-4 border-b">Description</th>
+                    <th class="py-2 px-4 border-b">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($meetings as $meeting)
+                <tr>
+                    <td class="py-2 px-4 border-b">{{ $meeting->time }}</td>
+                    <td class="py-2 px-4 border-b">
+                        <a href="{{ $meeting->link }}" target="_blank" class="text-blue-500 underline">
+                            Join Meeting
+                        </a>
+                    </td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->description }}</td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->status }}</td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 </div>
 
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    fetchMeetings();
 
-    function fetchMeetings() {
-        fetch("{{ route('manager.meetings.data') }}")
-        .then(response => response.json())
-        .then(data => {
-            const tbody = document.getElementById('meetings-body');
-            tbody.innerHTML = '';
 
-            if(data.length === 0){
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No meetings available</td></tr>`;
-                return;
-            }
-
-            data.forEach((meeting, index) => {  // <-- index added
-                let row = document.createElement('tr');
-
-                row.innerHTML = `
-                    <td>${index + 1}</td>  <!-- Numbering -->
-                    <td>${meeting.time}</td>
-                    <td><a href="${meeting.link}" target="_blank">Join</a></td>
-                    <td>${meeting.description ?? '-'}</td>
-                    <td>${meeting.created_at}</td>
-                `;
-
-                tbody.appendChild(row);
-            });
-        })
-        .catch(error => {
-            console.error('Error fetching meetings:', error);
-        });
-    }
-
-    // Optional: Refresh every 30 seconds
-    setInterval(fetchMeetings, 30000);
-});
-</script>
-
-@include('manager.footer')
+@include($role . '.footer')

@@ -3,60 +3,69 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Device;
+use App\Models\Technician;
+use App\Models\RegisterRepair;
+use App\Models\Order; // For stats
+use App\Models\User;  // If you also want to count users later
 
-class HomeController extends Controller
+class ManagerController extends Controller
 {
     /**
-     * Show the client dashboard.
-     *
-     * @return \Illuminate\View\View
+     * Dashboard (Manager Home)
      */
-   
-    public function adminDashboard()
+    public function index()
     {
-        return view('admin.index');
-    }
-    public function managerDashboard()
-    {
-        return view('manager.index');
+        // === Dashboard Stats ===
+        // Adjust based on your DB schema
+        $earnings = Order::where('status', 'completed')->sum('total_amount');
+        $balance  = $earnings - Order::where('status', 'paid')->sum('total_amount'); 
+        $sales    = Order::count();
+
+        $stats = [
+            'earnings' => $earnings,
+            'balance'  => $balance,
+            'sales'    => $sales,
+        ];
+
+        return view('manager.index', compact('stats'));
     }
 
-    public function supervisorDashboard()
+    /**
+     * Show Register Repair form
+     */
+    public function registerRepair()
     {
-        return view('supervisor.index');
+        return view('manager.register_repair');
     }
 
-    public function businessDashboard()
+    /**
+     * View all registered repairs with relations
+     */
+    public function registerViewData()
     {
-        return view('business.index');
+        $repairs = RegisterRepair::with(['client', 'device', 'technician'])->get();
+
+        return view('manager.view_data', compact('repairs'));
     }
 
-    public function technicianDashboard()
+    /**
+     * Show all devices
+     */
+    public function device()
     {
-        return view('technician.index');
+        $devices = Device::all();
+
+        return view('manager.device', compact('devices'));
     }
 
-    public function mechanicDashboard()
+    /**
+     * Show all technicians
+     */
+    public function technicians()
     {
-        return view('mechanic.index');
-    }
+        $technicians = Technician::all();
 
-    public function tailorDashboard()
-    {
-        return view('tailor.index');
+        return view('manager.technicians', compact('technicians'));
     }
-
-    public function craftspersonDashboard()
-    {
-        return view('craftsperson.index');
-    }
-
-    public function mediatorDashboard()
-    {
-        return view('mediator.index');
-    }  
-    public function clientDashboard()
-    {
-        return view('client.index');
-    }  
 }

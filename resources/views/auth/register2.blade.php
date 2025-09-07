@@ -149,7 +149,7 @@
     'Mechanic': "{{ route('mechanic.dashboard') }}",
     'Tailor': "{{ route('tailor.dashboard') }}",
     'Craftsperson': "{{ route('craftsperson.dashboard') }}",
-    'Mediator': "{{ route('mediator.dashboard') }}",
+    'Mediator': "{{ route('mediator.index') }}",
     'Client': "{{ route('client.dashboard') }}"
   };
 

@@ -178,7 +178,7 @@
             </p>
           </div>
           <div class="biz-image">
-            <img src="{{asset('images/banner.jpeg')}}" alt="Transactions" />
+            <img src="{{asset('images/transactions.png')}}" alt="Transactions" />
           </div>
         </div>
       </div>

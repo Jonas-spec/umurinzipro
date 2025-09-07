@@ -36,7 +36,7 @@
         }
 
         .add-button {
-            background-color: #28a745;
+            background-color: #4f46e5;
             color: #fff;
             padding: 4px 8px;
             text-decoration: none;

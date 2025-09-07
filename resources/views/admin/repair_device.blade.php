@@ -181,7 +181,7 @@
   }
 
   .submit-btn {
-    background-color: #007bff;
+    background-color: #4f46e5;
     color: white;
     padding: 10px 20px;
     border: none;

@@ -9,7 +9,7 @@
             <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
-        <a href="/clients" class="admin-menu-item">
+        <a href="{{ url('/mediator/clients') }}" class="admin-menu-item">
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>

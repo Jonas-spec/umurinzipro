@@ -17,7 +17,7 @@
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="/meetings" class="admin-menu-item">
+        <a href="{{ url('/admin/meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
@@ -45,7 +45,7 @@
             <i class="fa fa-file-invoice-dollar"></i>
             <span class="admin-label">Invoices & payments</span>
         </a>
-        <a href="/bookings" class="admin-menu-item">
+        <a href="{{ url('admin/bookings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>
@@ -63,7 +63,7 @@
         </a>        
         <a href="{{ url('admin/roles_permissions') }}" class="admin-menu-item">
             <i class="fa fa-user-shield"></i>
-            <span class="admin-label">Admin Roles & Permissions</span>
+            <span class="admin-label">Roles & Permissions</span>
         </a>
         
         <a href="/reports" class="admin-menu-item">
@@ -73,6 +73,11 @@
         <a href="{{url('/admin/feedback')}}" class="admin-menu-item">
             <i class="fa fa-comments"></i>
             <span class="admin-label">User Feedback</span>
+        </a>
+
+        <a href="{{url('/admin/menu')}}" class="admin-menu-item">
+            <i class="fa fa-comments"></i>
+            <span class="admin-label">Create Menu,Roles & Permissions</span>
         </a>
 
         <a href="{{url('/admin/settings')}}" class="admin-menu-item">
@@ -107,7 +112,7 @@
     transition: width 0.3s ease;
     overflow-x: hidden;
     z-index: 1000;
-    top: 80px;
+    top: 75px;
     left: 0; /* 👈 Fix sidebar to the left */
     height: 87vh;
     margin-left: 0px;

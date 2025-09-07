@@ -14,7 +14,7 @@
     background-color: #fff;
     margin: 0;
     padding: 0.5rem 1rem;
-    color: #202124;
+    color: #4f46e5;
     width: 80%;
     margin-left: 240px;
     margin-top: 80px;
@@ -69,7 +69,7 @@
     cursor: pointer;
   }
   .btn-reply {
-    background-color: #4caf50;
+    background-color: #4f46e5;
     color: white;
   }
   .btn-delete {
@@ -77,7 +77,7 @@
     color: white;
   }
   .btn-reply:hover {
-    background-color: #45a049;
+    background-color: #4f46e5;
   }
   .btn-delete:hover {
     background-color: #e53935;

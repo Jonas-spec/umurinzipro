@@ -15,6 +15,7 @@ use App\Http\Controllers\MechanicController;
 use App\Http\Controllers\TailorController;
 use App\Http\Controllers\CraftsPersonController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\TaskController;
 use App\Http\Controllers\RegisterRepairController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\RepairController;
@@ -37,12 +38,16 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\SalesController;
-use App\Http\Controllers\TransactionsController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\ConnectionController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\DynamicPageController;
+
 
 
 Route::get('/', function () {
@@ -76,6 +81,152 @@ Route::middleware(['auth', 'client'])->group(function () {
     Route::get('/client/dashboard', [HomeController::class, 'clientDashboard'])->name('client.dashboard');
     Route::get('/client', [ClientController::class, 'index'])->name('client.index');
 });
+
+Route::prefix('client')->group(function () {
+
+    // Register & Repair
+    Route::get('/register_repair', [RepairController::class, 'clientRegisterRepair'])
+        ->name('client.register_repair');
+
+    Route::get('/register_repair/view', [RepairController::class, 'clientRegisterViewData'])
+        ->name('client.register_view_data');
+
+    Route::get('/devices', [ClientController::class, 'clientDevices'])
+        ->name('client.device');
+
+    Route::get('/repair_device', [RepairController::class, 'clientRepairDevice'])
+        ->name('client.repair_device');
+
+    Route::get('/reports', [ReportController::class, 'clientReports'])
+    ->name('client.reports');
+    Route::get('/client/transactions/filter', [ReportController::class, 'filterTransactions'])->name('client.transactions.filter');
+
+    Route::get('/register_device', [RepairController::class, 'clientRegisterDevice'])
+        ->name('client.register_device');
+
+     Route::get('/technicians', [ClientController::class, 'clientTechnicians'])
+        ->name('client.technicians');
+    // Meetings
+    Route::get('/meetings', [ClientController::class, 'clientMeetings'])
+        ->name('client.meetings');
+
+    // Bookings & Services
+    Route::get('/bookings', [BookingController::class, 'clientBookings'])
+        ->name('client.bookings');
+
+    // Notifications / SMS
+    Route::get('/notifications', [NotificationController::class, 'clientNotifications'])
+        ->name('client.notifications');
+
+    // User Feedback
+    Route::get('/feedback', [FeedbackController::class, 'clientFeedback'])
+        ->name('client.feedback');
+});
+
+// -------------------- Admin Routes --------------------
+
+// Admin main notifications page
+Route::get('/admin/notifications', [NotificationController::class, 'index'])
+    ->name('admin.notifications')
+    ->middleware('auth');
+
+// Admin SMS notifications page
+Route::get('/admin/notifications/sms', [NotificationController::class, 'notificationsSms'])
+    ->name('admin.notifications.sms')
+    ->middleware('auth');
+
+// Add a new notification (store)
+Route::post('/admin/notifications/store', [NotificationController::class, 'store'])
+    ->name('admin.notifications.store')
+    ->middleware('auth');
+
+// Mark a single notification as read
+Route::patch('/admin/notifications/{id}/mark-read', [NotificationController::class, 'markRead'])
+    ->name('admin.notifications.markRead')
+    ->middleware('auth');
+
+// Mark all notifications as read
+Route::patch('/admin/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])
+    ->name('admin.notifications.markAllRead')
+    ->middleware('auth');
+
+// Delete a single notification
+Route::delete('/admin/notifications/{id}', [NotificationController::class, 'destroy'])
+    ->name('admin.notifications.destroy')
+    ->middleware('auth');
+
+
+// -------------------- Supervisor Routes --------------------
+
+// Supervisor can also view notifications page
+Route::get('/supervisor/notifications', [NotificationController::class, 'index'])
+    ->name('supervisor.notifications')
+    ->middleware('auth');
+
+
+// -------------------- Client Routes --------------------
+
+// Client-specific notifications
+Route::get('/client/notifications', [NotificationController::class, 'clientNotifications'])
+    ->name('client.notifications')
+    ->middleware('auth');
+
+// Clients can mark their notifications as read
+Route::patch('/client/notifications/{id}/mark-read', [NotificationController::class, 'markRead'])
+    ->name('client.notifications.markRead')
+    ->middleware('auth');
+
+// Clients can mark all notifications as read
+Route::patch('/client/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])
+    ->name('client.notifications.markAllRead')
+    ->middleware('auth');
+
+// Clients can delete their notifications
+Route::delete('/client/notifications/{id}', [NotificationController::class, 'destroy'])
+    ->name('client.notifications.destroy')
+    ->middleware('auth');
+
+// Show client profile
+Route::get('/client/profile/{client}', [ClientController::class, 'dashboard'])
+    ->name('client.profile.show')
+    ->middleware('auth');
+
+// Update client profile
+Route::put('/client/profile/{client}', [ClientController::class, 'update'])
+    ->name('client.profile.update')
+    ->middleware('auth');
+
+// Dashboard / Profile
+Route::middleware('auth')->group(function() {
+    Route::get('/client/dashboard', [ClientController::class, 'dashboard'])->name('client.dashboard');
+    Route::post('/client/profile/update/{client}', [ClientController::class, 'update'])->name('client.update');
+
+    // Transactions AJAX filter
+    Route::get('/client/transactions/filter', [ClientController::class, 'filterTransactions'])->name('client.transactions.filter');
+});
+
+
+// Client store device
+Route::post('/client/devices', [DeviceController::class, 'store'])
+    ->name('client.devices.store')
+    ->middleware('auth');
+
+// Client store repair
+Route::post('/client/repairs', [RepairController::class, 'store'])
+    ->name('client.repairs.store')
+    ->middleware('auth');
+
+// Client store transaction
+Route::post('/client/transactions', [TransactionController::class, 'store'])
+    ->name('client.transactions.store')
+    ->middleware('auth');
+
+// Client store notification
+Route::post('/client/notifications', [NotificationController::class, 'store'])
+    ->name('client.notifications.store')
+    ->middleware('auth');
+
+
 
 // Step 1: Show client form (step=1)
 Route::get('/register', function () {
@@ -132,7 +283,22 @@ Route::middleware(['auth', 'supervisor'])->group(function () {
     Route::get('/supervisor/dashboard', [HomeController::class, 'supervisorDashboard'])->name('supervisor.dashboard');
 });
 Route::prefix('supervisor')->name('supervisor.')->middleware(['auth', 'supervisor'])->group(function () {
-    Route::get('/', [SupervisorController::class, 'index'])->name('index'); 
+Route::get('/', [SupervisorController::class, 'index'])->name('index'); 
+});
+
+Route::prefix('supervisor')->name('supervisor.')->group(function () {
+    // Dashboard / Pages
+    Route::get('/clients', [ClientController::class, 'supervisorClients'])->name('clients');
+    Route::get('/task_oversight', [SupervisorController::class, 'task_oversight'])->name('task_oversight');
+    Route::get('/meetings', [MeetingController::class, 'supervisorMeetings'])->name('meetings');
+    Route::get('/stock', [StockController::class, 'supervisorStock'])->name('stock');
+    Route::get('/daily-transactions', [TransactionController::class, 'supervisorTransactions'])->name('daily-transactions');
+    Route::get('/bookings', [BookingController::class, 'supervisorBookings'])->name('bookings.index');
+    Route::get('/reports', [ReportController::class, 'supervisorReports'])->name('reports');
+
+    // Bookings Actions
+    Route::post('/bookings/{booking}/update', [BookingController::class, 'updateStatus'])->name('bookings.update');
+    Route::delete('/bookings/{booking}/delete', [BookingController::class, 'destroy'])->name('bookings.delete');
 });
 
 
@@ -222,17 +388,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 
-
-// -- Register and Login Routes (no change) -- //
-
-Route::get('/register', [RegisteredUserController::class, 'showRegister'])->name('register');
-Route::post('/register', [RegisteredUserController::class, 'register']);
-
-// Login routes
-Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
-Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
 // Admin dashboard rout
 Route::get('admin/index', function () {
     return view('admin.index');
@@ -240,37 +395,19 @@ Route::get('admin/index', function () {
 Route::get('/admin/index', [AdminController::class, 'dashboard'])
     ->name('admin.dashboard')
     ->middleware('auth');
-// Dashboard
 Route::get('/admin/index', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-
-// Users
 Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
 
-// Role-based dashboards
 Route::middleware(['auth'])->group(function () {
-    Route::get('/manager/index', fn() => view('manager.index'))->name('manager.dashboard');
+   
     Route::get('/supervisor/index', fn() => view('supervisor.index'))->name('supervisor.dashboard');
     Route::get('/auth/register2', fn() => view('auth.register2'))->name('register2');
-    // Add other dashboards as needed
+
 });
+Route::get('/admin/users', [UserController::class, 'index'])
+    ->name('admin.users')
+    ->middleware('auth');
 
-Route::middleware(['auth', 'mediator'])->group(function () {
-    Route::get('/mediator/dashboard', [App\Http\Controllers\HomeController::class, 'mediatorDashboard'])
-        ->name('mediator.dashboard');
-
-    // Optional: redirect /mediator to dashboard
-    Route::get('/mediator', function () {
-        return redirect()->route('mediator.dashboard');
-    })->name('mediator.index');
-
-    // Mediator connections / transactions
-    Route::get('/mediator/connections', [ConnectionController::class, 'mediatorConnections'])
-        ->name('mediator.connections');
-
-    // View single connection / transaction
-    Route::get('/mediator/connections/{id}', [ConnectionController::class, 'mediatorViewConnection'])
-        ->name('mediator.connections.view');
-});
 
 //
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -355,6 +492,8 @@ Route::post('/register2', [RegisteredUser2Controller::class, 'store'])->name('re
 Route::get('/register2', [RegisteredUser2Controller::class, 'show'])->name('register2.show');
 Route::post('/select-business-type', [BusinessTypeController::class, 'select'])->name('business.select');
 
+Route::get('/register2', [RegisteredUserController::class, 'showRegister2'])->name('auth.register2');
+
 // Display Clients,Devices and Technicians data
 
 Route::get('/dashboard', [ActivityReportController::class, 'index'])->name('dashboard');
@@ -391,6 +530,7 @@ Route::prefix('activity-report')->group(function () {
 });
 
 Route::resource('clients', ClientController::class);
+Route::put('/clients/{id}', [ClientController::class, 'update'])->name('clients.update');
 
 //
 Route::prefix('admin')->group(function () {
@@ -481,9 +621,10 @@ Route::delete('/contacts/{id}', [ContactController::class, 'destroy'])->name('co
 Route::middleware(['admin'])->group(function () {
     Route::get('/notifications_sms', [NotificationController::class, 'notificationsSms'])->name('notifications.sms');
 });
+
 Route::middleware(['admin'])->group(function () {
     // Dashboard with links
-    Route::view('/admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+ 
 
     // SMS page
     Route::get('/admin/sms', [SmsController::class, 'index'])->name('admin.sms');
@@ -524,11 +665,24 @@ Route::get('/products', [ProductController::class,'index'])->name('products.inde
 Route::get('/products/{id}', [ProductController::class,'show'])->name('products.show');
 
 Route::middleware(['auth'])->group(function(){
-    Route::post('/orders', [OrderController::class,'store'])->name('orders.store');
+    Route::post('/web/orders', [OrderController::class, 'store'])->name('web.orders.store');
     Route::get('/my-orders', [OrderController::class,'myOrders'])->name('orders.myOrders');
     Route::post('/orders/{id}/delete', [OrderController::class,'destroy'])->name('orders.destroy');
     Route::post('/orders/{id}/confirm', [OrderController::class,'confirmDelivery'])->name('orders.confirm');
 });
+// Display all orders page (this defines 'web.orders')
+    Route::get('/web/orders', [OrderController::class, 'index'])->name('web.orders');
+
+    // Store a new order
+    Route::post('/orders', [OrderController::class, 'store'])->name('web.orders.store');
+
+    // Update an existing order
+    Route::put('/orders/{id}', [OrderController::class, 'update'])->name('orders.update');
+
+    // Delete an order
+    Route::delete('/orders/{id}', [OrderController::class, 'destroy'])->name('orders.destroy');
+
+
 //Admin Products
 Route::middleware(['auth', 'admin'])->group(function () {
     // Existing routes
@@ -565,128 +719,15 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function() {
 });
 
 
-// Redirect old /meetings to /admin/meetings
-Route::get('/meetings', function () {
-    return redirect()->route('admin.meetings');
-});
-
-Route::prefix('admin')->middleware(['auth','admin'])->group(function () {
-    Route::get('/meetings', [MeetingController::class,'index'])->name('admin.meetings');
-    Route::post('/meetings', [MeetingController::class,'store'])->name('meetings.store');
-    Route::get('/meetings/{meeting}/edit', [MeetingController::class,'edit'])->name('meetings.edit');
-    Route::put('/meetings/{meeting}', [MeetingController::class,'update'])->name('meetings.update');
-    Route::delete('/meetings/{meeting}', [MeetingController::class,'destroy'])->name('meetings.destroy');
-    Route::post('/meetings/{meeting}/publish', [MeetingController::class,'publish'])->name('meetings.publish');
-    Route::post('/meetings/{meeting}/unpublish', [MeetingController::class,'unpublish'])->name('meetings.unpublish');
-});
-
-// Manager
-Route::prefix('manager')->name('manager.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'managerMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-Route::get('/manager/meetings/data', [MeetingController::class, 'managerMeetingsData'])->name('manager.meetings.data');
-//Supervisor
-Route::prefix('supervisor')->name('supervisor.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'supervisorMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-// Supervisor routes (existing)
-Route::prefix('supervisor')->name('supervisor.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'supervisorMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// Technician routes
-Route::prefix('technician')->name('technician.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'technicianMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// Mechanic routes
-Route::prefix('mechanic')->name('mechanic.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'mechanicMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// Mediator routes
-Route::prefix('mediator')->name('mediator.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'mediatorMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// BusinessPerson routes
-Route::prefix('businessperson')->name('businessperson.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'businessPersonMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// CraftPerson routes
-Route::prefix('craftsperson')->name('craftsperson.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'craftPersonMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// Tailor routes
-Route::prefix('tailor')->name('tailor.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'tailorMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-// Client routes
-Route::prefix('client')->name('client.')->group(function () {
-    Route::get('meetings', [MeetingController::class, 'clientMeeting'])->name('meetings');
-    Route::get('meetings/{meeting}/edit', [MeetingController::class, 'edit'])->name('meetings.edit');
-    Route::put('meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
-    Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
-    Route::post('meetings/{meeting}/publish', [MeetingController::class, 'publish'])->name('meetings.publish');
-    Route::post('meetings/{meeting}/unpublish', [MeetingController::class, 'unpublish'])->name('meetings.unpublish');
-});
-
-
 //Stock
 Route::get('/stock', [StockController::class, 'displayStock'])->middleware('auth');
 // Or for admin only: ->middleware('admin')
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/stock', [StockController::class, 'displayStock'])->name('stock');
 });
-
+Route::middleware(['auth', 'manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/stock', [ManagerController::class, 'stock'])->name('stock');
+});
 //Inventory
 Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
@@ -700,7 +741,7 @@ Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {
 
 //Transactions
 Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {
-    Route::get('/daily-transactions', [TransactionsController::class, 'index'])->name('daily-transactions');
+    Route::get('/daily-transactions', [TransactionController::class, 'index'])->name('daily-transactions');
 });
 
 
@@ -721,6 +762,12 @@ Route::middleware(['admin'])->group(function () {
     Route::get('admin/learning', [LearningController::class, 'index'])
         ->name('admin.learning');
 });
+
+Route::middleware(['manager'])->group(function () {
+    Route::get('manager/e-learning', [LearningController::class, 'eLearning'])
+        ->name('manager.e-learning');
+});
+
 use App\Http\Controllers\PermissionController;
 
 Route::middleware(['admin'])->group(function () {
@@ -775,40 +822,8 @@ Route::get('/feedback/print/{id}', [FeedbackController::class, 'print'])
 Route::post('/settings/update', [SettingsController::class, 'update'])->name('settings.update');
 
 
-// web.php
-Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/mediators/transactions', [ConnectionController::class, 'index'])
-        ->name('admin.mediators.transactions');
-    Route::post('/mediators/{id}/update-commission', [ConnectionController::class, 'updateCommission'])
-        ->name('admin.mediators.updateCommission');
-    Route::post('/mediators/{id}/mark-paid', [ConnectionController::class, 'markPaid'])
-        ->name('admin.mediators.markPaid');
-});
 
 
-
-Route::middleware(['auth','admin'])->group(function(){
-    Route::get('/admin/mediators', [ConnectionController::class,'mediators'])->name('admin.mediators.index');
-    Route::post('/admin/mediators/{id}/approve', [ConnectionController::class,'approveMediator'])->name('admin.mediators.approve');
-    Route::post('/admin/transactions/{id}/approve', [ConnectionController::class,'approveTransaction'])->name('admin.transactions.approve');
-});
-// Mediator routes (middleware to ensure user is a mediator)
-
-
-// Mediator routes (protected by auth middleware)
-Route::middleware(['auth'])->group(function () {
-
-    // Mediator dashboard
-    Route::get('/mediator/dashboard', [ConnectionController::class, 'dashboard'])
-        ->name('mediator.dashboard');
-
-    // Mediator transactions page
-    Route::get('/mediator/transactions', [ConnectionController::class, 'myTransactions'])
-        ->name('mediator.transactions');
-
-    // Mediator connections page (optional, admin view)
-});
-// Mediator routes
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/connections', [ConnectionController::class, 'adminConnections'])
         ->name('admin.connections');
@@ -837,18 +852,534 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/craftsperson/dashboard', [CraftsPersonController::class, 'dashboard'])
         ->name('craftsperson.dashboard');
 
-    // Mediator
-    Route::get('/mediator/dashboard', [ConnectionController::class, 'dashboard'])
-        ->name('mediator.dashboard');
 
     // Client
-    Route::get('/client/dashboard', [ClientController::class, 'dashboard'])
-        ->name('client.dashboard');
+     Route::get('/client/dashboard', [ClientController::class, 'dashboard'])->name('client.dashboard');
 });
-Route::get('/mediator/dashboard', [ConnectionController::class, 'dashboard'])
-    ->name('mediator.dashboard');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/manager/dashboard', [ManagerController::class, 'index'])
         ->name('manager.index');
+});
+
+// Registration Routes
+Route::get('/register', [RegisteredUserController::class, 'showRegister'])->name('register');
+Route::post('/register', [RegisteredUserController::class, 'register'])->name('register.submit');
+Route::get('/register2', [RegisteredUserController::class, 'showRegister2'])->name('auth.register2');
+
+// Optional: Login route if not already defined
+Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLogin'])->name('login');
+
+// Login Routes
+Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+
+
+//Meetings
+
+use Illuminate\Http\Request;
+use App\Models\Meeting;
+
+Route::middleware(['auth', 'admin'])->group(function () {
+
+    // Show meetings page
+    Route::get('/admin/meetings', function () {
+        $meetings = Meeting::all();
+        return view('admin.meetings', compact('meetings'));
+    });
+
+    // Create new meeting
+    Route::post('/admin/meetings/create', function (Request $request) {
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+            'status' => 'nullable|in:Published,Unpublished',
+            'roles' => 'nullable|array'
+        ]);
+
+        Meeting::create([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+            'status' => $validated['status'] ?? 'Unpublished',
+            'roles' => isset($validated['roles']) ? json_encode($validated['roles']) : null,
+        ]);
+
+        return redirect('/admin/meetings')->with('success', 'Meeting created successfully!');
+    });
+
+    // Delete meeting
+    Route::post('/admin/meetings/{id}/delete', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->delete();
+        return redirect('/admin/meetings')->with('success', 'Meeting deleted successfully!');
+    });
+
+    // Update meeting
+    Route::post('/admin/meetings/{id}/update', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+        ]);
+
+        $meeting->update([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        return redirect('/admin/meetings')->with('success', 'Meeting updated successfully!');
+    });
+
+    // Publish meeting
+    Route::post('/admin/meetings/{id}/publish', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+        $roles = $request->input('roles', []);
+        $meeting->roles = json_encode($roles);
+        $meeting->status = 'Published';
+        $meeting->save();
+        return redirect('/admin/meetings')->with('success', 'Meeting published successfully!');
+    });
+
+    // Unpublish meeting
+    Route::post('/admin/meetings/{id}/unpublish', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->status = 'Unpublished';
+        $meeting->save();
+        return redirect('/admin/meetings')->with('success', 'Meeting unpublished successfully!');
+    });
+
+});
+Route::post('/admin/meetings/{id}/update', [MeetingController::class, 'update'])->name('admin.meetings.update');
+
+//Manager Meetings
+Route::middleware(['auth', 'manager'])->group(function () {
+
+    // Show meetings page
+    Route::get('/manager/meetings', function () {
+        $meetings = Meeting::all();
+        return view('manager.meetings', compact('meetings'));
+    });
+
+    // Create new meeting
+    Route::post('/manager/meetings/create', function (Request $request) {
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+            'status' => 'nullable|in:Published,Unpublished',
+            'roles' => 'nullable|array'
+        ]);
+
+        Meeting::create([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+            'status' => $validated['status'] ?? 'Unpublished',
+            'roles' => isset($validated['roles']) ? json_encode($validated['roles']) : null,
+        ]);
+
+        return redirect('/manager/meetings')->with('success', 'Meeting created successfully!');
+    });
+
+    // Delete meeting
+    Route::post('/manager/meetings/{id}/delete', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->delete();
+        return redirect('/manager/meetings')->with('success', 'Meeting deleted successfully!');
+    });
+
+    // Update meeting
+    Route::post('/manager/meetings/{id}/update', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+        ]);
+
+        $meeting->update([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        return redirect('/manager/meetings')->with('success', 'Meeting updated successfully!');
+    });
+
+    // Publish meeting
+    Route::post('/manager/meetings/{id}/publish', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+        $roles = $request->input('roles', []);
+        $meeting->roles = json_encode($roles);
+        $meeting->status = 'Published';
+        $meeting->save();
+        return redirect('/manager/meetings')->with('success', 'Meeting published successfully!');
+    });
+
+    // Unpublish meeting
+    Route::post('/manager/meetings/{id}/unpublish', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->status = 'Unpublished';
+        $meeting->save();
+        return redirect('/manager/meetings')->with('success', 'Meeting unpublished successfully!');
+    });
+
+});
+
+
+
+//Supervisor Meeting
+Route::middleware(['auth', 'supervisor'])->group(function () {
+
+    // Show meetings page
+    Route::get('/supervisor/meetings', function () {
+        $meetings = Meeting::all();
+        return view('supervisor.meetings', compact('meetings'));
+    });
+
+    // Create new meeting
+    Route::post('/supervisor/meetings/create', function (Request $request) {
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+            'status' => 'nullable|in:Published,Unpublished',
+            'roles' => 'nullable|array'
+        ]);
+
+        Meeting::create([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+            'status' => $validated['status'] ?? 'Unpublished',
+            'roles' => isset($validated['roles']) ? json_encode($validated['roles']) : null,
+        ]);
+
+        return redirect('/supervisor/meetings')->with('success', 'Meeting created successfully!');
+    });
+
+    // Delete meeting
+    Route::post('/supervisor/meetings/{id}/delete', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->delete();
+        return redirect('/supervisor/meetings')->with('success', 'Meeting deleted successfully!');
+    });
+
+    // Update meeting
+    Route::post('/supervisor/meetings/{id}/update', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+
+        $validated = $request->validate([
+            'time' => 'required|date_format:H:i',
+            'link' => 'required|url',
+            'description' => 'nullable|string',
+        ]);
+
+        $meeting->update([
+            'time' => $validated['time'],
+            'link' => $validated['link'],
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        return redirect('/supervisor/meetings')->with('success', 'Meeting updated successfully!');
+    });
+
+    // Publish meeting
+    Route::post('/supervisor/meetings/{id}/publish', function (Request $request, $id) {
+        $meeting = Meeting::findOrFail($id);
+        $roles = $request->input('roles', []);
+        $meeting->roles = json_encode($roles);
+        $meeting->status = 'Published';
+        $meeting->save();
+        return redirect('/supervisor/meetings')->with('success', 'Meeting published successfully!');
+    });
+
+    // Unpublish meeting
+    Route::post('/supervisor/meetings/{id}/unpublish', function ($id) {
+        $meeting = Meeting::findOrFail($id);
+        $meeting->status = 'Unpublished';
+        $meeting->save();
+        return redirect('/supervisor/meetings')->with('success', 'Meeting unpublished successfully!');
+    });
+
+});
+
+
+//Other Roles
+$roles = ['technician', 'tailor', 'mechanic', 'client', 'mediator', 'businessperson', 'craftsperson'];
+
+foreach ($roles as $role) {
+    Route::middleware(['auth', $role])->group(function () use ($role) {
+        Route::get("/{$role}/meetings", function () use ($role) {
+            $user = Auth::user();
+            $roleName = strtolower($user->role);
+
+            $meetings = Meeting::where('status', 'Published')
+                ->whereJsonContains('roles', $roleName)
+                ->get();
+
+            return view("{$role}.meetings", [
+                'meetings' => $meetings,
+                'role' => $roleName, // Pass $role here!
+            ]);
+        })->name("{$role}.meetings");
+    });
+}
+
+// Role-based meetings route
+Route::middleware(['auth'])->group(function() {
+    $roles = ['technician','client','mediator','mechanic','businessperson','craftsperson','tailor'];
+
+    foreach($roles as $role) {
+        Route::get("/$role/meetings", [MeetingController::class, 'roleMeetings'])
+            ->name("$role.meetings")
+            ->defaults('role', $role)  // ensures $role is passed to the controller
+            ->middleware($role);       // if you have role middleware
+    }
+});
+Route::middleware(['auth', 'technician'])
+     ->get('/technician/meetings', [MeetingController::class, 'technicianMeetings'])
+     ->name('technician.meetings');
+
+//Tailor
+     Route::middleware(['auth'])->group(function() {
+    // Tailor meeting route
+    Route::get('/tailor/meetings', [MeetingController::class, 'roleMeetings'])
+        ->name('tailor.meetings')
+        ->defaults('role', 'tailor') // passes $role to controller
+        ->middleware('tailor');      // ensures only tailors can access
+});
+
+
+
+// Routes for Mediator selection and dashboard
+Route::middleware('auth')->group(function() {
+
+    // Display the selection page (only when choosing mediator)
+    Route::get('/select-mediator', [ConnectionController::class, 'showMediatorSelection'])
+        ->name('mediator.select');
+
+    // Handle mediator selection form submission
+    Route::post('/select-mediator', [ConnectionController::class, 'goToMediatorDashboard'])
+        ->name('mediator.select.submit');
+
+});
+
+// Mediator dashboard (accessible only to users with mediator role)
+Route::middleware(['auth', 'mediator'])->prefix('mediator')->group(function () {
+    Route::get('/dashboard', [ConnectionController::class, 'mediatorDashboard'])
+        ->name('mediator.index');
+});
+Route::get('/admin/connections', [ConnectionController::class, 'adminConnections'])->name('admin.connections');
+
+
+//Notifications
+Route::middleware('auth')->group(function() {
+    Route::get('/admin/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/admin/notifications/{id}/mark-read', [NotificationController::class, 'markRead'])->name('notifications.markRead');
+    Route::delete('/admin/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+});
+
+
+Route::get('/admin/notifications', [NotificationController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('notifications.index');
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/notifications', [NotificationController::class, 'index'])
+        ->name('admin.notifications');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/notifications', [NotificationController::class, 'index'])->name('admin.notifications');
+    Route::post('/admin/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+    Route::post('/admin/notifications/{id}/mark-read', [NotificationController::class, 'markRead'])->name('notifications.markRead');
+});
+
+//mediator
+// Admin
+Route::get('/admin/mediator-activities', [ActivityController::class, 'adminMediatorActivities'])->name('admin.mediator.activities');
+
+// Mediator
+Route::get('/mediator/activities', [ActivityController::class, 'mediatorActivities'])->name('mediator.activities');
+
+
+//New Technology
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::get('/menus', [MenuController::class, 'index'])->name('menus.index');
+Route::post('/menus', [MenuController::class, 'store'])->name('menus.store');
+Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
+Route::delete('/menus/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
+
+
+Route::get('/pages', [PageController::class, 'index'])->name('pages.index');
+Route::post('/pages', [PageController::class, 'store'])->name('pages.store');
+Route::delete('/pages/{page}', [PageController::class, 'destroy'])->name('pages.destroy');
+});
+
+
+// Public route to render dynamic pages for authenticated users
+Route::middleware(['auth'])->get('/page/{slug}', [DynamicPageController::class, 'show'])->name('page.show');
+
+
+Route::get('/admin/menu', [MenuController::class, 'index'])->name('admin.menu');
+
+Route::middleware(['auth'])->group(function() {
+    Route::get('/page/{slug}', [DynamicPageController::class, 'show'])->name('page.show');
+});
+// routes/web.php
+
+
+// Manager dashboard
+Route::prefix('manager')->name('manager.')->group(function () {
+    Route::get('/dashboard', [ManagerController::class, 'index'])->name('dashboard');
+
+    // Optional: other manager routes
+    Route::get('/register-repair', [ManagerController::class, 'registerRepair'])->name('registerRepair');
+    Route::get('/repairs', [ManagerController::class, 'registerViewData'])->name('repairs');
+    Route::get('/devices', [ManagerController::class, 'device'])->name('devices');
+    Route::get('/technicians', [ManagerController::class, 'technicians'])->name('technicians');
+});
+
+//Manager
+Route::prefix('manager')->name('manager.')->group(function () {
+    // Manager dashboard
+    Route::get('/dashboard', [ManagerController::class, 'index'])->name('dashboard');
+
+    // Register Device page
+    Route::get('/register_device', [ManagerController::class, 'registerDevice'])->name('register_device');
+
+    // Reports page
+    Route::get('/reports', [ManagerController::class, 'reports'])->name('reports');
+
+    // Repair Device page
+    Route::get('/repair_device', [ManagerController::class, 'repairDevice'])->name('repair_device');
+
+    // Device Owners page
+    Route::get('/register_view_data', [ManagerController::class, 'registerViewData'])->name('register_view_data');
+
+    // Registered Devices page
+    Route::get('/device', [ManagerController::class, 'device'])->name('device');
+
+    // Technicians Actions page
+    Route::get('/technicians', [ManagerController::class, 'technicians'])->name('technicians');
+});
+Route::get('/reports/download/pdf', [ManagerController::class, 'downloadPdf'])->name('reports.download.pdf');
+
+Route::get('clients', [ManagerController::class, 'clients'])->name('manager.clients')->middleware('auth');
+
+Route::prefix('manager')->name('manager.')->middleware(['auth'])->group(function () {
+    Route::get('/clients', [ManagerController::class, 'clients'])->name('clients.index');
+    Route::put('/clients/update/{id}', [ManagerController::class, 'update'])->name('clients.update');
+    Route::post('/clients/status/{id}', [ManagerController::class, 'changeStatus'])->name('clients.status');
+    Route::post('/clients/notify/{id}', [ManagerController::class, 'sendNotification'])->name('clients.notify');
+    Route::post('/clients/invoice/{id}', [ManagerController::class, 'generateInvoice'])->name('clients.invoice');
+    Route::post('clients', [ManagerController::class, 'store'])->name('clients.store'); 
+});
+Route::delete('/manager/clients/{id}', [ManagerController::class, 'destroy'])
+    ->name('manager.clients.destroy');
+
+
+
+
+Route::prefix('manager')->name('manager.')->middleware(['auth'])->group(function () {
+    // Inventory
+    Route::get('/inventory', [InventoryController::class, 'managerInventory'])->name('inventory');
+
+    // Sales
+    Route::get('/sales', [SalesController::class, 'managerSales'])->name('sales');
+
+    // Daily Transactions
+    Route::get('/daily-transactions', [TransactionController::class, 'daily'])
+        ->name('daily-transactions');
+});
+
+
+// ================= Manager Routes =================
+
+// Manage Updates
+Route::get('/manager/updates/create', [UpdateController::class, 'create_updates'])
+    ->name('manager.create_updates');
+
+// Manage Team
+Route::get('/create_team', [TeamController::class, 'managerIndex'])->name('create_team');
+
+Route::get('manager/create-team', [TeamController::class, 'create'])->name('manager.create_team');
+
+// Manage Products
+Route::get('/manager/products/create', [ProductController::class, 'create'])
+    ->name('manager.create_products');
+
+
+Route::prefix('manager')->middleware(['auth'])->group(function () {
+    Route::get('notifications', [ManagerController::class, 'notifications'])->name('manager.notifications');
+    Route::get('connections', [ConnectionController::class, 'managerConnections'])->name('manager.connections');
+    Route::get('reports', [ReportController::class, 'index'])->name('manager.reports');
+    Route::get('feedback', [ManagerController::class, 'feedback'])->name('manager.feedback');
+});
+
+
+Route::get('/client/meetings/data', [App\Http\Controllers\Client\MeetingController::class, 'data'])
+    ->name('client.meetings.data');
+
+Route::middleware('auth')->get('/admin/bookings', [BookingController::class, 'adminBookings'])->name('admin.bookings');
+Route::post('/chat/messages', [ChatController::class, 'sendMessage'])->name('chat.messages.store');
+
+Route::prefix('manager')->name('manager.')->group(function () {
+    Route::resource('team', TeamController::class);
+});
+
+//Today
+// Supervisor Dashboard Routes
+Route::middleware(['auth'])->prefix('supervisor')->group(function () {
+   Route::get('/supervisor/task-oversight', [TaskController::class, 'index'])->name('supervisor.tasks.index');
+   Route::post('/supervisor/task-oversight/store', [TaskController::class, 'store'])->name('supervisor.tasks.store');
+// Task management
+   Route::post('/tasks/store', [SupervisorController::class, 'storeTask'])->name('tasks.store');
+   Route::post('/tasks/update/{id}', [SupervisorController::class, 'updateTask'])->name('tasks.update');
+   Route::delete('/tasks/delete/{id}', [SupervisorController::class, 'deleteTask'])->name('tasks.delete');
+});
+Route::put('/supervisor/devices/{device}', [DeviceController::class, 'update'])
+     ->name('supervisor.devices.update');
+Route::prefix('supervisor')->name('supervisor.')->group(function() {
+    Route::resource('devices', DeviceController::class);
+});
+Route::delete('/supervisor/devices/{device}', [DeviceController::class, 'destroy'])
+     ->name('supervisor.devices.delete');
+Route::delete('/supervisor/repairs/{repair}', [RepairController::class, 'destroy'])
+     ->name('supervisor.repairs.delete');
+// routes/web.php
+
+// Task routes
+Route::prefix('supervisor')->name('supervisor.')->group(function() {
+    Route::post('tasks/store', [TaskController::class, 'store'])->name('tasks.store');
+    Route::post('tasks/update/{id}', [TaskController::class, 'update'])->name('tasks.update');
+    Route::delete('tasks/delete/{id}', [TaskController::class, 'destroy'])->name('tasks.delete');
+
+    // Device routes
+    Route::post('devices/store', [DeviceController::class, 'store'])->name('devices.store');
+    Route::post('devices/update/{id}', [DeviceController::class, 'update'])->name('devices.update');
+    Route::delete('devices/delete/{id}', [DeviceController::class, 'destroy'])->name('devices.delete');
+
+    // Repair routes
+    Route::post('repairs/store', [RepairController::class, 'store'])->name('repairs.store');
+    Route::post('repairs/update/{id}', [RepairController::class, 'update'])->name('repairs.update');
+    Route::delete('repairs/delete/{id}', [RepairController::class, 'destroy'])->name('repairs.delete');
+});
+Route::prefix('supervisor')->name('supervisor.')->group(function() {
+    Route::resource('devices', DeviceController::class);
+});
+Route::prefix('supervisor')->name('supervisor.')->group(function () {
+    Route::resource('tasks', TaskController::class);
+    Route::resource('devices', DeviceController::class);
+    Route::resource('repairs', RepairController::class);
 });

@@ -11,4 +11,9 @@ class StockController extends Controller
     {
         return view('admin.stock'); // Your stock page
     }
+
+     public function supervisorStock()
+    {
+        return view('supervisor.stock');
+    }
 }

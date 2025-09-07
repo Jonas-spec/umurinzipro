@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Contact;
 use App\Models\Activity;
-use App\Events\ActivityCreated;
+use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use App\Events\ActivityCreated;
 
 class ContactController extends Controller
 {
@@ -43,9 +44,6 @@ class ContactController extends Controller
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
-        // OPTIONAL: Send notification email
-        // Mail::to('admin@example.com')->send(new \App\Mail\ContactNotification($validated));
-
         return redirect()
             ->back()
             ->with('success', 'Your message has been sent successfully!');
@@ -70,7 +68,7 @@ class ContactController extends Controller
     }
 
     /**
-     * Send the reply to the contact by email.
+     * Send the reply to the contact by email and create a system message & notification.
      */
     public function sendReply(Request $request, $id)
     {
@@ -92,6 +90,22 @@ class ContactController extends Controller
             'icon'    => 'fas fa-reply',
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
+
+        // Store the reply as a system message
+        $message = Message::create([
+            'user_id'      => auth()->id(),
+            'recipient_id' => $contact->id, // assuming the contact ID is used as recipient
+            'message'      => $validated['reply_message'],
+        ]);
+
+        // Trigger notification
+        createNotification(
+            'message',
+            'You have received a new message from ' . auth()->user()->name,
+            $contact->id, // recipient
+            $message->id,
+            'App\Models\Message'
+        );
 
         return redirect()
             ->route('contacts.index')

@@ -1,6 +1,7 @@
 @include('admin.header')
 @include('admin.sidebar')
 @include('admin.connect')
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,13 +11,13 @@
     <style>
         /* Unique container class */
         .updates-report-body {
-            font-family: 'DejaVu Sans', sans-serif;
-            font-size: 12px;
+            font-size: 16px;
             margin-top:40px;
             padding: 20px;
             background-color: #fff;
             color: #333;
             margin-left:240px;
+            font-family: 'Poppins', sans-serif;
         }
 
         /* Header style */

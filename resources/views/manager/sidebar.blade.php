@@ -17,6 +17,11 @@
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
+
+        <a href="{{url('manager/view_booking')}}" class="admin-menu-item">
+            <i class="fa fa-cogs"></i>
+            <span class="admin-label">Bookings & Services</span>
+        </a>
         <a href="/manager/meetings" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>

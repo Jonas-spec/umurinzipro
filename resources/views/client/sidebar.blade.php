@@ -8,10 +8,11 @@
     <a href="{{ route('client.index') }}" class="admin-menu-item active">
         <i class="fa fa-dashboard"></i>
         <span class="admin-label">Dashboard</span>
-        </a>
-        <a href="{{ route('client.reports') }}" class="admin-menu-item">
-    <i class="fa fa-tools"></i>
-        <span class="admin-label">Activities</span>
+    </a>
+      
+    <a href="{{ url('client/profile_settings') }}" class="admin-menu-item">
+       <i class="fa fa-user-cog"></i>
+        <span class="admin-label">Profile Settings</span>
     </a>
 
     <a href="{{ url('client/meetings') }}" class="admin-menu-item">
@@ -24,23 +25,43 @@
         <span class="admin-label">Bookings & Services</span>
     </a>
 
-    <a href="{{ url('client/notifications') }}" class="admin-menu-item">
-        <i class="fa fa-bell"></i>
-        <span class="admin-label">Notifications / SMS</span>
+    <a href="{{ url('client/subscription_billing') }}" class="admin-menu-item">
+        <i class="fa fa-money-bill"></i>
+        <span class="admin-label">Subscription & Billing</span>
     </a>
 
-    <a href="{{ url('client/feedback') }}" class="admin-menu-item">
-        <i class="fa fa-comments"></i>
-        <span class="admin-label">User Feedback</span>
+    <a href="{{ route('client.products', ['client_id' => auth()->id()]) }}" class="admin-menu-item">
+        <i class="fa fa-box"></i>
+        <span class="admin-label">My Products $ Services</span>
     </a>
 
-        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
-            @csrf
-            <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="admin-label">Logout</span>
-            </button>
-        </form>
+    <a href="{{ url('client/products_payments') }}" class="admin-menu-item">
+        <i class="fa fa-laptop"></i>
+        <span class="admin-label">Products and Payments</span>
+    </a>
+
+     <a href="{{ url('client/mediators') }}" class="admin-menu-item">
+        <i class="fa fa-people-arrows"></i>
+        <span class="admin-label">Mediators</span>
+    </a>
+
+    <a href="{{ route('client.elearning') }}" class="admin-menu-item">
+        <i class="fa fa-graduation-cap"></i> 
+        <span class="admin-label">Online Learning</span>
+    </a>
+
+    <a href="{{ url('client/privacy_security') }}" class="admin-menu-item">
+        <i class="fa fa-lock"></i>
+        <span class="admin-label">Privacy & Security</span>
+    </a>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
+         @csrf
+        <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="admin-label">Logout</span>
+        </button>
+    </form>
     </nav>
 </aside>
 
@@ -60,7 +81,7 @@
     transition: width 0.3s ease;
     overflow-x: hidden;
     z-index: 1000;
-    top: 80px;
+    top: 75px;
     left: 0;
     height: 560px;
 }

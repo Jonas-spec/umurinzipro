@@ -1,126 +1,218 @@
+@include('admin.header')
+@include('admin.sidebar')
+@include('admin.connect')
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - All Bookings</title>
 <style>
-    body {
-        font-family: Arial, sans-serif;
-    }
-    .container {
-        width: 80%;
-        margin-left: 240px;
-        margin-top: 40px;
-    }
-    h2 {
-        font-size: 24px;
-        font-weight: bold;
-        margin-bottom: 20px;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 30px;
-    }
-    table th, table td {
-        border: 1px solid #ddd;
-        padding: 10px;
-        text-align: left;
-    }
-    table th {
-        background-color: #f4f4f4;
-    }
-    table tr:hover {
-        background-color: #f1f1f1;
-    }
-    .btn-book {
-        display: inline-block;
-        padding: 6px 12px;
-        background-color: #007bff;
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-        transition: background-color 0.3s ease;
-    }
-    .btn-book:hover {
-        background-color: #0056b3;
-    }
-    .category-badge {
-        display: inline-block;
-        padding: 4px 8px;
-        background-color: #28a745;
-        color: white;
-        border-radius: 4px;
-        font-size: 12px;
-    }
+body { font-family:'Segoe UI', sans-serif; background:#112240; color:white; margin:0; padding:0; }
+
+.content-wrapper {
+    width: 80%;
+    margin-left: 240px;
+    margin-top: 80px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.header-actions { display:flex; justify-content:flex-start; flex-wrap:wrap; margin-bottom:20px; gap:10px; }
+.create-btn { background:white; color:black; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; font-weight:bold; }
+h2 { color:#FFB600; text-align:center; margin-bottom:20px; }
+
+table { width:100%; border-collapse: collapse; margin-bottom:20px; }
+th, td { padding:10px; text-align:center; border-bottom:1px solid #FFB600; }
+th { color:#FFB600; }
+.action-btn { background:#FFB600; color:black; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; margin:2px; }
+
+/* Modal styles */
+.modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.7); }
+.modal-content { background:#112240; margin:10% auto; padding:20px; border:1px solid #FFB600; width:60%; max-width:600px; border-radius:8px; color:white; }
+.close { color:#FFB600; float:right; font-size:24px; font-weight:bold; cursor:pointer; }
+.modal input, .modal textarea, .modal select { width:100%; padding:8px; margin:5px 0 15px 0; border-radius:5px; border:none; }
+.modal button { background:#FFB600; color:black; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold; }
+
+.overflow-x-auto { overflow-x:auto; max-height:400px; }
+
+@media (max-width: 1200px) {
+    .content-wrapper { width: 90%; margin-left: 220px; margin-top:70px; }
+    .modal-content { width: 70%; }
+}
+@media (max-width: 992px) {
+    .content-wrapper { width: 95%; margin-left: 200px; margin-top:70px; }
+    table { font-size: 14px; }
+    .modal-content { width: 80%; }
+}
+@media (max-width: 768px) {
+    .content-wrapper { width: 100%; margin-left: 0; padding:10px; margin-top:70px; }
+    table { font-size: 13px; }
+    .header-actions { justify-content:center; }
+    .modal-content { width: 90%; margin-top:30%; }
+}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
 
-<div class="container">
-    <h2>Available Services</h2>
+<div class="content-wrapper">
 
-    <table id="servicesTable">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Price</th>
-                <th>Duration</th>
-                <th>Available Time</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($services as $service)
-            <tr>
-                <td>{{ $service->name }}</td>
-                <td>{{ $service->description ?? '-' }}</td>
-                <td>{{ $service->price ? '$'.$service->price : '-' }}</td>
-                <td>{{ $service->duration ?? '-' }}</td>
-                <td>{{ $service->available_time ?? '-' }}</td>
-                <td>
-                    @if($service->category)
-                        <span class="category-badge">{{ $service->category }}</span>
-                    @else
-                        -
-                    @endif
-                </td>
-                <td>
-                    @if($service->is_active)
-                        <span style="color: green; font-weight: bold;">Active</span>
-                    @else
-                        <span style="color: red; font-weight: bold;">Inactive</span>
-                    @endif
-                </td>
-                <td>
-                    @if($service->is_active)
-                    <a href="{{ route('confirmBooking', $service->id) }}" class="btn-book" onclick="return confirmBooking('{{ $service->name }}');">Book Now</a>
-                    @else
-                    <span style="color: gray;">Unavailable</span>
-                    @endif
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
+    <div class="header-actions">
+        <button class="create-btn" id="openCreateModal">Create Service</button>
+        <button class="create-btn" id="openViewModal">View All Services</button>
+    </div>
+
+    <h2>All Bookings</h2>
+
+    @if($bookings->isEmpty())
+        <p style="text-align:center;">No bookings yet.</p>
+    @else
+    <table>
+    <tr>
+        <th>Client Name</th>
+        <th>Service Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @foreach($bookings as $booking)
+    <tr id="booking-{{ $booking->id }}">
+        <td>{{ $booking->client->name }}</td>
+        <td>{{ $booking->service->name }}</td>
+        <td>{{ $booking->service->description }}</td>
+        <td>{{ $booking->service->price }}</td>
+        <td id="status-{{ $booking->id }}">{{ $booking->status }}</td>
+        <td>
+            @if($booking->status !== 'Confirmed')
+            <button class="action-btn" onclick="confirmBooking({{ $booking->id }})">Confirm</button>
+            @endif
+            <button class="action-btn" onclick="editBooking({{ $booking->id }})">Edit</button>
+            <button class="action-btn" onclick="deleteBooking({{ $booking->id }})">Delete</button>
+        </td>
+    </tr>
+    @endforeach
     </table>
+    @endif
+
+</div> <!-- content-wrapper -->
+
+<!-- Modal for Create Service -->
+<div id="createModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeCreateModal">&times;</span>
+    <h3 style="color:#FFB600;">Create New Service</h3>
+    <form id="createServiceForm">
+        @csrf
+        <input type="text" name="name" placeholder="Service Name" required>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input type="number" step="0.01" name="price" placeholder="Price" required>
+        <input type="text" name="duration" placeholder="Duration (e.g., 30min)">
+        <input type="text" name="available_time" placeholder="Available Time (e.g., 9:00-17:00)">
+        <select name="is_active">
+            <option value="1">Active</option>
+            <option value="0">Inactive</option>
+        </select>
+        <input type="text" name="category" placeholder="Category">
+        <button type="submit">Save Service</button>
+    </form>
+    <div id="serviceMessage" style="margin-top:10px; font-weight:bold; color:#FFB600;"></div>
+  </div>
+</div>
+
+<!-- Modal for View All Services -->
+<div id="viewModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeViewModal">&times;</span>
+    <h3 style="color:#FFB600;">All Available Services</h3>
+    <div class="overflow-x-auto">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Duration</th>
+          <th>Price</th>
+        </tr>
+        @foreach($services as $service)
+        <tr>
+          <td>{{ $service->name }}</td>
+          <td>{{ $service->duration ?? '-' }}</td>
+          <td>{{ $service->price ?? '-' }}</td>
+        </tr>
+        @endforeach
+      </table>
+      {{ $services->links() }}
+    </div>
+  </div>
 </div>
 
 <script>
-    // Confirm booking alert
-    function confirmBooking(serviceName) {
-        return confirm('Are you sure you want to book "' + serviceName + '"?');
-    }
+$(document).ready(function(){
+    // Open modals
+    $('#openCreateModal').click(function(){ $('#createModal').show(); });
+    $('#openViewModal').click(function(){ $('#viewModal').show(); });
 
-    // Optional: Basic sorting functionality
-    const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+    // Close modals
+    $('#closeCreateModal').click(function(){ $('#createModal').hide(); });
+    $('#closeViewModal').click(function(){ $('#viewModal').hide(); });
 
-    const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
-        v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2)
-    )(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
+    $(window).click(function(e){
+        if(e.target.id == 'createModal') $('#createModal').hide();
+        if(e.target.id == 'viewModal') $('#viewModal').hide();
+    });
 
-    document.querySelectorAll('th').forEach((th, idx) => {
-        th.addEventListener('click', () => {
-            const table = th.closest('table');
-            Array.from(table.querySelectorAll('tbody tr'))
-                .sort(comparer(idx, this.asc = !this.asc))
-                .forEach(tr => table.querySelector('tbody').appendChild(tr) );
+    // Submit create service via AJAX
+    $('#createServiceForm').submit(function(e){
+        e.preventDefault();
+        let formData = $(this).serialize();
+        $.post('{{ route("services.store") }}', formData, function(res){
+            if(res.success){
+                $('#serviceMessage').text(res.message);
+                $('#createServiceForm')[0].reset();
+            } else {
+                $('#serviceMessage').text(res.message);
+            }
         });
     });
+});
+
+// Booking actions
+function confirmBooking(id){
+    if(!confirm('Confirm this booking?')) return;
+    $.post('/admin/bookings/confirm/' + id, {_token:'{{ csrf_token() }}'}, function(res){
+        if(res.success){
+            $('#status-' + id).text('Confirmed');
+            alert(res.message);
+        } else { alert(res.message); }
+    });
+}
+function deleteBooking(id){
+    if(!confirm('Delete this booking?')) return;
+    $.ajax({
+        url:'/admin/bookings/delete/' + id,
+        type:'DELETE',
+        data:{_token:'{{ csrf_token() }}'},
+        success:function(res){
+            if(res.success){
+                $('#booking-' + id).remove();
+                alert(res.message);
+            } else { alert(res.message); }
+        }
+    });
+}
+function editBooking(id){
+    let newStatus = prompt('Enter new status (Pending, Confirmed, Cancelled):');
+    if(!newStatus) return;
+    $.post('/admin/bookings/edit/' + id, {_token:'{{ csrf_token() }}', status:newStatus}, function(res){
+        if(res.success){
+            $('#status-' + id).text(newStatus);
+            alert(res.message);
+        } else { alert(res.message); }
+    });
+}
 </script>
+
+</body>
+</html>
+@include('admin.footer')

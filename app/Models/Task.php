@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,24 +11,32 @@ class Task extends Model
 
     // Allow mass assignment for these fields
     protected $fillable = [
-        'agent_id',
-        'employee_id',
         'title',
         'description',
-        'due_date',
         'status',
+        'user_id',       // assigned user for Blade page
+        'agent_id',      // optional agent relation
+        'employee_id',   // optional employee relation
+        'due_date',
         'focus_time',
         'completed_at',
     ];
 
-    // If you have relationships
-    public function agent()
+    // Relationship to the assigned user (used in Blade as $task->user)
+    public function user()
     {
-        return $this->belongsTo(User::class, 'agent_id'); // assuming agents are users
+        return $this->belongsTo(User::class, 'user_id');
     }
 
+    // Optional: agent relationship
+    public function agent()
+    {
+        return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    // Optional: employee relationship
     public function employee()
     {
-        return $this->belongsTo(User::class, 'employee_id'); // assuming employees are users
+        return $this->belongsTo(User::class, 'employee_id');
     }
 }

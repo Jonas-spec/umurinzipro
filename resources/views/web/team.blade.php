@@ -1,4 +1,3 @@
-
 @include('layouts.header')
 <style>
     /* Your base styles from previous snippet */
@@ -33,6 +32,13 @@
         .team-card { width: 80%; }
         .about-header h1 { font-size: 2rem; }
         .about-content h2 { font-size: 1.8rem; }
+    }
+
+    /* 📱 Smallest screens */
+    @media(max-width:600px) {
+        .container {
+            margin-top: 160px;
+        }
     }
 </style>
 

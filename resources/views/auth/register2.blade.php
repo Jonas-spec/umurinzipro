@@ -101,6 +101,50 @@
     .submit-btn:hover {
       background-color: rgb(255, 182, 0);
     }
+
+    /* 📱 Smallest screen styles */
+    @media (max-width: 600px) {
+      .container {
+        margin-top: 160px;
+        padding: 16px;
+      }
+
+      .header {
+        padding: 30px 15px;
+        font-size: 1.6rem;
+      }
+
+      .title {
+        font-size: 1.2rem;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 16px;
+      }
+
+      .option {
+        padding: 10px 12px;
+      }
+
+      .icon {
+        font-size: 1.4rem;
+        margin-right: 10px;
+      }
+
+      .option-title {
+        font-size: 1rem;
+      }
+
+      .option-desc {
+        font-size: 0.8rem;
+      }
+
+      .submit-btn {
+        font-size: 0.95rem;
+        padding: 10px;
+      }
+    }
   </style>
 </head>
 <body>

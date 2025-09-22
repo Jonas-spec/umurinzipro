@@ -225,4 +225,13 @@ class ClientController extends Controller
             'html' => view('client.partials.transactions_table', compact('transactions'))->render()
         ]);
     }
+
+
+
+    public function devicesMaterials()
+    {
+        return view('client.devices_materials');
+    }
+     
+     
 }

@@ -6,28 +6,32 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-   public function up()
-{
-    Schema::create('bookings', function (Blueprint $table) {
-        $table->id();
-        $table->string('full_name');
-        $table->string('id_number');
-        $table->string('phone');
-        $table->string('site');
-        $table->date('preferred_date');
-        $table->integer('age');
-        $table->boolean('consent')->default(false);
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('bookings', function (Blueprint $table) {
+            $table->id();
+            
+            // Link to client and service
+            $table->unsignedBigInteger('client_id');
+            $table->unsignedBigInteger('service_id');
+            
+            // Booking info
+            $table->date('preferred_date')->nullable();
+            $table->enum('status', ['Pending', 'Confirmed', 'Cancelled'])->default('Pending');
+            $table->text('notes')->nullable();
+            
+            // Optional fields
+            $table->decimal('price', 10, 2)->nullable();
+            $table->string('duration')->nullable();
+            
+            $table->timestamps();
 
+            // Foreign keys
+            $table->foreign('client_id')->references('id')->on('clients')->onDelete('cascade');
+            $table->foreign('service_id')->references('id')->on('services')->onDelete('cascade');
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('bookings');

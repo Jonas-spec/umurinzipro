@@ -6,11 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 class Device extends Model
 {
     protected $fillable = [
-        'brand', 'model', 'serial_number', 'imei_1', 'imei_2',
-        'imei_3_or_mac_or_plate', 'type', 'os', 'status',
-        'purchase_date', 'warranty_expiry', 'location',
-        'last_seen_at', 'notes', 'client_id', 'assigned_technician_id'
-    ];
+    'user_id','brand','model','serial_number','type','os','status',
+    'imei_1','imei_2','imei_3_or_mac_or_plate','purchase_date','warranty_expiry',
+    'location','notes','assigned_technician_id'
+];
 
     // Each device belongs to a client
     public function client()
@@ -26,4 +25,9 @@ class Device extends Model
     public function repairs() {
     return $this->hasMany(Repair::class);
     }
+    public function assignedTechnician()
+    {
+        return $this->belongsTo(User::class, 'assigned_technician_id');
+    }
+
 }

@@ -282,4 +282,6 @@ class ManagerController extends Controller
     {
         return view('manager.feedback'); 
     }
+
+   
 }

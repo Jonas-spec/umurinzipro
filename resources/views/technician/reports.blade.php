@@ -1,6 +1,6 @@
-@include('admin.header')
-@include('admin.sidebar')
-@include('admin.connect')
+@include('technician.header')
+@include('technician.sidebar')
+@include('technician.connect')
 
 <!DOCTYPE html>
 <html lang="en">

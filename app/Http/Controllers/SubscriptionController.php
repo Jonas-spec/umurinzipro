@@ -4,32 +4,81 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Subscription;
-use App\Models\Activity;
-use App\Events\ActivityCreated;
+use App\Models\Payment;
+use App\Models\Profile;
 
 class SubscriptionController extends Controller
 {
     /**
-     * Handle new subscription
+     * Show the subscription page for the client.
      */
-    public function subscribe(Request $request)
+    public function index()
     {
+        return view('client.subscription'); // resources/views/client/subscription.blade.php
+    }
+
+    /**
+     * Upgrade subscription via AJAX or standard request.
+     */
+    public function upgradePlan(Request $request)
+    {
+        // Validate input
         $request->validate([
-            'email' => 'required|email|unique:subscriptions,email',
+            'plan'           => 'required|string|in:basic,pro,enterprise',
+            'payment_method' => 'required|string|in:card,paypal',
         ]);
 
-        $subscription = Subscription::create([
-            'email' => $request->email,
+        $user = auth()->user();
+
+        // Define plan pricing
+        $plans = [
+            'basic'      => 10,
+            'pro'        => 25,
+            'enterprise' => 50,
+        ];
+        $amount = $plans[$request->plan];
+
+        // Update or create subscription record
+        Subscription::updateOrCreate(
+            ['user_id' => $user->id],
+            [
+                'plan'       => $request->plan,
+                'price'      => $amount,
+                'start_date' => now(),
+                'end_date'   => now()->addMonth(),
+                'status'     => 'active',
+            ]
+        );
+
+        // Log payment
+        Payment::create([
+            'client_id'      => $user->id,
+            'plan'           => $request->plan,
+            'payment_method' => $request->payment_method,
+            'amount'         => $amount,
+            'transaction_id' => 'TXN' . strtoupper(uniqid()),
+            'status'         => 'success',
+            'paid_at'        => now(),
         ]);
 
-        // Broadcast activity
-        $activity = Activity::create([
-            'message' => 'New subscription added: ' . $request->email,
-            'icon' => 'fas fa-envelope',
-        ]);
+        // Update profile subscription info
+        Profile::updateOrCreate(
+            ['user_id' => $user->id],
+            [
+                'subscription_plan' => $request->plan,
+                'next_billing_date' => now()->addMonth(),
+            ]
+        );
 
-        broadcast(new ActivityCreated($activity))->toOthers();
+        // Return response (AJAX or redirect)
+        if ($request->ajax()) {
+            return response()->json([
+                'message'  => 'Subscription upgraded successfully!',
+                'new_plan' => ucfirst($request->plan),
+            ]);
+        }
 
-        return redirect()->back()->with('success', 'Thank you for subscribing!');
+        return redirect()->route('client.subscription')
+            ->with('success', 'Subscription upgraded successfully.');
     }
 }

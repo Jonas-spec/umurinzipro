@@ -1,15 +1,16 @@
 @include('admin.header')
 @include('admin.sidebar')
 @include('admin.connect')
-
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <style>
     .container {
         width: 80%;
         margin-left: 240px;
         margin-top: 60px;
         padding: 10px;
-        font-size: 17px;
+        font-size: 16px;
         box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
     }
 
     h2 {

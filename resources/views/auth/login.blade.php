@@ -179,11 +179,12 @@
             background-repeat: no-repeat;
         }
 
+        /* Smallest screens */
         @media (max-width: 768px) {
             .login-container {
                 flex-direction: column;
                 max-width: 100%;
-                margin: 1rem;
+                margin: 160px 1rem 1rem; /* added margin-top: 160px */
                 box-shadow: none;
                 border-radius: 0;
             }
@@ -233,5 +234,4 @@
     </div>
 </body>
 </html>
-
 @include('layouts.footer')

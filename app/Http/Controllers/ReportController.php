@@ -160,28 +160,7 @@ class ReportController extends Controller
         ));
     }
 
-    /** Client page — FIX: guard + eager load + PAGINATE */
-    public function clientReports()
-    {
-        if (!auth()->check()) {
-            return redirect()->route('login');
-        }
-
-        $client = auth()->user();
-        // If you are using a separate Client model, you might need: $client = Client::findOrFail(auth()->id());
-        $client->load(['devices.technician', 'devices.repairs']);
-
-        $transactions = Transaction::where('client_id', $client->id)
-            ->orderBy('created_at', 'desc')
-            ->paginate(10);
-
-        $notifications = Notification::where('client_id', $client->id)
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('client.reports', compact('client', 'transactions', 'notifications'));
-    }
-
+    
     /** AJAX filter — FIX: always return JSON with rendered partial + PAGINATE + keep query string */
     public function filterTransactions(Request $request)
     {

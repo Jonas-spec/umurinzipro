@@ -10,14 +10,10 @@ class Payment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'invoice_id',
-        'method',
-        'amount',
-        'status',
-        'paid_at',
-        'meta',
-        'client_id', // Make sure this column exists in your payments table
-    ];
+    'client_id', 'plan', 'method', 'payment_amount',
+    'transaction_id', 'status', 'paid_at'
+];
+
 
     protected $casts = [
         'meta' => 'array',

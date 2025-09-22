@@ -4,7 +4,7 @@
     {{-- Logo --}}
     <div class="umurinzi-topbar-logo">
         <img src="{{ asset('images/UMURINZI.png') }}" alt="UMURINZI Logo">
-        <span>UMURINZI</span>
+        <span>IVARA</span>
     </div>
 
     {{-- Mega Search --}}

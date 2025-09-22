@@ -1,6 +1,7 @@
 @include('admin.header')
 @include('admin.sidebar')
 @include('admin.connect')
+
 <style>
 /* Container */
 .container {
@@ -8,6 +9,7 @@
     margin-left: 240px;
     margin-top: 50px;
     padding: 1rem;
+    
 }
 
 /* Headings */

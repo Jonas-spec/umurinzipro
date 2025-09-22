@@ -177,6 +177,11 @@
   @media(max-width:768px){
     .products { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
     h1 { font-size: 2rem; }
+    .container{margin-top:160px;}
+  }
+
+  @media(max-width:600px){
+    .container{margin-top:160px;}
   }
 
   /* My Orders Button */

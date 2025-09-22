@@ -9,7 +9,7 @@ use App\Models\RegisterRepair;
 use App\Models\Order; // For stats
 use App\Models\User;  // If you also want to count users later
 
-class ManagerController extends Controller
+class HomeController extends Controller
 {
     /**
      * Dashboard (Manager Home)

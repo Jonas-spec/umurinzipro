@@ -9,25 +9,45 @@ class Subscription extends Model
 {
     use HasFactory;
 
-    // Add all fillable fields you want to mass assign
+    /**
+     * The attributes that are mass assignable.
+     */
     protected $fillable = [
-        'plan_id',
+        'client_id',
         'user_id',
+        'email',
+        'plan',
+        'price',
+        'start_date',
+        'end_date',
         'status',
-        'started_at',
-        'ends_at',
-        'email', // keep the old 'email' if needed
     ];
 
-    // Relationship to User
+    /**
+     * Cast attributes to native types.
+     */
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date'   => 'datetime',
+        'price'      => 'decimal:2',
+    ];
+
+    /**
+     * Optional: Define relation to user
+     */
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relationship to Plan
+       // Relationship to Plan
     public function plan()
     {
         return $this->belongsTo(Plan::class, 'plan_id');
     }
+      public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class, 'subscription_id');
+    }
+    
 }

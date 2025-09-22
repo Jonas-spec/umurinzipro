@@ -117,12 +117,48 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Responsive */
+    /* Responsive Tablet */
     @media(max-width: 768px) {
+      .container {
+        margin-top: 160px;
+      }
       .about-section { flex-direction: column; }
       .about-image img { max-width: 300px; }
       .about-content h2 { font-size: 1.8rem; }
       .about-header h1 { font-size: 2rem; }
+    }
+
+    /* 📱 Smallest Screens */
+    @media(max-width: 600px) {
+      .container {
+        margin-top: 160px;
+      }
+      .about-header {
+        padding: 30px 15px;
+      }
+      .about-header h1 {
+        font-size: 1.8rem;
+      }
+      .about-header p {
+        font-size: 1rem;
+      }
+      .about-section {
+        margin-bottom: 40px;
+        gap: 20px;
+      }
+      .about-content h2 {
+        font-size: 1.5rem;
+      }
+      .about-content p {
+        font-size: 1rem;
+      }
+      .about-image img {
+        max-width: 250px;
+      }
+      .about-figure {
+        font-size: 0.95rem;
+        padding: 15px;
+      }
     }
   </style>
 </head>

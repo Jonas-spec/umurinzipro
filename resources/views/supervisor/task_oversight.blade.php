@@ -1,3 +1,4 @@
+
 @include('supervisor.header')
 @include('supervisor.sidebar')
 @include('supervisor.connect')
@@ -9,23 +10,9 @@
     <title>Supervisor Dashboard - Team & Task Oversight</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            font-size: 14px;
-        }
-        .container {
-            width: 90%;
-            margin-left: 240px;
-            margin-top: 60px;
-            margin-bottom: 30px;
-            padding: 25px;
-        }
+        body { margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; font-size: 14px; }
+        .container { width: 90%; margin-left: 240px; margin-top: 60px; margin-bottom: 30px; padding: 25px; }
         h2 { font-weight: 600; color: #2c3e50; margin-bottom: 15px; }
         .alert { padding: 14px 20px; border-radius: 8px; margin-bottom: 25px; font-weight: 500; box-shadow: 0 2px 6px rgba(0,0,0,0.08);}
         .alert-success { background: #d1f2e7; color: #0f5132; border: 1px solid #badbcc; }
@@ -41,6 +28,7 @@
         .badge.bg-success { background-color: #28a745 !important; }
         .badge.bg-warning { background-color: #ffc107 !important; color: #000; }
         .badge.bg-danger { background-color: #dc3545 !important; }
+        .badge.bg-info { background-color: #17a2b8 !important; }
         .btn { border-radius: 6px; font-size: 13px; padding: 6px 12px; transition: all 0.25s ease-in-out; }
         .btn-sm { padding: 4px 9px; font-size: 12px; }
         .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
@@ -57,6 +45,7 @@
         .modal-footer { border-top: 1px solid #dee2e6; padding: 12px 20px; }
         .form-control, .form-select { font-size: 14px; border-radius: 6px; padding: 8px 12px; border: 1px solid #ced4da; }
         .form-control:focus, .form-select:focus { border-color: #0d6efd; box-shadow: 0 0 4px rgba(13,110,253,0.3); }
+        .pagination-container { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; flex-wrap: wrap; }
         @media (max-width: 1200px){ .container { width: 95%; margin-left: 220px; } }
         @media (max-width: 992px){ .container { width: 95%; margin-left: 200px; } .table th, .table td { font-size: 12px; padding: 10px; } }
         @media (max-width: 768px){ .container { width: 100%; margin-left: 0; padding: 15px; } h2 { font-size: 18px; } .btn { font-size: 12px; padding: 5px 10px; } }
@@ -64,7 +53,6 @@
 </head>
 <body>
 <div class="container">
-
     <h2 class="mb-4">👨‍💼 Supervisor - Team & Task Oversight</h2>
 
     {{-- Flash Messages --}}
@@ -84,7 +72,7 @@
             </button>
         </div>
         <div class="card-body">
-            <table class="table table-bordered table-hover align-middle">
+            <table class="table table-bordered table-hover align-middle" id="tasksTable">
                 <thead class="bg-success text-white">
                     <tr>
                         <th>#</th>
@@ -118,6 +106,22 @@
                 @endforeach
                 </tbody>
             </table>
+
+            {{-- Pagination Controls --}}
+            <div class="pagination-container">
+                <div>
+                    Show
+                    <select class="form-select form-select-sm" id="tasksPerPage" style="width: auto; display: inline-block;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                    </select>
+                    entries
+                </div>
+                <nav>
+                    <ul class="pagination mb-0" id="tasksPagination"></ul>
+                </nav>
+            </div>
         </div>
     </div>
 
@@ -130,7 +134,7 @@
             </button>
         </div>
         <div class="card-body">
-            <table class="table table-bordered table-sm align-middle">
+            <table class="table table-bordered table-hover align-middle" id="devicesTable">
                 <thead class="bg-success text-white">
                     <tr>
                         <th>#</th>
@@ -160,6 +164,22 @@
                 @endforeach
                 </tbody>
             </table>
+
+            {{-- Pagination Controls --}}
+            <div class="pagination-container">
+                <div>
+                    Show
+                    <select class="form-select form-select-sm" id="devicesPerPage" style="width: auto; display: inline-block;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                    </select>
+                    entries
+                </div>
+                <nav>
+                    <ul class="pagination mb-0" id="devicesPagination"></ul>
+                </nav>
+            </div>
         </div>
     </div>
 
@@ -172,7 +192,7 @@
             </button>
         </div>
         <div class="card-body">
-            <table class="table table-bordered align-middle">
+            <table class="table table-bordered table-hover align-middle" id="repairsTable">
                 <thead class="bg-success text-white">
                     <tr>
                         <th>#</th>
@@ -206,10 +226,27 @@
                 @endforeach
                 </tbody>
             </table>
+
+            {{-- Pagination Controls --}}
+            <div class="pagination-container">
+                <div>
+                    Show
+                    <select class="form-select form-select-sm" id="repairsPerPage" style="width: auto; display: inline-block;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                    </select>
+                    entries
+                </div>
+                <nav>
+                    <ul class="pagination mb-0" id="repairsPagination"></ul>
+                </nav>
+            </div>
         </div>
     </div>
 
 </div>
+
 
 {{-- ================= Modals ================= --}}
 
@@ -605,7 +642,73 @@
   </div>
 @endforeach
 
+@include('supervisor.footer')
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ======== Generic Pagination Script ========
+function paginateTable(tableId, perPageSelectId, paginationId) {
+    const table = document.getElementById(tableId);
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const perPageSelect = document.getElementById(perPageSelectId);
+    const pagination = document.getElementById(paginationId);
+
+    function renderPage(page = 1) {
+        const perPage = parseInt(perPageSelect.value);
+        const start = (page - 1) * perPage;
+        const end = start + perPage;
+
+        rows.forEach((row, index) => {
+            row.style.display = index >= start && index < end ? '' : 'none';
+        });
+
+        const pageCount = Math.ceil(rows.length / perPage);
+        pagination.innerHTML = '';
+
+        for (let i = 1; i <= pageCount; i++) {
+            const li = document.createElement('li');
+            li.className = 'page-item' + (i === page ? ' active' : '');
+            const a = document.createElement('a');
+            a.className = 'page-link';
+            a.href = '#';
+            a.innerText = i;
+            a.addEventListener('click', (e) => { e.preventDefault(); renderPage(i); });
+            li.appendChild(a);
+            pagination.appendChild(li);
+        }
+    }
+
+    perPageSelect.addEventListener('change', () => renderPage(1));
+    renderPage();
+}
+
+// Initialize pagination for each table
+paginateTable('tasksTable', 'tasksPerPage', 'tasksPagination');
+paginateTable('devicesTable', 'devicesPerPage', 'devicesPagination');
+paginateTable('repairsTable', 'repairsPerPage', 'repairsPagination');
+
+
+
+</script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $('table').each(function() {
+        $(this).DataTable({
+            "pageLength": 5,
+            "lengthMenu": [5, 10, 15],
+            "order": [], // keeps default order
+            "columnDefs": [
+                { "orderable": false, "targets": -1 } // last column (Manage) not orderable
+            ]
+        });
+    });
+});
+</script>
+
 </body>
 </html>
-@include('supervisor.footer')

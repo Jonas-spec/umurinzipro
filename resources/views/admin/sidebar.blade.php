@@ -75,9 +75,9 @@
             <span class="admin-label">User Feedback</span>
         </a>
 
-        <a href="{{url('/admin/menu')}}" class="admin-menu-item">
-            <i class="fa fa-comments"></i>
-            <span class="admin-label">Create Menu,Roles & Permissions</span>
+        <a href="{{url('/admin/subscriptions')}}" class="admin-menu-item">
+           <i class="fa fa-solid fa-gem"></i> 
+            <span class="admin-label">Subscriptions</span>
         </a>
 
         <a href="{{url('/admin/settings')}}" class="admin-menu-item">
@@ -99,7 +99,7 @@
 
 <!-- FontAwesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <!-- Styles -->
 <style>
 .admin-sidebar {
@@ -116,6 +116,8 @@
     left: 0; /* 👈 Fix sidebar to the left */
     height: 87vh;
     margin-left: 0px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
 }
 
 .admin-sidebar-toggle-btn {

@@ -146,8 +146,10 @@ class MeetingController extends Controller
 }
 
 public function supervisorMeetings()
-    {
-        return view('supervisor.meetings');
-    }
+{
+    $meetings = Meeting::all(); // or apply filters if needed
+
+    return view('supervisor.meetings', compact('meetings'));
+}
 
 }

@@ -24,6 +24,7 @@ class Booking extends Model
         'employee_id',  // Assigned employee (supervisor can assign)
         'client_id',    // Optional if linked to a client
         'service_id',   // Linked service
+        'user_id',      // Optional for logged-in AJAX bookings
     ];
 
     /**
@@ -48,6 +49,14 @@ class Booking extends Model
     public function service()
     {
         return $this->belongsTo(Service::class, 'service_id');
+    }
+
+    /**
+     * Relationship: Booking belongs to a user (for AJAX bookings)
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /**
@@ -81,5 +90,14 @@ class Booking extends Model
             return $query->whereBetween('preferred_date', [$from, $to]);
         }
         return $query;
+    }
+     public function technician()
+    {
+        return $this->belongsTo(Technician::class); // Add this
+    }
+
+     public function notifications()
+    {
+        return $this->hasMany(\App\Models\Notification::class);
     }
 }

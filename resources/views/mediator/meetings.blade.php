@@ -23,42 +23,57 @@ tbody tr:hover { background-color: #f9fafb; }
 
 /* Alert messages */
 .bg-green-100 { background-color: #d1fae5; color: #047857; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
+.bg-red-100 { background-color: #fee2e2; color: #b91c1c; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
+
+/* Links */
+a { text-decoration: none; }
+a:hover { text-decoration: underline; color: #1d4ed8; }
 </style>
 
-
 <div class="container mx-auto px-4 py-6">
-    <h1 class="text-2xl font-bold mb-4">Mediator Meetings</h1>
+    <h1 class="text-2xl font-bold mb-4">Published Meetings</h1>
 
-    @if($meetings->isEmpty())
-        <div class="bg-red-100 text-red-800 p-4 rounded">No meeting published!</div>
+    @php
+        // Filter only published meetings
+        $publishedMeetings = $meetings->where('status', 'Published');
+    @endphp
+
+    @if($publishedMeetings->isEmpty())
+        <div class="bg-red-100">No published meetings available!</div>
     @else
         <table class="min-w-full bg-white border border-gray-200">
             <thead>
                 <tr>
+                    <th class="py-2 px-4 border-b">#</th>
                     <th class="py-2 px-4 border-b">Time</th>
                     <th class="py-2 px-4 border-b">Link</th>
                     <th class="py-2 px-4 border-b">Description</th>
+                    <th class="py-2 px-4 border-b">Roles</th>
                     <th class="py-2 px-4 border-b">Status</th>
+                    <th class="py-2 px-4 border-b">Created At</th>
+                    <th class="py-2 px-4 border-b">Updated At</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($meetings as $meeting)
+                @foreach($publishedMeetings as $index => $meeting)
                 <tr>
+                    <td class="py-2 px-4 border-b">{{ $index + 1 }}</td>
                     <td class="py-2 px-4 border-b">{{ $meeting->time }}</td>
                     <td class="py-2 px-4 border-b">
-                        <a href="{{ $meeting->link }}" target="_blank" class="text-blue-500 underline">
+                        <a href="{{ $meeting->link }}" target="_blank" class="text-blue-500">
                             Join Meeting
                         </a>
                     </td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->description }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->status }}</td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->description ?? '-' }}</td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->roles ?? '-' }}</td>
+                    <td class="py-2 px-4 border-b text-green-600 font-semibold">{{ $meeting->status }}</td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->created_at }}</td>
+                    <td class="py-2 px-4 border-b">{{ $meeting->updated_at }}</td>
                 </tr>
                 @endforeach
             </tbody>
         </table>
     @endif
 </div>
-
-
 
 @include($role . '.footer')

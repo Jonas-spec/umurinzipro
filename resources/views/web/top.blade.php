@@ -29,7 +29,7 @@
     .carousel-wrapper {
       width: 1000px;
       max-width: 100%;
-      height:100vh;
+      height: 100vh;
     }
 
     .carousel-container {
@@ -84,25 +84,60 @@
     }
 
     .hero-tagline {
-    font-size: 4.5rem;         /* large font */
-    font-weight: 600;          /* bold and clear */
-    color: white;              /* white text */
-    text-align: center;        /* center aligned */
-    padding: 1.5rem 1rem;      /* breathing space */
-    margin: 0;
-    font-family: 'Inter', sans-serif; /* clean modern font */
-}
-.hero-subtext {
-    font-size: 1rem;
-    font-weight: 400;
-    color: white;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-}
+      font-size: 4.5rem;         /* large font */
+      font-weight: 600;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-subtext {
+      font-size: 1rem;
+      font-weight: 400;
+      color: white;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* 📱 Smallest screen styles */
+    @media (max-width: 600px) {
+      .carousel-wrapper {
+        height: auto;
+        margin-top:135px;
+        width:100%;
+      }
+
+      .carousel-container {
+        height: 180px;
+      }
+
+      .hero-tagline {
+        font-size: 2rem;
+        padding: 1rem;
+      }
+
+      .hero-subtext {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        line-height: 1.4;
+      }
+
+      .dots {
+        margin-top: 6px;
+      }
+
+      .dot {
+        height: 8px;
+        width: 8px;
+        margin: 0 3px;
+      }
+    }
   </style>
 </head>
 <body>

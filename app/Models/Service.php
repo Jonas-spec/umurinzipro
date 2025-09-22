@@ -28,4 +28,19 @@ class Service extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+    public function client()
+    {
+        return $this->belongsTo(Client::class, 'client_id');
+    }
+      public function technician()
+    {
+        return $this->belongsTo(Technician::class, 'technician_id');
+    }
+    public function clients()
+{
+    return $this->belongsToMany(Client::class, 'client_services')
+                ->withPivot('status', 'notes', 'assigned_at', 'completed_at')
+                ->withTimestamps();
+}
+
 }

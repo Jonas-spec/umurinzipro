@@ -139,13 +139,5 @@ class NotificationController extends Controller
     /**
      * Show client-specific notifications page
      */
-    public function clientNotifications()
-    {
-        $user = Auth::user(); // assuming user is a client
-        $notifications = Notification::where('client_id', $user->id)
-            ->latest()
-            ->paginate(15);
-
-        return view('client.notifications', compact('notifications'));
-    }
+ 
 }

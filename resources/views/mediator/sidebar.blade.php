@@ -9,29 +9,25 @@
             <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
+        <a href="{{ url('mediator/mediators') }}" class="admin-menu-item">
+        <i class="fa fa-people-arrows"></i>
+        <span class="admin-label">Mediators</span>
+        </a>
+
         <a href="{{ url('/mediator/clients') }}" class="admin-menu-item">
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
-        <a href="{{ url('/mediator/connections') }}" class="admin-menu-item">
-            <i class="fa fa-network-wired"></i>
-            <span class="admin-label">Connections</span>
+
+         <a href="{{ route('mediator.clients.products') }}" class="admin-menu-item">
+            <i class="fa fa-user"></i>
+            <span class="admin-label">Client Products</span>
         </a>
-        <a href="/mediator/meetings" class="admin-menu-item">
+
+
+       <a href="{{ url('/mediator/meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
-        </a>
-        <a href="/bookings" class="admin-menu-item">
-            <i class="fa fa-calendar-check"></i>
-            <span class="admin-label">Bookings & Services</span>
-        </a>
-        <a href="/notifications" class="admin-menu-item">
-            <i class="fa fa-bell"></i>
-            <span class="admin-label">Notifications / SMS</span>
-        </a>
-        <a href="/feedback" class="admin-menu-item">
-            <i class="fa fa-comments"></i>
-            <span class="admin-label">User Feedback</span>
         </a>
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">

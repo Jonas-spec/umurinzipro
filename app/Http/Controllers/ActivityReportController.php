@@ -13,4 +13,11 @@ class ActivityReportController extends Controller
     $clients = Client::all(); 
     return view('technician.register_view_data', compact('clients'));
 }
+
+ public function showClient($id)
+    {
+        $client = Client::findOrFail($id);
+
+        return view('mediator.clients.show', compact('client'));
+    }
 }

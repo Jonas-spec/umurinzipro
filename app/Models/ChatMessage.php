@@ -10,16 +10,17 @@ class ChatMessage extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
-        'sender',
+        'sender_id',
+        'receiver_id',
         'message',
     ];
 
-    /**
-     * Relation: A chat message belongs to a user (optional if user_id is nullable)
-     */
-    public function user()
-    {
-        return $this->belongsTo(User::class);
+    // Optional: relation to user
+    public function sender() {
+        return $this->belongsTo(User::class, 'sender_id');
+    }
+
+    public function receiver() {
+        return $this->belongsTo(User::class, 'receiver_id');
     }
 }

@@ -5,217 +5,303 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Booking;
-use App\Models\User;
-use App\Models\Activity;
-use App\Models\Notification;
-use App\Models\Device;
-use App\Models\Subscription;
+use App\Models\Client;
 use App\Models\Service;
-use App\Events\ActivityCreated;
+use App\Models\User;
+use App\Models\Team;
 
 class BookingController extends Controller
 {
     /**
-     * Show booking form (public/web)
+     * Display available services for booking
      */
-    public function create()
+    public function webBookings()
     {
-        return view('web.bookings');
+        $services = Service::where('is_active', 1)->get();
+        return view('web.bookings', compact('services'));
     }
 
     /**
-     * Store booking (public/web)
+     * AJAX: Directly book a service
      */
-    public function store(Request $request)
+    public function addAjax($serviceId)
     {
-        $validated = $request->validate([
-            'full_name'       => 'required|string|max:255',
-            'id_number'       => 'required|string|max:255',
-            'country_code'    => 'required|string|max:5',
-            'phone'           => 'required|string|max:20',
-            'site'            => 'required|string',
-            'preferred_date'  => 'required|date',
-            'age'             => 'required|integer|min:2',
-            'consent'         => 'accepted',
+        $user = Auth::user();
+        if (!$user) return response()->json(['success' => false, 'message' => 'You must be logged in.']);
+
+        $service = Service::find($serviceId);
+        if (!$service) return response()->json(['success' => false, 'message' => 'Service not found.']);
+
+        $client = Client::firstOrCreate(
+            ['user_id' => $user->id],
+            ['name' => $user->name ?? 'Unknown', 'phone' => $user->phone ?? '']
+        );
+
+        $exists = Booking::where('client_id', $client->id)
+            ->where('service_id', $service->id)
+            ->first();
+
+        if ($exists) return response()->json(['success' => false, 'message' => 'You already booked this service.']);
+
+        Booking::create([
+            'client_id' => $client->id,
+            'service_id' => $service->id,
+            'status' => 'Pending'
         ]);
 
-        $validated['phone'] = $validated['country_code'] . $validated['phone'];
-        $validated['consent'] = 1;
-
-        $booking = Booking::create($validated);
-
-        Activity::create([
-            'message' => 'New booking created by: ' . $booking->full_name,
-            'icon'    => 'fas fa-calendar-check',
-        ]);
-
-        broadcast(new ActivityCreated($booking))->toOthers();
-
-        return redirect()->back()->with('success', 'Your booking has been received. We will contact you soon.');
+        return response()->json(['success' => true, 'message' => 'Service booked successfully.']);
     }
 
     /**
-     * Supervisor: list all bookings
+     * AJAX: Add service to temporary session bookings
      */
-    public function supervisorBookings()
+    public function addToSession($serviceId)
     {
-        $bookings = Booking::with(['client', 'employee'])
-            ->orderBy('preferred_date', 'desc')
-            ->get();
+        $user = Auth::user();
+        if (!$user) return response()->json(['success' => false, 'message' => 'You must be logged in.']);
 
-        $employees = User::whereIn('role', ['employee', 'technician', 'mechanician'])->get();
+        $service = Service::find($serviceId);
+        if (!$service) return response()->json(['success' => false, 'message' => 'Service not found.']);
 
-        return view('supervisor.bookings', compact('bookings', 'employees'));
-    }
-
-    /**
-     * Supervisor: update booking status or assigned employee
-     */
-    public function updateStatus(Request $request, Booking $booking)
-    {
-        $booking->status = $request->input('status', $booking->status);
-        $booking->employee_id = $request->input('employee_id', $booking->employee_id);
-        $booking->save();
-
-        Activity::create([
-            'message' => 'Booking ID ' . $booking->id . ' updated by supervisor.',
-            'icon'    => 'fas fa-edit',
-        ]);
-
-        return redirect()->back()->with('success', 'Booking updated successfully.');
-    }
-
-    /**
-     * Supervisor: delete booking
-     */
-    public function destroy(Booking $booking)
-    {
-        $booking->delete();
-
-        Activity::create([
-            'message' => 'Booking ID ' . $booking->id . ' deleted by supervisor.',
-            'icon'    => 'fas fa-trash',
-        ]);
-
-        return redirect()->back()->with('success', 'Booking deleted successfully.');
-    }
-
-    /**
-     * Client: view dashboard with bookings, devices, notifications, subscriptions
-     */
-    public function clientBookings(Request $request)
-    {
-        $clientId = Auth::id();
-        $client = Auth::user();
-
-        // Bookings query with optional filters
-        $query = Booking::with(['client', 'employee'])
-            ->where('client_id', $clientId);
-
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-        if ($request->filled('employee_id')) {
-            $query->where('employee_id', $request->employee_id);
-        }
-        if ($request->filled('start_date')) {
-            $query->whereDate('preferred_date', '>=', $request->start_date);
-        }
-        if ($request->filled('end_date')) {
-            $query->whereDate('preferred_date', '<=', $request->end_date);
+        $tempBookings = session()->get('temp_bookings', []);
+        if (in_array($service->id, $tempBookings)) {
+            return response()->json(['success' => false, 'message' => 'This service is already added!']);
         }
 
-        $bookings = $query->orderBy('preferred_date', 'desc')->get();
+        $tempBookings[] = $service->id;
+        session(['temp_bookings' => $tempBookings]);
 
-        // Employees for optional assignment
-        $employees = User::whereIn('role', ['employee', 'technician', 'mechanician'])->get();
-
-        // Devices owned by client
-        $devices = Device::where('client_id', $clientId)->orderBy('brand')->get();
-
-        // Latest 20 notifications
-        $notifications = Notification::where('client_id', $clientId)
-            ->orderBy('created_at', 'desc')
-            ->take(20)
-            ->get();
-
-        // Subscriptions of the client
-        $subscriptions = Subscription::where('client_id', $clientId)
-            ->orderBy('created_at', 'desc') // changed from start_date to created_at
-            ->get();
-
-        // Services list for booking form
-        $services = Service::all();
-
-        return view('client.bookings', compact(
-            'client',
-            'bookings',
-            'employees',
-            'devices',
-            'notifications',
-            'subscriptions',
-            'services'
-        ));
+        return response()->json(['success' => true, 'message' => 'Service added to your bookings!']);
     }
 
     /**
-     * Client: update booking
+     * Show temporary bookings for confirmation
      */
-    public function updateBooking(Request $request, $id)
+    public function confirmBookings()
     {
-        $booking = Booking::where('client_id', Auth::id())->findOrFail($id);
+        $user = Auth::user();
+        if (!$user) return redirect()->route('login')->with('error', 'You must be logged in.');
 
-        $booking->status = $request->status ?? $booking->status;
-        $booking->employee_id = $request->employee_id ?? $booking->employee_id;
-        $booking->save();
+        $tempBookings = session()->get('temp_bookings', []);
+        $services = Service::whereIn('id', $tempBookings)->get();
 
-        return redirect()->route('client.bookings')->with('success', 'Booking updated successfully.');
+        return view('web.confirm_bookings', compact('services'));
     }
 
     /**
-     * Client: delete booking
+     * Confirm all temporary bookings and save to DB
      */
-    public function deleteBooking($id)
+    public function confirm(Request $request)
     {
-        $booking = Booking::where('client_id', Auth::id())->findOrFail($id);
-        $booking->delete();
+        $user = Auth::user();
+        if (!$user) return redirect()->route('login')->with('error', 'You must be logged in.');
 
-        return redirect()->route('client.bookings')->with('success', 'Booking deleted successfully.');
+        $tempBookings = session()->get('temp_bookings', []);
+        if (empty($tempBookings)) {
+            return redirect()->route('bookings.index')->with('error', 'No bookings to confirm.');
+        }
+
+        $client = Client::firstOrCreate(
+            ['user_id' => $user->id],
+            ['name' => $user->name ?? 'Unknown', 'phone' => $user->phone ?? '']
+        );
+
+        foreach ($tempBookings as $serviceId) {
+            $exists = Booking::where('client_id', $client->id)
+                ->where('service_id', $serviceId)
+                ->first();
+            if (!$exists) {
+                Booking::create([
+                    'client_id' => $client->id,
+                    'service_id' => $serviceId,
+                    'status' => 'Confirmed'
+                ]);
+            }
+        }
+
+        session()->forget('temp_bookings');
+
+        return redirect()->route('bookings.index')->with('success', 'All bookings confirmed!');
     }
 
     /**
-     * Client: Book a service (new)
+     * Show all confirmed bookings for the authenticated user
      */
     public function index()
     {
-        $services = Service::all();
-        $bookings = auth()->user()->bookings()->with('service')->get();
-        return view('client.bookings', compact('services', 'bookings'));
+        $user = Auth::user();
+        if (!$user) abort(403, 'You must be logged in.');
+
+        $client = Client::firstOrCreate(
+            ['user_id' => $user->id],
+            ['name' => $user->name ?? 'Unknown', 'phone' => $user->phone ?? '']
+        );
+
+        $bookings = Booking::with('service')->where('client_id', $client->id)->get();
+        $services = $bookings->map(fn($b) => $b->service);
+
+        return view('web.confirm_bookings', compact('services'));
     }
 
     /**
-     * Client: Store service booking
+     * Admin view of all bookings
      */
-    public function storeServiceBooking(Request $request)
+    public function adminBooking()
     {
-        $request->validate([
-            'service_id' => 'required|exists:services,id',
-            'scheduled_time' => 'required|date|after:now',
-        ]);
+        $bookings = Booking::with('client', 'service')->orderBy('id', 'desc')->get();
+        $services = Service::orderBy('name')->paginate(10);
 
-        Booking::create([
-            'client_id' => auth()->id(),
-            'service_id' => $request->service_id,
-            'scheduled_time' => $request->scheduled_time,
-            'status' => 'Pending',
-        ]);
-
-        return redirect()->route('bookings.index')->with('success', 'Booking confirmed!');
+        return view('admin.bookings', compact('bookings', 'services'));
     }
 
-        public function adminBookings(){
-              $bookings = Booking::with('service', 'client')->get();
-              $services = Service::all();
-              return view('admin.bookings', compact('bookings', 'services'));
-        }
+    /**
+     * Admin: Confirm booking
+     */
+    public function adminConfirm($id)
+    {
+        $booking = Booking::find($id);
+        if (!$booking) return response()->json(['success' => false, 'message' => 'Booking not found']);
+
+        $booking->status = 'Confirmed';
+        $booking->save();
+
+        return response()->json(['success' => true, 'message' => 'Booking confirmed!']);
+    }
+
+    /**
+     * Admin: Edit booking status
+     */
+    public function adminEdit(Request $request, $id)
+    {
+        $booking = Booking::find($id);
+        if (!$booking) return response()->json(['success' => false, 'message' => 'Booking not found']);
+
+        $booking->status = $request->status ?? $booking->status;
+        $booking->save();
+
+        return response()->json(['success' => true, 'message' => 'Booking updated!']);
+    }
+
+    /**
+     * Admin: Delete booking
+     */
+    public function adminDelete($id)
+    {
+        $booking = Booking::find($id);
+        if (!$booking) return response()->json(['success' => false, 'message' => 'Booking not found']);
+
+        $booking->delete();
+        return response()->json(['success' => true, 'message' => 'Booking deleted!']);
+    }
+
+    /**
+     * Client: Edit booking
+     */
+    public function edit($id)
+    {
+        $booking = Booking::findOrFail($id);
+        $services = Service::all();
+
+        return view('bookings.edit', compact('booking', 'services'));
+    }
+
+    /**
+     * Client: Update booking
+     */
+    public function update(Request $request, $id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        $request->validate([
+            'service_id' => 'required|exists:services,id',
+            'status' => 'required|string|in:Pending,Confirmed,Cancelled',
+        ]);
+
+        $booking->service_id = $request->service_id;
+        $booking->status = $request->status;
+        $booking->save();
+
+        return redirect()->route('bookings.confirm')->with('success', 'Booking updated successfully.');
+    }
+
+    /**
+     * Client: Delete booking
+     */
+    public function destroy($id)
+    {
+        $booking = Booking::findOrFail($id);
+        $booking->delete();
+
+        return redirect()->route('bookings.confirm')->with('success', 'Booking deleted successfully.');
+    }
+
+    /**
+     * Update service details
+     */
+    public function updateService(Request $request, $id)
+    {
+        $service = Service::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        $service->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'price' => $request->price,
+        ]);
+
+        return redirect()->back()->with('success', 'Service updated successfully!');
+    }
+
+    /**
+     * Supervisor: View bookings and assign technicians/teams
+     */
+    public function supervisorBookings()
+    {
+        $bookings = Booking::with(['client', 'service', 'technician'])->get();
+        $technicians = User::where('role', 'Technician')->get();
+        $teams = Team::all();
+
+        return view('supervisor.view_bookings', compact('bookings', 'technicians', 'teams'));
+    }
+
+    /**
+     * Supervisor: Assign technician or team
+     */
+    public function assignTechnician(Request $request, $id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        [$type, $assignedId] = explode('-', $request->assigned_id);
+
+        $booking->assigned_type = $type;
+        $booking->assigned_id = $assignedId;
+        $booking->assigned_name = $type === 'technician'
+            ? User::find($assignedId)->name
+            : Team::find($assignedId)->full_name;
+
+        $booking->status = 'Assigned';
+        $booking->save();
+
+        return response()->json([
+            'success' => true,
+            'assigned_name' => $booking->assigned_name,
+            'message' => 'Assigned successfully!'
+        ]);
+    }
+
+    /**
+     * Delete booking (alternative)
+     */
+    public function deleteBooking($id)
+    {
+        $booking = Booking::findOrFail($id);
+        $booking->delete();
+
+        return redirect()->back()->with('success', 'Booking deleted successfully.');
+    }
 }

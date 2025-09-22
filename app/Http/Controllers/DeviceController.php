@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Models\Activity;
 use App\Events\ActivityCreated;
+use Illuminate\Support\Facades\Auth;
 
 class DeviceController extends Controller
 {
@@ -134,4 +135,5 @@ class DeviceController extends Controller
             'message' => 'Device deleted successfully.'
         ]);
     }
+
 }

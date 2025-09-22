@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class User extends Authenticatable
 {
@@ -17,14 +19,15 @@ class User extends Authenticatable
      * @var string[]
      */
     protected $fillable = [
-    'name',
-    'username',
-    'country_code',
-    'phone',
-    'email',
-    'password',
-    'role',
-    'status',
+        'name',
+        'username',
+        'country_code',
+        'phone',
+        'email',
+        'location',
+        'password',
+        'role',
+        'status',
     ];
 
     /**
@@ -50,28 +53,87 @@ class User extends Authenticatable
     /**
      * Get all enrollments for the user.
      */
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }
 
     /**
+     * Get all bookings for the user (as client).
+     */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'client_id');
+    }
+
+    /**
      * Get all transactions for this client.
      */
-    public function transactions()
+    public function transactions(): HasMany
     {
-        return $this->hasMany(Transaction::class, 'client_id'); 
-        // 'client_id' is the foreign key in the transactions table
+        return $this->hasMany(Transaction::class, 'client_id');
     }
-    // app/Models/User.php
-    public function mediator()
+
+    /**
+     * Get the mediator profile for the user.
+     */
+    public function mediator(): HasOne
     {
         return $this->hasOne(Mediator::class);
     }
-     
-    public function devices()
+
+    /**
+     * Get all devices owned by the client.
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class, 'client_id');
+    }
+
+    /**
+     * Get all invoices for the user.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class, 'user_id');
+    }
+
+    /**
+     * Get all payment methods for the user.
+     */
+    public function paymentMethods(): HasMany
+    {
+        return $this->hasMany(PaymentMethod::class, 'user_id');
+    }
+
+    /**
+     * Get the subscription for the user.
+     */
+    public function subscription(): HasOne
+    {
+        return $this->hasOne(Subscription::class, 'user_id');
+    }
+
+    // app/Models/User.php
+
+
+// Get the last booking
+public function last_booking()
 {
-    return $this->hasMany(Device::class, 'client_id'); // assumes Device has client_id column
+    return $this->hasOne(Booking::class, 'client_id')->latestOfMany();
 }
+
+    // Messages sent by this user
+    public function sentMessages()
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    // Messages received by this user
+    public function receivedMessages()
+    {
+        return $this->hasMany(Message::class, 'receiver_id');
+    }
+
 
 }

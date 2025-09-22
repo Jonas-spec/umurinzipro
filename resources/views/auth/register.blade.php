@@ -218,17 +218,60 @@
       background-position: center;
     }
 
-    @media (max-width: 768px) {
+    /* 📱 Smallest screen adjustments */
+    @media (max-width: 600px) {
       .register-container {
         flex-direction: column;
         max-width: 100%;
-        margin: 1rem;
+        margin: 160px auto 1rem auto; /* Margin-top: 160px */
         box-shadow: none;
         border-radius: 0;
       }
 
+      .register-left {
+        padding: 2rem 1.5rem;
+      }
+
       .register-right {
-        height: 250px;
+        height: 200px;
+      }
+
+      .form-title {
+        font-size: 1.5rem;
+      }
+
+      .form-subtitle {
+        font-size: 0.85rem;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select {
+        font-size: 0.95rem;
+        padding: 0.5rem 0.65rem;
+      }
+
+      button[type="submit"] {
+        font-size: 1rem;
+        padding: 0.65rem 0;
+      }
+
+      .password-rules {
+        font-size: 0.7rem;
+      }
+
+      .feedback {
+        font-size: 0.75rem;
+      }
+
+      .divider {
+        font-size: 0.85rem;
+      }
+
+      .google-btn {
+        font-size: 0.9rem;
+        padding: 0.45rem;
       }
     }
   </style>
@@ -380,5 +423,4 @@
   </script>
 </body>
 </html>
-
 @include('layouts.footer')

@@ -30,12 +30,12 @@
             <span class="admin-label">Stock Management</span>
         </a>
 
-        <a href="{{ url('supervisor/daily-transactions') }}" class="admin-menu-item">
+        <a href="{{ url('supervisor/transactions') }}" class="admin-menu-item">
             <i class="fa fa-file-invoice-dollar"></i>
             <span class="admin-label">Invoices & Transactions</span>
         </a>
 
-        <a href="{{ url('supervisor/bookings') }}" class="admin-menu-item">
+        <a href="{{ url('supervisor/view_bookings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>

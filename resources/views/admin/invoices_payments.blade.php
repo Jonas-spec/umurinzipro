@@ -3,6 +3,7 @@
 @include('admin.connect')
 
 <!-- INVOICE FORM PAGE -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <div class="invoice-container">
     <h1 class="mb-3">Create Invoice</h1>
 
@@ -125,7 +126,7 @@
 <!-- STYLES -->
 <style>
 /* Invoice Container */
-.invoice-container { width: 75%; margin-left: 260px; margin-top:45px; padding: 25px 35px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #222; }
+.invoice-container { width: 75%; margin-left: 260px; margin-top:45px; padding: 25px 35px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); font-family: 'Poppins', sans-serif;, Tahoma, Geneva, Verdana, sans-serif; color: #222; }
 .invoice-container h1 { font-size: 28px; font-weight: 700; color: #0a0000ff; margin-bottom: 25px; }
 .invoice-container .form-label { font-size: 15px; color: #444; font-weight: 600;margin-bottom: 6px;display: block;transition: color 0.3s ease, transform 0.3s ease; }
 .invoice-container .form-label:hover {color: #4f46e5;transform: translateX(3px);}

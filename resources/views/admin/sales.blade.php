@@ -65,7 +65,7 @@
         border-radius: 4px;
         cursor: pointer;
     }
-    .btn-primary { background: #4f46e5; color: white; }
+    .btn-primary { background: #924FC2; color: white; }
     .btn-warning { background: #ffc107; color: black; }
     .btn-danger { background: #dc3545; color: white; }
     .btn-success { background: #28a745; color: white; }
@@ -232,7 +232,7 @@
             labels: ['Beverages', 'Snacks', 'Dairy', 'Bakery'],
             datasets: [{
                 data: [40, 25, 20, 15],
-                backgroundColor: ['#4caf50','#ff9800','#4f46e5','#9c27b0']
+                backgroundColor: ['#4caf50','#ff9800','#924FC2','#9c27b0']
             }]
         }
     });
@@ -245,7 +245,7 @@
             datasets: [{
                 label: 'Revenue ($)',
                 data: [5000, 6200, 4800, 7000, 5600, 8000],
-                backgroundColor: '#4f46e5'
+                backgroundColor: '#924FC2'
             }]
         }
     });
@@ -257,7 +257,7 @@
             labels: ['North', 'South', 'East', 'West'],
             datasets: [{
                 data: [30, 25, 20, 25],
-                backgroundColor: ['#ff5722','#8bc34a','#4f46e5','#ffc107']
+                backgroundColor: ['#ff5722','#8bc34a','#924FC2','#ffc107']
             }]
         }
     });

@@ -1,7 +1,10 @@
+
+
 @include('admin.header')
 @include('admin.sidebar')
 @include('admin.connect')
- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
     .container {
         width: 80%;
@@ -22,20 +25,23 @@
     .cards {
         display: flex;
         flex-wrap: wrap;
+        font-size: 14px;
         gap: 10px;
         margin-bottom: 15px;
     }
-
     .card {
         flex: 1;
         min-width: 120px;
-        background: #fff;
+        font-size: 14px;
+        height:140px;
+        background: #924FC2;
+        color:white;
         border-radius: 6px;
         padding: 10px;
         box-shadow: 0 1px 4px rgba(0,0,0,0.1);
         text-align: center;
-        font-size: 20px;
     }
+    .card:hover { background: #2d4738ff;}
 
     table {
         width: 100%;
@@ -44,18 +50,19 @@
         background: #fff;
         border-radius: 6px;
         overflow: hidden;
-        font-size: 17px;
+        font-size: 14px;
     }
 
     table th, table td {
         padding: 6px;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid #924FC2;
         text-align: left;
     }
 
     table th {
         background: #f8f9fa;
         font-weight: bold;
+        border-top: none;
     }
 
     .btn {
@@ -70,67 +77,68 @@
 
     .btn-primary { background: #00C853; color: #fff; border: none; width:45px;height:25px;font-size:14px; }
     .btn-primary:hover{ background: #ffc107; }
-    .btn-update{ background: #4f46e5;width:55px;height:45px;font-size:14px;border: none;}
+    .btn-update{ background: #924FC2;width:55px;height:45px;font-size:14px;border: none;}
     .btn-update:hover{ background: #ffc107;}
-    .btn-success { background: #4f46e5; color: #fff; border: none; width:45px;height:45px;font-size:14px;}
+    .btn-success { background: #924FC2; color: #fff; border: none; width:45px;height:45px;font-size:14px;}
     .btn-success:hover { background: #00C853; color: #fff;}
     .btn-danger { background: #dc3545; color: #fff; border: none; width:55px;height:25px;font-size:14px;}
-    .btn-warning { background: #ffc107; color: #000; border: none; width:60px;height:25px;font-size:14px;}
+    .btn-warning { background: #ffc107; color: #000; border: none; width:60px;height:25px;font-size:14px; margin-top:14px;}
     .btn-warning:hover { background: #00C853;}
+    .btn-info { background: #924FC2; color: #fff; border: none;width:45px;height:25px;font-size:14px; }
+    .btn-info:hover { background: #ffc107; }
 
     .modal {
-    display: none;
-    position: fixed;
-    z-index: 1050;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    justify-content: center;
-    align-items: center;
-}
+        display: none;
+        position: fixed;
+        z-index: 1050;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+    }
 
-.modal-content {
-    background: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    width: 550px;              /* increased width */
-    max-width: 95%;
-    max-height: 75vh;          /* reduce height */
-    overflow-y: auto;          /* scroll if content too long */
-    font-size: 18px;
-    border: none;              /* remove all borders */
-    border-bottom: 3px solid #4f46e5; /* keep only bottom border */
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* subtle shadow */
-    transition: all 0.3s ease; /* smooth opening animation */
-}
+    .modal-content {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        width: 550px;
+        max-width: 95%;
+        max-height: 75vh;
+        overflow-y: auto;
+        font-size: 18px;
+        border: none;
+        border-bottom: 3px solid #924FC2;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
 
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #eee; /* thin separator for clarity */
-    padding-bottom: 8px;
-}
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 8px;
+    }
 
-.modal-header h5 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-    color: #333;
-}
+    .modal-header h5 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+    }
 
-.close {
-    cursor: pointer;
-    font-size: 1.8rem;
-    color: #666;
-    transition: color 0.3s ease;
-}
+    .close {
+        cursor: pointer;
+        font-size: 1.8rem;
+        color: #666;
+        transition: color 0.3s ease;
+    }
 
-.close:hover {
-    color: #e74c3c;
-}
-
+    .close:hover {
+        color: #e74c3c;
+    }
 
     .form-group {
         margin-bottom: 8px;
@@ -152,11 +160,27 @@
         box-sizing: border-box;
     }
 
-    /* Pagination */
-    .pagination-container {
-        margin: 10px 0;
+    /* Pagination + search row */
+    .table-controls {
         display: flex;
-        justify-content: flex-end;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+        gap: 10px;
+    }
+
+  #searchInput {
+    padding: 5px 8px;
+    font-size: 16px;
+    border-radius: 3px;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    border: 2px solid #924FC2;
+    width: 80%;
+}
+    .pagination-container {
+        display: flex;
         align-items: center;
         gap: 5px;
         font-size: 11px;
@@ -169,16 +193,16 @@
 
     .pagination button {
         padding: 3px 6px;
-        font-size: 20px;
-        border: 1px solid #4f46e5;
+        font-size: 14px;
+        border: 1px solid #924FC2;
         background: white;
-        color: #4f46e5;
+        color: #924FC2;
         cursor: pointer;
         border-radius: 3px;
     }
 
     .pagination button.active {
-        background: #4f46e5;
+        background: #924FC2;
         color: white;
     }
 
@@ -189,18 +213,12 @@
         border: 1px solid #ccc;
     }
 
-    /* View button styling */
-    .btn-info { background: #4f46e5; color: #fff; border: none;width:45px;height:25px;font-size:14px; }
-    .btn-info:hover { background: #ffc107; }
-
     #add_user{width:100px;height:40px;font-size: 17px;border-radius:5px;margin-left:90.5%;}
-
 </style>
 
 <div class="container">
-    <h2 style="color:#4f46e5; font-size:25px;">User Management</h2>
+    <h2 style="color:#924FC2; font-size:25px;">User Management</h2>
 
-    <!-- Success/Error Alerts -->
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -208,37 +226,33 @@
         <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
 
-    <!-- Cards -->
     <div class="cards">
         <div class="card total">
-            <p>Total Users</p>
+            <p style="font-weight: bold;">Total Users</p>
             <h2>{{ $users->total() }}</h2>
-            <i class="fa fa-calendar" style="color:#4f46e5;"></i> <span>This month</span>
+            <i class="fa fa-calendar" style="color:white;"></i> <span>This month</span>
         </div>
         <div class="card active">
-            <p>Active Users</p>
+            <p style="font-weight: bold;">Active Users</p>
             <h2>{{ $users->where('status', 'active')->count() }}</h2>
-            <i class="fa fa-check-circle" style="color:#4f46e5;"></i> <span>Active status</span>
+            <i class="fa fa-check-circle" style="color:white;"></i> <span>Active status</span>
         </div>
         <div class="card inactive">
-            <p>Inactive Users</p>
+            <p style="font-weight: bold;">Inactive Users</p>
             <h2>{{ $users->where('status', 'inactive')->count() }}</h2>
-            <i class="fa fa-exclamation-circle" style="color:#4f46e5;"></i> <span>Needs review</span>
+            <i class="fa fa-exclamation-circle" style="color:white;"></i> <span>Needs review</span>
         </div>
         <div class="card admin">
-            <p>Admin Users</p>
+            <p style="font-weight: bold;">Admin Users</p>
             <h2>{{ $users->filter(fn($u) => $u->hasRole('Admin'))->count() }}</h2>
-           <i class="fa fa-user-shield" style="color:#4f46e5;"></i> <span>Admins</span>
-
-
+           <i class="fa fa-user-shield" style="color:white;"></i> <span>Admins</span>
         </div>
     </div>
 
-    <!-- Add User Button -->
     <button class="btn btn-success" id="add_user" onclick="openModal('addUserModal')">+ Add User</button>
 
-    <!-- Users Table -->
-    <table id="usersTable">
+    <div class="table-controls">
+        <input type="text" id="searchInput" placeholder="Search all columns..." onkeyup="filterTable()">
         <div class="pagination-container">
             <label for="itemsPerPage">Rows:</label>
             <select id="itemsPerPage" onchange="setupPagination()">
@@ -248,7 +262,9 @@
             </select>
             <div class="pagination" id="pagination"></div>
         </div>
+    </div>
 
+    <table id="usersTable">
         <thead>
             <tr>
                 <th>#</th><th>Name</th><th>User</th><th>Email</th><th>Phone</th><th>Roles</th><th>Status</th><th>Actions</th>
@@ -293,7 +309,7 @@
 <div id="viewUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">View User</i>
+            <i class="fa fa-user" style="color:white; background-color:#924FC2; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">View User</i>
             <span class="close" onclick="closeModal('viewUserModal')">&times;</span>
         </div>
         <div class="form-group">
@@ -319,7 +335,7 @@
 <div id="addUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-             <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Add User</i>
+             <i class="fa fa-user" style="color:white; background-color:#924FC2; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Add User</i>
             <span class="close" onclick="closeModal('addUserModal')">&times;</span>
         </div>
         <form action="{{ route('admin.users.store') }}" method="POST">
@@ -365,7 +381,7 @@
 <div id="editUserModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <i class="fa fa-user" style="color:white; background-color:#4f46e5; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Edit User</i>
+            <i class="fa fa-user" style="color:white; background-color:#924FC2; padding:10px; border-radius:5px; display:inline-block; width:250px; text-align:center; margin-left:140px;">Edit User</i>
             <span class="close" onclick="closeModal('editUserModal')">&times;</span>
         </div>
         <form id="editUserForm" method="POST">
@@ -392,13 +408,12 @@
     </div>
 </div>
 
+
+@include('admin.footer')
+
 <script>
-function openModal(id) {
-    document.getElementById(id).style.display = "flex";
-}
-function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-}
+function openModal(id) { document.getElementById(id).style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
 function openViewModal(id, name, username, email, phone) {
     document.getElementById('view_name').innerText = name;
     document.getElementById('view_username').innerText = username;
@@ -430,6 +445,7 @@ function displayRows() {
         rows[i].style.display = (i >= start && i < end) ? '' : 'none';
     }
 }
+
 function setupPagination() {
     rows_per_page = parseInt(itemsPerPageSelect.value);
     current_page = 1;
@@ -448,13 +464,39 @@ function setupPagination() {
         pagination.appendChild(btn);
     }
 }
+
 function updatePaginationButtons() {
     const buttons = pagination.querySelectorAll('button');
     buttons.forEach((btn, idx) => {
         btn.classList.toggle('active', idx + 1 === current_page);
     });
 }
+
+// Search functionality
+function filterTable() {
+    const filter = document.getElementById('searchInput').value.toLowerCase();
+    for (let i = 0; i < rows.length; i++) {
+        const cols = rows[i].getElementsByTagName('td');
+        let match = false;
+        for (let j = 0; j < cols.length; j++) {
+            if (cols[j].innerText.toLowerCase().indexOf(filter) > -1) {
+                match = true;
+                break;
+            }
+        }
+        rows[i].style.display = match ? '' : 'none';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', setupPagination);
 </script>
 
-@include('admin.footer')
+
+
+
+
+
+
+
+
+

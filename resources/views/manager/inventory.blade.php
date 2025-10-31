@@ -94,14 +94,14 @@
         .pagination button {
             padding: 3px 8px;
             font-size: 12px;
-            border: 1px solid #4f46e5;
+            border: 1px solid #924FC2;
             background: white;
-            color: #4f46e5;
+            color: #924FC2;
             cursor: pointer;
             border-radius: 4px;
         }
         .pagination button.active {
-            background: #4f46e5;
+            background: #924FC2;
             color: white;
         }
         table {
@@ -120,7 +120,7 @@
             border-bottom: 1px solid #ddd;
         }
         th {
-            background: #4f46e5;
+            background: #924FC2;
             color: white;
             font-size: 12px;
         }
@@ -137,12 +137,12 @@
             user-select: none;
             white-space: nowrap;
         }
-        .view-btn { background: #4f46e5; }
+        .view-btn { background: #924FC2; }
         .edit-btn { background: #28a745; }
         .delete-btn { background: #dc3545; }
         .restock-btn { background: #17a2b8; }
         .add-btn {
-            background: #4f46e5;
+            background: #924FC2;
             color: white;
             padding: 6px 12px;
             border: none;
@@ -377,7 +377,7 @@
             datasets: [{
                 label: 'Purchases',
                 data: [12, 19, 8, 17, 14, 22],
-                backgroundColor: '#4f46e5'
+                backgroundColor: '#924FC2'
             }]
         },
         options: {

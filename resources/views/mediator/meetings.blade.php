@@ -1,79 +1,178 @@
-@include($role . '.header')
-@include($role . '.sidebar')
-@include($role . '.connect')
+@include('mediator.header')
+@include('mediator.sidebar')
 
-<style>
-/* Container */
-.container {
-    width: 80%;
-    margin-left: 240px;
-    margin-top: 50px;
-    padding: 1rem;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Published Meetings for Mediator</title>
 
-/* Headings */
-h1, h2, h3 { font-family: 'Inter', sans-serif; }
-h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+        }
 
-/* Tables */
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-th, td { border: 1px solid #e5e7eb; padding: 0.75rem 1rem; text-align: left; vertical-align: middle; }
-thead tr { background-color: #f3f4f6; }
-tbody tr:hover { background-color: #f9fafb; }
+        .container-meetings {
+            width: 75%;
+            margin-left: 240px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 20px 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
 
-/* Alert messages */
-.bg-green-100 { background-color: #d1fae5; color: #047857; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
-.bg-red-100 { background-color: #fee2e2; color: #b91c1c; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
+        h1 {
+            color: #924FC2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
 
-/* Links */
-a { text-decoration: none; }
-a:hover { text-decoration: underline; color: #1d4ed8; }
-</style>
+        .table-responsive {
+            overflow-x: auto;
+        }
 
-<div class="container mx-auto px-4 py-6">
-    <h1 class="text-2xl font-bold mb-4">Published Meetings</h1>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: center;
+        }
 
-    @php
-        // Filter only published meetings
-        $publishedMeetings = $meetings->where('status', 'Published');
-    @endphp
+        table thead {
+            background-color: #924FC2;
+            color: #fff;
+        }
 
-    @if($publishedMeetings->isEmpty())
-        <div class="bg-red-100">No published meetings available!</div>
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tbody tr:hover {
+            background-color: #ece7f1;
+        }
+
+        a {
+            text-decoration: none;
+            color: #924FC2;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .status-badge {
+            background-color: #924FC2;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .no-meeting {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #f8d7da;
+            color: #842029;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Responsive adjustments */
+        @media(max-width: 992px) {
+            .container-meetings {
+                width: 95%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            table th, table td {
+                padding: 6px 8px;
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+
+        @media(max-width: 576px) {
+            table th, table td {
+                padding: 4px 6px;
+                font-size: 11px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-meetings">
+    <h1>Published Meetings for Mediator</h1>
+
+    @if($meetings->isEmpty())
+        <div class="no-meeting">No published meetings available for mediator!</div>
     @else
-        <table class="min-w-full bg-white border border-gray-200">
-            <thead>
-                <tr>
-                    <th class="py-2 px-4 border-b">#</th>
-                    <th class="py-2 px-4 border-b">Time</th>
-                    <th class="py-2 px-4 border-b">Link</th>
-                    <th class="py-2 px-4 border-b">Description</th>
-                    <th class="py-2 px-4 border-b">Roles</th>
-                    <th class="py-2 px-4 border-b">Status</th>
-                    <th class="py-2 px-4 border-b">Created At</th>
-                    <th class="py-2 px-4 border-b">Updated At</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($publishedMeetings as $index => $meeting)
-                <tr>
-                    <td class="py-2 px-4 border-b">{{ $index + 1 }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->time }}</td>
-                    <td class="py-2 px-4 border-b">
-                        <a href="{{ $meeting->link }}" target="_blank" class="text-blue-500">
-                            Join Meeting
-                        </a>
-                    </td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->description ?? '-' }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->roles ?? '-' }}</td>
-                    <td class="py-2 px-4 border-b text-green-600 font-semibold">{{ $meeting->status }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->created_at }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->updated_at }}</td>
-                </tr>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Time</th>
+                        <th>Link</th>
+                        <th>Description</th>
+                        <th>Roles</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach($meetings as $index => $meeting)
+                    @php
+                        $roles = $meeting->roles;
+
+                        if (is_string($roles)) {
+                            $roles = json_decode($roles, true);
+                            if (!$roles) {
+                                $roles = json_decode(stripslashes($meeting->roles), true) ?? [];
+                            }
+                        } elseif (!is_array($roles)) {
+                            $roles = [];
+                        }
+                    @endphp
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $meeting->time }}</td>
+                        <td><a href="{{ $meeting->link }}" target="_blank">Join Meeting</a></td>
+                        <td>{{ $meeting->description ?? '-' }}</td>
+                        <td>{{ implode(', ', $roles) }}</td>
+                        <td><span class="status-badge">{{ $meeting->status }}</span></td>
+                        <td>{{ $meeting->created_at }}</td>
+                    </tr>
                 @endforeach
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     @endif
 </div>
 
-@include($role . '.footer')
+@include('mediator.footer')
+</body>
+</html>

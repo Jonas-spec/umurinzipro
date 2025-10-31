@@ -1,18 +1,20 @@
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact Us - UMURINZI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+  <title>Contact Us - IVARA</title>
   <style>
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Poppins', sans-serif; /* Updated font */
       background-color: #f3f4f6;
       margin: 0;
     }
     .um-contact-wrap {
-      max-width: 600px; /* Increased width */
+      max-width: 600px;
       margin: 1rem auto;
       background: transparent;
       border-radius: 10px;
@@ -52,6 +54,7 @@
       font-size: 0.85rem;
       transition: border-color 0.2s ease;
       background: transparent;
+      font-family: 'Poppins', sans-serif;
     }
     .um-contact-input:focus, 
     .um-contact-textarea:focus, 
@@ -78,6 +81,7 @@
       font-size: 0.9rem;
       cursor: pointer;
       transition: background-color 0.3s ease;
+      font-family: 'Poppins', sans-serif;
     }
     .um-contact-btn:hover {
       background-color: #0A1128;
@@ -94,6 +98,7 @@
       border-bottom: 2px solid #d1d5db;
       background: transparent;
       transition: border-color 0.2s ease;
+      font-family: 'Poppins', sans-serif;
     }
     .um-country-select:focus {
       border-bottom-color: #6c63ff;
@@ -107,6 +112,7 @@
       border-bottom: 2px solid #d1d5db;
       background: transparent;
       transition: border-color 0.2s ease;
+      font-family: 'Poppins', sans-serif;
     }
     .um-phone-input:focus {
       border-bottom-color: #6c63ff;
@@ -128,19 +134,19 @@
 </head>
 <body>
   <div class="um-contact-wrap">
-    <div class="um-contact-title">Contact UMURINZI</div>
+    <div class="um-contact-title">Contact IVARA</div>
     <div class="um-contact-subtitle">We'd love to hear from you!</div>
 
     <!-- Feedback message -->
-      @if(session('success'))
-        <div style="text-align:center; font-weight:bold; color:green; margin-bottom:10px;">
-          ✔ Message Sent
-        </div>
-      @elseif(session('error'))
-        <div style="text-align:center; font-weight:bold; color:red; margin-bottom:10px;">
-          ✖ Message Not Sent
-        </div>
-      @endif
+    @if(session('success'))
+      <div style="text-align:center; font-weight:bold; color:green; margin-bottom:10px;">
+        ✔ Message Sent
+      </div>
+    @elseif(session('error'))
+      <div style="text-align:center; font-weight:bold; color:red; margin-bottom:10px;">
+        ✖ Message Not Sent
+      </div>
+    @endif
     
     <form method="POST" action="{{ route('contact.send') }}" class="um-contact-form">
       @csrf

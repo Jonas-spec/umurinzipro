@@ -11,68 +11,66 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Show the login form.
-     * Redirect logged-in users to their respective dashboards.
-     */
     public function create(): View|RedirectResponse
     {
-        // Redirect logged-in users based on role
         if (auth()->check()) {
             $role = strtolower(auth()->user()->role);
+
+            // If user is client (hasn't selected yet), go to register2
+            if ($role === 'client') {
+                return redirect()->route('auth.register2');
+            }
+
             return match ($role) {
                 'admin' => redirect()->route('admin.dashboard'),
                 'manager' => redirect()->route('manager.dashboard'),
                 'supervisor' => redirect()->route('supervisor.dashboard'),
-                default => redirect()->route('register2'),
+                'businessperson' => redirect()->route('businessperson.dashboard'),
+                'technician' => redirect()->route('technician.dashboard'),
+                'mechanic' => redirect()->route('mechanic.dashboard'),
+                'tailor' => redirect()->route('tailor.dashboard'),
+                'craftsperson' => redirect()->route('craftsperson.dashboard'),
+                'mediator' => redirect()->route('mediator.index'),
+                'client' => redirect()->route('client.dashboard'),
+                default => redirect()->route('auth.register2'),
             };
         }
 
-        // Show login form for guests
-        return view('auth.login'); // points to resources/views/auth/login.blade.php
+        return view('auth.login');
     }
 
-    /**
-     * Optional alias for showing login.
-     */
     public function showLogin(): View|RedirectResponse
     {
         return $this->create();
     }
 
-    /**
-     * Handle the login submission and redirect based on role.
-     */
     public function store(LoginRequest $request): RedirectResponse
     {
-        // Validate and authenticate
         $request->authenticate();
-
-        // Prevent session fixation
         $request->session()->regenerate();
 
         $user = $request->user();
         $role = strtolower($user->role);
 
-        // Redirect according to role
+        if ($role === 'client') {
+            return redirect()->route('auth.register2');
+        }
+
         return match ($role) {
-            'admin'         => redirect()->route('admin.dashboard'),
-            'manager'       => redirect()->route('manager.dashboard'),
-            'supervisor'    => redirect()->route('supervisor.dashboard'),
-            'businessperson'=> redirect()->route('businessperson.dashboard'),
-            'technician'    => redirect()->route('technician.dashboard'),
-            'mechanic'      => redirect()->route('mechanic.dashboard'),
-            'tailor'        => redirect()->route('tailor.dashboard'),
-            'craftsperson'  => redirect()->route('craftsperson.dashboard'),
-            'mediator'      => redirect()->route('mediator.index'),
-            'client'        => redirect()->route('client.dashboard'),
-            default         => redirect()->route('register2'), // all other roles go to auth.register2
+            'admin' => redirect()->route('admin.dashboard'),
+            'manager' => redirect()->route('manager.dashboard'),
+            'supervisor' => redirect()->route('supervisor.dashboard'),
+            'businessperson' => redirect()->route('businessperson.dashboard'),
+            'technician' => redirect()->route('technician.dashboard'),
+            'mechanic' => redirect()->route('mechanic.dashboard'),
+            'tailor' => redirect()->route('tailor.dashboard'),
+            'craftsperson' => redirect()->route('craftsperson.dashboard'),
+            'mediator' => redirect()->route('mediator.index'),
+            'client' => redirect()->route('client.dashboard'),
+            default => redirect()->route('auth.register2'),
         };
     }
 
-    /**
-     * Logout the user and destroy the session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();

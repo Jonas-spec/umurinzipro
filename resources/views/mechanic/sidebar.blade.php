@@ -10,34 +10,30 @@
             <span class="admin-label">Dashboard</span>
         </a>
 
-        <a href="/register_repair" class="admin-menu-item">
-            <i class="fa fa-tools"></i>
-            <span class="admin-label">Register & Repair</span>
-        </a>
-
-        <a href="/clients" class="admin-menu-item">
+        <a href="{{ route('mechanic.registerDevice') }}" class="admin-menu-item">
             <i class="fa fa-user"></i>
-            <span class="admin-label">Clients</span>
+            <span class="admin-label">Register Device</span>
         </a>
 
-       <a href="/mechanic/meetings" class="admin-menu-item">
+        <a href="{{ route('mechanic.products_services') }}" class="admin-menu-item">
+            <i class="fa fa-tools"></i>
+            <span class="admin-label">My Products</span>
+        </a>
+
+        <a href="{{ route('mechanic.meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
 
-        <a href="/stock" class="admin-menu-item">
-            <i class="fa fa-boxes"></i>
-            <span class="admin-label">Stock</span>
-        </a>
-
-        <a href="/transactions" class="admin-menu-item">
+        <a href="{{ route('mechanic.payments_invoices') }}" class="admin-menu-item">
             <i class="fa fa-file-invoice-dollar"></i>
-            <span class="admin-label">Transactions</span>
+            <span class="admin-label">Payments & Invoices</span>
         </a>
 
-        <a href="/bookings" class="admin-menu-item">
+        <!-- FIXED ROUTE PARENTHESES AND QUOTES -->
+        <a href="{{ route('mechanic.mediator') }}" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
-            <span class="admin-label">Bookings</span>
+            <span class="admin-label">Mediator</span>
         </a>
 
         <a href="/learning" class="admin-menu-item">
@@ -45,10 +41,12 @@
             <span class="admin-label">Learning</span>
         </a>
 
-        <a href="/notifications" class="admin-menu-item">
-            <i class="fa fa-bell"></i>
-            <span class="admin-label">Notifications</span>
+     @if(auth()->user()->role !== 'mediator')
+        <a href="{{ route(auth()->user()->role . '.switch-account') }}" class="admin-menu-item">
+            <i class="fa fa-exchange"></i>
+            <span class="admin-label">Switch Account</span>
         </a>
+    @endif
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf
@@ -77,7 +75,7 @@
     overflow-x: hidden;
     z-index: 1000;
     top: 80px;
-    left: 0; /* 👈 Fix sidebar to the left */
+    left: 0;
     height: 560px;
     margin-left: 0px;
 }
@@ -85,7 +83,7 @@
 .admin-sidebar-toggle-btn {
     position: fixed;
     top: 105px;
-    left: 90px; /* 👈 Adjusted so it's outside collapsed sidebar */
+    left: 90px;
     z-index: 1100;
     font-size: 26px;
     background: #0A1128;
@@ -163,9 +161,6 @@
     color: #4f46e5;
 }
 
-/* Hamburger button */
-
-/* Mobile responsive sidebar */
 @media (max-width: 768px) {
     .admin-sidebar {
         transform: translateX(-100%);

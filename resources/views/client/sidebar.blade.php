@@ -15,7 +15,7 @@
         <span class="admin-label">Profile Settings</span>
     </a>
 
-    <a href="{{ url('client/meetings') }}" class="admin-menu-item">
+    <a href="{{ url('client/meeting') }}" class="admin-menu-item">
         <i class="fa fa-calendar-alt"></i>
         <span class="admin-label">Meetings</span>
     </a>
@@ -37,7 +37,7 @@
 
     <a href="{{ url('client/products_payments') }}" class="admin-menu-item">
         <i class="fa fa-laptop"></i>
-        <span class="admin-label">Products and Payments</span>
+        <span class="admin-label">Market Place</span>
     </a>
 
      <a href="{{ url('client/mediators') }}" class="admin-menu-item">
@@ -54,6 +54,13 @@
         <i class="fa fa-lock"></i>
         <span class="admin-label">Privacy & Security</span>
     </a>
+
+    @if(auth()->user()->role !== 'mediator')
+    <a href="{{ route(strtolower(auth()->user()->role) . '.switch-account') }}" class="admin-menu-item">
+        <i class="fa fa-exchange"></i>
+        <span class="admin-label">Switch Account</span>
+    </a>
+    @endif
 
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
          @csrf

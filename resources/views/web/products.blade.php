@@ -1,7 +1,11 @@
 @include('layouts.header')
+
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', sans-serif; /* Changed to Poppins */
     background: #f5f7fa;
     color: #333;
   }
@@ -62,7 +66,7 @@
   }
 
   .product-info p {
-    font-size: 0.85rem;
+    font-size: 0.95rem; /* Slightly larger for Poppins readability */
     margin-bottom: 8px;
     color: #555;
     flex: 1;
@@ -112,6 +116,7 @@
     padding: 15px;
     position: relative;
     animation: fadeIn 0.5s ease;
+    font-family: 'Poppins', sans-serif;
   }
 
   .modal-content h2 {
@@ -131,7 +136,7 @@
     display: block;
     margin: 8px 0 4px;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   .modal-content input,
@@ -290,4 +295,5 @@ function placeOrder(){
   });
 }
 </script>
+
 @include('layouts.footer')

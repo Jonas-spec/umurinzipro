@@ -1,3 +1,6 @@
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +13,7 @@
     /* Unique Business Styles */
     body {
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Poppins', sans-serif; /* Changed to Poppins */
       background: #f9fafc;
     }
 
@@ -25,6 +28,7 @@
       font-size: 2rem;
       color: #0a0a23;
       margin-bottom: 1.5rem;
+      font-weight: 700;
     }
 
     .biz-tabs {
@@ -43,7 +47,8 @@
       border-radius: 2rem;
       cursor: pointer;
       transition: 0.3s ease;
-      font-weight: bold;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
     }
 
     .biz-tab-button.active {
@@ -86,12 +91,15 @@
     .biz-text h2 {
       font-size: 1.8rem;
       color: #00264d;
+      font-weight: 700;
     }
 
     .biz-text p {
       margin-top: 1rem;
       color: #444;
       font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
     }
 
     .biz-start-button {
@@ -100,10 +108,11 @@
       border: none;
       padding: 0.75rem 1.5rem;
       border-radius: 2rem;
-      font-weight: bold;
+      font-weight: 600;
       color: #0a0a23;
       cursor: pointer;
       transition: background 0.3s ease;
+      font-family: 'Poppins', sans-serif;
     }
 
     .biz-start-button:hover {
@@ -160,7 +169,6 @@
             <p>
               Keep track of your stock levels, monitor sales in real-time, and set up automatic reordering to ensure you never run out of essential items.
             </p>
-            
           </div>
           <div class="biz-image">
             <img src="{{asset('images/reparts.png')}}" alt="Dashboard" />

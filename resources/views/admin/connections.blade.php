@@ -3,99 +3,66 @@
 @include('admin.connect')
 
 <style>
-  body {
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #f5f7fa;
     color: #333;
-  }
-  .container {
+}
+.container {
     width: 80%;
     margin-left: 240px;
     margin-top: 40px;
     padding: 15px;
-  }
-  h2 {
+}
+h2 {
     text-align: center;
     font-size: 2rem;
     color: #4f46e5;
     margin-bottom: 20px;
-  }
-  .product-form {
-    background: #fff;
-    padding: 15px;
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    margin-bottom: 30px;
-  }
-  .product-form label {
-    display: block;
-    margin: 8px 0 4px;
-    font-weight: bold;
-  }
-  .product-form input,
-  .product-form select {
+}
+.search-container {
+    margin-bottom: 15px;
+}
+.search-container input {
     width: 100%;
-    padding: 8px;
-    margin-bottom: 12px;
+    padding: 8px 10px;
     border: none;
-    border-bottom: 2px solid #ccc;
-    background: transparent;
+    border-bottom: 1px solid #924FC2;
     outline: none;
-    transition: border-color 0.3s;
-  }
-  .product-form input:focus,
-  .product-form select:focus {
-    border-bottom-color: #4f46e5;
-  }
-  .product-form button {
-    padding: 10px 18px;
-    background: linear-gradient(135deg, #4f46e5, #ffb74d);
-    color: #4f46e5;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  }
-  .product-form button:hover {
-    background: linear-gradient(135deg, #4f46e5, #0d2557);
-    color: #4f46e5;
-  }
-  table {
+    font-size: 0.9rem;
+}
+
+table {
     width: 100%;
-    margin-top:20px;
+    margin-top: 10px;
     border-collapse: collapse;
     background: #fff;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
     font-size: 0.85rem;
-  }
-  th, td {
+}
+th, td {
     padding: 6px 8px;
     text-align: left;
     vertical-align: middle;
-  }
-  th {
-    background: #4f46e5;
-    color: #fff;
+    border-bottom: 1px solid #924FC2;
+}
+th {
+    background: #f5f5f5;
+    color: #4f46e5;
     font-weight: bold;
     font-size: 0.8rem;
-  }
-  tr:nth-child(even) {
-    background: #f4f4f4;
-  }
-  tr:hover {
-    background: #efeff3ff;
-    color: #070000ff;
-  }
-  .actions {
+}
+tr:nth-child(even) {
+    background: #fafafa;
+}
+.actions {
     display: flex;
     flex-wrap: wrap;
     gap: 3px;
-  }
-  .actions button {
+}
+.actions button {
     padding: 6px 10px;
     border: none;
     border-radius: 6px;
@@ -103,38 +70,16 @@
     font-weight: bold;
     font-size: 0.75rem;
     transition: 0.3s;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  }
-  .actions .edit {
-    background: #4f46e5;
-    color: #fff;
-    width:60px;
-    height:26px;
-  }
-  .actions .edit:hover {
-    background: #4caf50;
-    color: #fff;
-  }
-  .actions .delete {
-    background: #e53935;
-    color: #fff;
-    width:70px;
-    height:25px;
-  }
-  .actions .delete:hover {
-    background: #e53935;
-    color: #4f46e5;
-  }
-  .actions .approve {
-    background: #4caf50;
-    color: #fff;
-  }
-  .actions .approve:hover {
-    background: #00C853;
-    color: #fff;
-  }
-    /* Add Mediator Button Styles */
-  #addMediatorBtn {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.actions .edit { background: #4f46e5; color: #fff; width:60px; height:26px; }
+.actions .edit:hover { background: #4caf50; }
+.actions .delete { background: #e53935; color: #fff; width:70px; height:25px; }
+.actions .delete:hover { background: #e53935; color: #4f46e5; }
+.actions .approve { background: #4caf50; color: #fff; }
+.actions .approve:hover { background: #00C853; color: #fff; }
+/* Mediator Button */
+#addMediatorBtn {
     padding: 10px 20px;
     background:  #4f46e5;
     color: #fff;
@@ -145,69 +90,32 @@
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     transition: all 0.3s ease;
-  }
-
-  #addMediatorBtn:hover {
-    background: linear-gradient(135deg, #4f46e5, #0d2557);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-
-  #addMediatorBtn:active {
-    transform: translateY(0);
-    
-  }
-  @media(max-width:1024px){
-    .container {
-      width: 80%;
-      margin-left: 0;
-      padding: 10px;
-    }
-    .product-form button, .actions button {
-      width: 100%;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-      padding: 6px 10px;
-    }
-    th, td {
-      font-size: 0.75rem;
-      padding: 4px 6px;
-    }
-  }
-  .modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.5);
-    align-items: center; justify-content: center;
-  }
-  .modal-content {
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 500px;
-    position: relative;
-  }
-  .close {
-    position: absolute;
-    right: 10px; top: 10px;
-    font-size: 1.2rem;
-    cursor: pointer;
-  }
+}
+#addMediatorBtn:hover { background: linear-gradient(135deg, #4f46e5, #0d2557); color: #fff; transform: translateY(-2px); }
+#addMediatorBtn:active { transform: translateY(0); }
+/* Modal */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+.modal-content { background: #fff; padding: 20px; border-radius: 12px; width: 90%; max-width: 500px; position: relative; }
+.close { position: absolute; right: 10px; top: 10px; font-size: 1.2rem; cursor: pointer; }
+@media(max-width:1024px){
+    .container { width: 80%; margin-left: 0; padding: 10px; }
+    .actions button { width: 100%; margin-bottom: 8px; font-size: 0.8rem; padding: 6px 10px; }
+    th, td { font-size: 0.75rem; padding: 4px 6px; }
+}
 </style>
 
 <div class="container">
     <h2>Mediators Management</h2>
 
-    <div class="mb-4">
-        <button id="addMediatorBtn" class="product-form-button">Add Mediator</button>
-        <a href="{{ route('admin.manageConnections') }}" id="addMediatorBtn" class="product-form-button">Manage Mediators</a>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search Mediators...">
     </div>
 
-    <table>
+    <div class="mb-4">
+        <button id="addMediatorBtn" class="product-form-button">Add Mediator</button>
+    </div>
+
+    <table id="mediatorTable">
         <thead>
             <tr>
                 <th>#</th>
@@ -224,9 +132,9 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($mediators as $mediator)
+            @foreach($mediators as $index => $mediator)
             <tr>
-                <td>{{ $mediator->id }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>{{ $mediator->fullname }}</td>
                 <td>{{ $mediator->email }}</td>
                 <td>{{ $mediator->phone }}</td>
@@ -250,6 +158,11 @@
             @endforeach
         </tbody>
     </table>
+
+    {{-- Pagination Links --}}
+    <div class="mt-3">
+        {{ $mediators->links() }}
+    </div>
 </div>
 
 <div id="addMediatorModal" class="modal">
@@ -282,7 +195,6 @@
     const addBtn = document.getElementById('addMediatorBtn');
     const addModal = document.getElementById('addMediatorModal');
     const closeAddModal = document.getElementById('closeAddModal');
-
     addBtn.onclick = () => addModal.style.display = 'flex';
     closeAddModal.onclick = () => addModal.style.display = 'none';
     window.onclick = (e) => { if(e.target == addModal) addModal.style.display = 'none'; }
@@ -296,6 +208,20 @@
             if(confirm('Delete mediator ID: ' + btn.dataset.id + '?')) {
                 window.location.href = '/admin/mediators/delete/' + btn.dataset.id;
             }
+        });
+    });
+
+    // Search Functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keyup', function() {
+        const filter = searchInput.value.toLowerCase();
+        const rows = document.querySelectorAll('#mediatorTable tbody tr');
+        rows.forEach(row => {
+            let match = false;
+            row.querySelectorAll('td').forEach(td => {
+                if(td.textContent.toLowerCase().includes(filter)) match = true;
+            });
+            row.style.display = match ? '' : 'none';
         });
     });
 </script>

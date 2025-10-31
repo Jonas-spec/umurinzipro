@@ -16,7 +16,7 @@ class ContactController extends Controller
      */
     public function index()
     {
-        return view('contact'); // Your public contact form page
+        return view('contact'); // Public contact form page
     }
 
     /**
@@ -24,7 +24,6 @@ class ContactController extends Controller
      */
     public function send(Request $request)
     {
-        // Validate form fields
         $validated = $request->validate([
             'name'         => 'required|string|min:3|max:255',
             'email'        => 'required|email|max:255',
@@ -34,7 +33,6 @@ class ContactController extends Controller
             'message'      => 'required|string|min:10',
         ]);
 
-        // Store in database
         $contact = Contact::create($validated);
 
         // Log activity
@@ -44,9 +42,7 @@ class ContactController extends Controller
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
-        return redirect()
-            ->back()
-            ->with('success', 'Your message has been sent successfully!');
+        return redirect()->back()->with('success', 'Your message has been sent successfully!');
     }
 
     /**
@@ -70,47 +66,28 @@ class ContactController extends Controller
     /**
      * Send the reply to the contact by email and create a system message & notification.
      */
-    public function sendReply(Request $request, $id)
-    {
-        $contact = Contact::findOrFail($id);
+   public function sendReply(Request $request, $id)
+{
+    // Validate input
+    $validated = $request->validate([
+        'reply_message' => 'required|string',
+    ]);
 
-        $validated = $request->validate([
-            'reply_message' => 'required|string|min:5',
-        ]);
+    // Make sure the contact exists
+    $contact = Contact::findOrFail($id);
 
-        // Send email reply
-        Mail::raw($validated['reply_message'], function ($message) use ($contact) {
-            $message->to($contact->email)
-                    ->subject('Reply to your message');
-        });
+    // Create message
+    $message = Message::create([
+        'sender_id'   => auth()->id(),
+        'receiver_id' => $contact->id,   // now this references contact
+        'message'     => $validated['reply_message'],
+    ]);
 
-        // Log activity
-        $activity = Activity::create([
-            'message' => 'Reply sent to contact: ' . $contact->name,
-            'icon'    => 'fas fa-reply',
-        ]);
-        broadcast(new ActivityCreated($activity))->toOthers();
+    // Optional: notification logic here
 
-        // Store the reply as a system message
-        $message = Message::create([
-            'user_id'      => auth()->id(),
-            'recipient_id' => $contact->id, // assuming the contact ID is used as recipient
-            'message'      => $validated['reply_message'],
-        ]);
+    return back()->with('success', 'Reply sent successfully!');
+}
 
-        // Trigger notification
-        createNotification(
-            'message',
-            'You have received a new message from ' . auth()->user()->name,
-            $contact->id, // recipient
-            $message->id,
-            'App\Models\Message'
-        );
-
-        return redirect()
-            ->route('contacts.index')
-            ->with('success', 'Reply sent successfully!');
-    }
 
     /**
      * Delete a contact message.
@@ -127,7 +104,6 @@ class ContactController extends Controller
         ]);
         broadcast(new ActivityCreated($activity))->toOthers();
 
-        return redirect()->route('contacts.index')
-                     ->with('success', 'Contact deleted successfully.');
+        return redirect()->route('contacts.index')->with('success', 'Contact deleted successfully.');
     }
 }

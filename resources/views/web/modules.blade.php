@@ -1,7 +1,7 @@
 <section style="padding: 4rem 1rem; background: #f7f9fc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
   <div style="max-width: 1200px; margin: auto; text-align: center;">
     <h2 style="font-size: 2rem; font-weight: bold; color: #071839; margin-bottom: 2rem;">
-      Explore UMURINZI Solutions <br>designed to support communities
+      Explore IVARA Solutions <br>designed to support communities
     </h2>
 
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
@@ -35,7 +35,7 @@
         <div style="padding: 1rem; text-align: left;">
           <h4 style="font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem; color: #071839;">Custom Modules</h4>
           <p style="font-size: 0.9rem; color: #444;">
-            Adapt UMURINZI to your local needs by integrating add-ons that enhance its reach and impact across diverse communities.
+            Adapt IVARA to your local needs by integrating add-ons that enhance its reach and impact across diverse communities.
           </p>
           <a href="#" style="color: green; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-top: 0.5rem;">→ Get started</a>
         </div>

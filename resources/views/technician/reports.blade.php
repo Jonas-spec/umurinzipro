@@ -269,4 +269,4 @@
 </body>
 </html>
 
-@include('admin.footer')
+@include('technician.footer')

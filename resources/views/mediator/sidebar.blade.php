@@ -9,6 +9,7 @@
             <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
+        
         <a href="{{ url('mediator/mediators') }}" class="admin-menu-item">
         <i class="fa fa-people-arrows"></i>
         <span class="admin-label">Mediators</span>
@@ -29,6 +30,13 @@
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
+
+        @if(auth()->user()->role === 'mediator')
+        <a href="{{ route('mediator.back') }}" class="admin-menu-item">
+            <i class="fa fa-arrow-left"></i>
+            <span class="admin-label">Switch Back</span>
+        </a>
+        @endif
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf

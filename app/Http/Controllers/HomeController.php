@@ -6,8 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Models\Technician;
 use App\Models\RegisterRepair;
-use App\Models\Order; // For stats
-use App\Models\User;  // If you also want to count users later
+use App\Models\Order;
+use App\Models\User;
+use App\Models\Update; // 👈 For updates section
 
 class HomeController extends Controller
 {
@@ -17,18 +18,27 @@ class HomeController extends Controller
     public function index()
     {
         // === Dashboard Stats ===
-        // Adjust based on your DB schema
         $earnings = Order::where('status', 'completed')->sum('total_amount');
         $balance  = $earnings - Order::where('status', 'paid')->sum('total_amount'); 
         $sales    = Order::count();
+        $totalUsers = User::count();
+        $repairsCount = RegisterRepair::count();
+
+        // Recent updates (if you want dynamic updates with images)
+        $updates = Update::whereNotNull('image')
+                        ->orderBy('date', 'desc')
+                        ->take(4)
+                        ->get();
 
         $stats = [
             'earnings' => $earnings,
             'balance'  => $balance,
             'sales'    => $sales,
+            'users'    => $totalUsers,
+            'repairs'  => $repairsCount,
         ];
 
-        return view('manager.index', compact('stats'));
+        return view('manager.index', compact('stats', 'updates'));
     }
 
     /**
@@ -36,7 +46,10 @@ class HomeController extends Controller
      */
     public function registerRepair()
     {
-        return view('manager.register_repair');
+        $devices = Device::all();
+        $technicians = Technician::all();
+
+        return view('manager.register_repair', compact('devices', 'technicians'));
     }
 
     /**
@@ -55,7 +68,6 @@ class HomeController extends Controller
     public function device()
     {
         $devices = Device::all();
-
         return view('manager.device', compact('devices'));
     }
 
@@ -65,7 +77,6 @@ class HomeController extends Controller
     public function technicians()
     {
         $technicians = Technician::all();
-
         return view('manager.technicians', compact('technicians'));
     }
 }

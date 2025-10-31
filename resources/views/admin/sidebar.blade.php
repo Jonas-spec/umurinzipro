@@ -11,12 +11,22 @@
        </a>
         <a href="{{ url('users') }}" class="admin-menu-item">
             <i class="fa fa-users"></i>
-            <span class="admin-label">All Users</span>
+            <span class="admin-label">Manage Users</span>
         </a>
-        <a href="{{ url('register_repair') }}" class="admin-menu-item">
+        <a href="{{ route('admin.clients') }}" class="admin-menu-item">
+            <i class="fa fa-user-friends"></i>
+            <span class="admin-label">Manage clients</span>
+        </a>
+        <a href="{{ route('admin.devices.index') }}" class="admin-menu-item">
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
+
+        <a href="{{ route('admin.self-register.access-link') }}" class="admin-menu-item">
+            <i class="fa fa-user-plus"></i> 
+            <span class="admin-label">Self Register</span>
+        </a>
+        
         <a href="{{ url('/admin/meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
@@ -27,18 +37,18 @@
             <span class="admin-label">Manage Updates (Web)</span>
         </a>
 
-        <a href="/create_team" class="admin-menu-item">
+        <a href="{{ route('admin.create_team') }}" class="admin-menu-item">
           <i class="fa fa-user-cog"></i>
             <span class="admin-label">Manage Team (Web)</span>
         </a>
 
-        <a href="/create_products" class="admin-menu-item">
+        <a href="{{ route('admin.create_products') }}" class="admin-menu-item">
             <i class="fa fa-box"></i>        
             <span class="admin-label">Manage Products (Web)</span>
         </a>
 
         <a href="{{ route('admin.stock') }}" class="admin-menu-item">
-            <i class="fa fa-boxes"></i>
+            <i class="fa fa-chart-bar"></i>
             <span class="admin-label">Stock Management</span>
         </a>
         <a href="{{ url('admin/invoices_payments') }}" class="admin-menu-item">
@@ -78,6 +88,10 @@
         <a href="{{url('/admin/subscriptions')}}" class="admin-menu-item">
            <i class="fa fa-solid fa-gem"></i> 
             <span class="admin-label">Subscriptions</span>
+        </a>
+        <a href="{{url('/admin/tracking')}}" class="admin-menu-item">
+           <i class="fa fa-crosshairs"></i>
+            <span class="admin-label">Device Tracking</span>
         </a>
 
         <a href="{{url('/admin/settings')}}" class="admin-menu-item">
@@ -193,12 +207,12 @@
 
 .admin-menu-item:hover {
     background: #ebe9ff;
-    color: #4f46e5;
+    color: #924FC2;
 }
 
 .admin-menu-item:hover i.fa,
 .admin-menu-item:hover .admin-label {
-    color: #4f46e5;
+    color: #924FC2;
 }
 
 /* Hamburger button */

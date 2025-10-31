@@ -3,112 +3,192 @@
 @include('admin.connect')
 
 <style>
-/* Container */
-.container {
-    width: 80%;
-    margin-left: 240px;
-    margin-top: 50px;
-    padding: 1rem;
-    
+/* === GENERAL PAGE STYLING === */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
 }
 
-/* Headings */
-h1, h2, h3 { font-family: 'Inter', sans-serif; }
-h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
-h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
-h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+/* === MAIN CONTAINER === */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-left: 240px;
+    margin-top: 80px;
+    width: 78%;
+    padding: 1rem;
+    min-height: calc(80vh - 100px);
+}
 
-/* Forms */
-form div { margin-bottom: 1rem; }
-input[type="time"], input[type="url"], textarea, select {
+/* === LEFT AND RIGHT CARDS === */
+.card {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Left side (form) */
+.card-left {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Right side (meetings table) */
+.card-right {
+    flex: 2;
+    min-width: 400px;
+    overflow-x: auto;
+}
+
+/* === HEADINGS === */
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #333; }
+h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.75rem; color: #555; }
+
+/* === FORM STYLING === */
+form label { display: block; font-weight: 500; margin-bottom: 0.25rem; color: #333; }
+
+form input, form textarea, form select {
     width: 100%;
+    padding: 0.5rem;
+    font-size: 0.9rem;
     border: 1px solid #d1d5db;
-    border-radius: 0.375rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
+    border-radius: 0.4rem;
+    margin-bottom: 0.75rem;
     box-sizing: border-box;
 }
-textarea { resize: vertical; min-height: 3rem; }
-select[multiple] { min-height: 6rem; }
 
-/* Buttons */
-button { font-size: 0.875rem; font-weight: 500; border: none; cursor: pointer; border-radius: 0.375rem; transition: background 0.2s ease-in-out; padding: 0.5rem 0.75rem; }
+form textarea { resize: vertical; min-height: 80px; }
+
+.link-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* === BUTTONS === */
+button {
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
 button:hover { opacity: 0.9; }
 
-/* Button colors */
-button.bg-blue-600 { background-color: #4f46e5; color: #fff; height:30px;width:120px; text-align:center;}
-button.bg-blue-600:hover { background-color: #1d4ed8; }
-button.bg-green-600 { background-color: #4f46e5; color: #fff;  height:30px;width:90px;}
-button.bg-green-600:hover { background-color: #4f46e5; }
-button.bg-yellow-600 { background-color:#4f46e5; color: #fff;  height:30px;width:90px;}
-button.bg-yellow-600:hover { background-color: #b45309; }
-button.bg-red-600 { background-color: #dc2626; color: #fff;  height:30px;width:90px;}
-button.bg-red-600:hover { background-color: #b91c1c; }
-button.bg-gray-600 { background-color: #4f46e5; color: #fff;}
-button.bg-gray-600:hover { background-color: #4f46e5; }
-button.bg-teal-600 { background-color: #0d9488; color: #fff; }
-button.bg-teal-600:hover { background-color: #0f766e; }
+button.bg-blue { background-color: #4f46e5; color: #fff; width:45px; }
+button.bg-green { background-color: #10b981; color: #fff; }
+button.bg-yellow { background-color: #f59e0b; color: #fff; }
+button.bg-red { background-color: #ef4444; color: #fff; margin-top:13px; }
+button.bg-gray { background-color: #6b7280; color: #fff;margin-top:13px; }
+button.bg-teal { background-color: #14b8a6; color: #fff; }
 
-/* Tables */
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-th, td { border: 1px solid #e5e7eb; padding: 0.75rem 1rem; text-align: left; vertical-align: middle; }
-thead tr { background-color: #f3f4f6; }
+/* === SMALL ACTION BUTTONS === */
+td.flex button {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.7rem;
+    border-radius: 0.3rem;
+}
+
+/* === TABLE STYLING === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+th, td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+thead { background-color: #f3f4f6; font-weight: 600; }
+
 tbody tr:hover { background-color: #f9fafb; }
-td.flex { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-/* Modals */
-.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 50; }
+td.flex {
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+/* === ALERT === */
+.alert-success {
+    background-color: #d1fae5;
+    color: #047857;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+/* === MODALS === */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
 .modal.flex { display: flex; }
-.modal-content { background-color: #fff; padding: 1rem; border-radius: 0.5rem; width: 24rem; max-width: 90%; }
 
-/* Responsive grid */
-@media (min-width: 768px) { .grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+.modal-content {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    width: 20rem;
+    max-width: 90%;
+}
 
-/* Alert messages */
-.bg-green-100 { background-color: #d1fae5; color: #047857; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
-
-/* Link buttons container */
-.link-buttons { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+/* === RESPONSIVENESS === */
+@media (max-width: 1024px) {
+    .container { flex-direction: column; margin-left: 0; }
+    .card-left, .card-right { width: 100%; }
+    td.flex { flex-wrap: wrap; gap: 0.25rem; }
+}
 </style>
 
 <div class="container">
-    <h1>Admin Meetings</h1>
-
-    @if(session('success'))
-        <div class="bg-green-100">{{ session('success') }}</div>
-    @endif
-
-    {{-- Create Meeting Form --}}
-    <div class="bg-white p-4 rounded shadow">
+    {{-- Left: Create Meeting Form --}}
+    <div class="card card-left">
         <h2>Create Meeting</h2>
+
+        @if(session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
+
         <form action="{{ url('/admin/meetings/create') }}" method="POST">
             @csrf
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label>Time</label>
-                    <input type="time" name="time" required>
-                </div>
-                <div>
-                    <label>Link</label>
-                    <div class="link-buttons">
-                        <button type="button" class="bg-teal-600" onclick="generateGoogleMeet()">Google Meet</button>
-                        <button type="button" class="bg-blue-600" onclick="generateZoom()">Zoom</button>
-                    </div>
-                    <input type="url" name="link" id="meetingLink" placeholder="https://..." required>
-                </div>
+            <label>Time</label>
+            <input type="time" name="time" required>
+
+            <label>Link</label>
+            <div class="link-buttons">
+                <button type="button" class="bg-teal" onclick="generateGoogleMeet()">Meet</button>
+                <button type="button" class="bg-blue" onclick="generateZoom()">Zoom</button>
             </div>
-            <div class="mt-4">
-                <label>Description</label>
-                <textarea name="description" placeholder="Optional"></textarea>
-            </div>
-            <div class="mt-4">
-                <button type="submit" class="bg-blue-600">Create Meeting</button>
-            </div>
+            <input type="url" name="link" id="meetingLink" placeholder="https://..." required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Optional"></textarea>
+
+            <button type="submit" class="bg-blue">Create</button>
         </form>
     </div>
 
-    {{-- Meetings Table --}}
-    <div class="bg-white p-4 rounded shadow mt-6">
+    {{-- Right: Meetings Table --}}
+    <div class="card card-right">
         <h2>Meetings</h2>
         <table>
             <thead>
@@ -129,23 +209,23 @@ td.flex { display: flex; gap: 0.5rem; flex-wrap: wrap; }
                 <tr>
                     <td>{{ $meeting->id }}</td>
                     <td>{{ $meeting->time }}</td>
-                    <td><a href="{{ $meeting->link }}" target="_blank" class="text-blue-600">Open Link</a></td>
+                    <td><a href="{{ $meeting->link }}" target="_blank" class="text-blue-600">Open</a></td>
                     <td>{{ $meeting->description }}</td>
-                    <td>{{ $meeting->status == 'Unpublished' ? 'No role selected' : (is_array($roles) ? implode(', ', $roles) : '') }}</td>
-                    <td class="flex gap-2">
-                        <button onclick="openViewModal({{ $meeting->id }})" class="bg-green-600">View</button>
-                        <button onclick="openEditModal({{ $meeting->id }})" class="bg-yellow-600">Edit</button>
+                    <td>{{ $meeting->status == 'Unpublished' ? 'No role' : (is_array($roles) ? implode(', ', $roles) : '') }}</td>
+                    <td class="flex">
+                        <button onclick="openViewModal({{ $meeting->id }})" class="bg-green">View</button>
+                        <button onclick="openEditModal({{ $meeting->id }})" class="bg-yellow">Edit</button>
                         <form action="{{ url('/admin/meetings/'.$meeting->id.'/delete') }}" method="POST" onsubmit="return confirm('Are you sure?')">
                             @csrf
-                            <button type="submit" class="bg-red-600">Delete</button>
+                            <button type="submit" class="bg-red">Del</button>
                         </form>
                         @if($meeting->status == 'Unpublished')
-                        <button onclick="openPublishModal({{ $meeting->id }})" class="bg-blue-600">Publish</button>
+                            <button onclick="openPublishModal({{ $meeting->id }})" class="bg-blue">Pub</button>
                         @else
-                        <form action="{{ url('/admin/meetings/'.$meeting->id.'/unpublish') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="bg-gray-600">Unpublish</button>
-                        </form>
+                            <form action="{{ url('/admin/meetings/'.$meeting->id.'/unpublish') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="bg-gray">Unpub</button>
+                            </form>
                         @endif
                     </td>
                 </tr>
@@ -155,35 +235,36 @@ td.flex { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     </div>
 </div>
 
-{{-- View Modal --}}
+{{-- === MODALS === --}}
 <div id="viewModal" class="modal">
     <div class="modal-content">
         <h3>Meeting Details</h3>
         <div id="viewContent"></div>
-        <button onclick="closeViewModal()" class="bg-gray-600 mt-2">Close</button>
+        <button onclick="closeViewModal()" class="bg-gray mt-2">Close</button>
     </div>
 </div>
 
-{{-- Edit Modal --}}
 <div id="editModal" class="modal">
     <div class="modal-content">
         <h3>Edit Meeting</h3>
         <form id="editForm" method="POST">@csrf
-            <div><label>Time</label><input type="time" name="time" id="editTime" required></div>
-            <div><label>Link</label><input type="url" name="link" id="editLink" required></div>
-            <div><label>Description</label><textarea name="description" id="editDescription"></textarea></div>
-            <div class="mt-2 flex justify-end gap-2">
-                <button type="button" onclick="closeEditModal()" class="bg-gray-600">Cancel</button>
-                <button type="submit" class="bg-blue-600">Update</button>
+            <label>Time</label>
+            <input type="time" name="time" id="editTime" required>
+            <label>Link</label>
+            <input type="url" name="link" id="editLink" required>
+            <label>Description</label>
+            <textarea name="description" id="editDescription"></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem;">
+                <button type="button" onclick="closeEditModal()" class="bg-gray">Cancel</button>
+                <button type="submit" class="bg-blue">Update</button>
             </div>
         </form>
     </div>
 </div>
 
-{{-- Publish Modal --}}
 <div id="publishModal" class="modal">
     <div class="modal-content">
-        <h3>Select Roles to Publish</h3>
+        <h3>Select Roles</h3>
         <form id="publishForm" method="POST">@csrf
             <select name="roles[]" id="publishRoles" multiple required>
                 <option value="manager">Manager</option>
@@ -192,12 +273,12 @@ td.flex { display: flex; gap: 0.5rem; flex-wrap: wrap; }
                 <option value="mechanic">Mechanic</option>
                 <option value="mediator">Mediator</option>
                 <option value="client">Client</option>
+                <option value="craftsperson">Tailor</option>
                 <option value="businessperson">Businessperson</option>
-                <option value="craftsperson">Craftsperson</option>
             </select>
-            <div class="mt-2 flex justify-end gap-2">
-                <button type="button" onclick="closePublishModal()" class="bg-gray-600">Cancel</button>
-                <button type="submit" class="bg-blue-600">Publish</button>
+            <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem;">
+                <button type="button" onclick="closePublishModal()" class="bg-gray">Cancel</button>
+                <button type="submit" class="bg-blue">Publish</button>
             </div>
         </form>
     </div>
@@ -216,12 +297,12 @@ const meetings = @json($meetingsForJS);
 
 function openViewModal(id){
     const meeting = meetings.find(m => m.id === id);
-    const roles = meeting.status === 'Unpublished' ? 'No role selected' : (meeting.roles ? meeting.roles.join(', ') : '');
-    const content = `<p><strong>Time:</strong> ${meeting.time}</p>
-                     <p><strong>Link:</strong> <a href="${meeting.link}" target="_blank">${meeting.link}</a></p>
-                     <p><strong>Description:</strong> ${meeting.description}</p>
-                     <p><strong>Roles:</strong> ${roles}</p>`;
-    document.getElementById('viewContent').innerHTML = content;
+    const roles = meeting.status === 'Unpublished' ? 'No role' : (meeting.roles ? meeting.roles.join(', ') : '');
+    document.getElementById('viewContent').innerHTML = `
+        <p><strong>Time:</strong> ${meeting.time}</p>
+        <p><strong>Link:</strong> <a href="${meeting.link}" target="_blank">${meeting.link}</a></p>
+        <p><strong>Description:</strong> ${meeting.description}</p>
+        <p><strong>Roles:</strong> ${roles}</p>`;
     document.getElementById('viewModal').classList.add('flex');
 }
 function closeViewModal(){ document.getElementById('viewModal').classList.remove('flex'); }
@@ -245,9 +326,9 @@ function closePublishModal(){ document.getElementById('publishModal').classList.
 function generateGoogleMeet(){
     document.getElementById('meetingLink').value = 'https://meet.google.com/new';
 }
-
 function generateZoom(){
     document.getElementById('meetingLink').value = 'https://zoom.us/start/videomeeting';
 }
 </script>
+
 @include('admin.footer')

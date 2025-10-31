@@ -1,3 +1,6 @@
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   * {
     box-sizing: border-box;
@@ -5,7 +8,7 @@
   }
 
   body {
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
   }
 
   .support-section {
@@ -35,13 +38,14 @@
 
   .support-title {
     font-size: 32px;
-    font-weight: bold;
+    font-weight: 700;
     margin-bottom: 10px;
   }
 
   .support-description {
-    font-size: 28px;
+    font-size: 18px;
     margin-bottom: 30px;
+    font-weight: 500;
   }
 
   .support-action {
@@ -67,9 +71,8 @@
     height: 40px;
   }
 
-  .call-button,
-  .end-call-button {
-    background: rgb(255, 182, 0);
+  .call-button {
+    background: rgb(37, 211, 102); /* WhatsApp green */
     color: white;
     border: none;
     padding: 12px 20px;
@@ -77,16 +80,12 @@
     font-size: 16px;
     cursor: pointer;
     transition: background 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
   }
 
   .call-button:hover {
-    background: #00c060;
-  }
-  .end-call-button {
-    background: #ff4c4c;
-  }
-  .end-call-button:hover {
-    background: #d43636;
+    background: #25c16f;
   }
 
   .support-image {
@@ -115,13 +114,14 @@
     }
   }
 
-  /* Added style for showing the number if call does not work */
-  #callingNumberDisplay {
+  /* Display WhatsApp status */
+  #whatsappNumberDisplay {
     margin-left: 10px;
     font-size: 18px;
     color: #FFB600;
     font-weight: 600;
     min-width: 180px;
+    font-family: 'Poppins', sans-serif;
   }
 </style>
 
@@ -129,14 +129,13 @@
   <div class="support-content">
     <div class="support-label">Support</div>
     <div class="support-title">We are here for you</div>
-    <div class="support-description">Any issue reach on us</div>
+    <div class="support-description">Any issue reach on us via WhatsApp</div>
     <div class="support-action">
       <div class="call-icon">
-        <img src="https://www.gstatic.com/images/branding/product/1x/meet_2020q4_48dp.png" alt="Call Icon" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" />
       </div>
-      <button class="call-button" onclick="makeCall()" id="callBtn">Call Us!</button>
-      <button class="end-call-button" onclick="endCall()" id="endCallBtn" style="display:none;">End Call</button>
-      <div id="callingNumberDisplay"></div>
+      <button class="call-button" onclick="openWhatsApp()" id="callBtn">Chat on WhatsApp</button>
+      <div id="whatsappNumberDisplay"></div>
     </div>
   </div>
   <div class="support-image">
@@ -145,33 +144,19 @@
 </section>
 
 <script>
-  const supportNumber = "+250 788 446 936";
+  const supportNumber = "+250788446936"; // WhatsApp number (no spaces)
+  const defaultMessage = "Hello, I need support."; // Prefilled message
 
-  function makeCall() {
-    // Attempt to initiate call via tel: link
-    window.location.href = "tel:" + supportNumber.replace(/\s+/g, '');
+  function openWhatsApp() {
+    // Encode message for URL
+    const message = encodeURIComponent(defaultMessage);
+    const url = `https://wa.me/${supportNumber}?text=${message}`;
 
-    // Show calling number
-    const display = document.getElementById('callingNumberDisplay');
-    display.textContent = `Calling ${supportNumber}...`;
+    // Open WhatsApp Web or mobile app
+    window.open(url, '_blank');
 
-    // Toggle buttons visibility
-    document.getElementById('callBtn').style.display = 'none';
-    document.getElementById('endCallBtn').style.display = 'inline-block';
-
-    // Alert if call doesn't start automatically after 1.5s
-    setTimeout(() => {
-      alert(`If your device didn't start the call, please dial manually: ${supportNumber}`);
-    }, 1500);
-  }
-
-  function endCall() {
-    // Since JavaScript can't actually hang up calls, just reset UI
-    const display = document.getElementById('callingNumberDisplay');
-    display.textContent = `Call ended.`;
-
-    // Toggle buttons visibility
-    document.getElementById('callBtn').style.display = 'inline-block';
-    document.getElementById('endCallBtn').style.display = 'none';
+    // Show status
+    const display = document.getElementById('whatsappNumberDisplay');
+    display.textContent = `Opening WhatsApp chat with ${supportNumber}...`;
   }
 </script>

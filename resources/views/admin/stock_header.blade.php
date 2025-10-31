@@ -44,7 +44,7 @@
 
     /* Active link styling */
     .hsidebar-nav a.active {
-      background-color: #4f46e5; /* Highlighted blue */
+      background-color: #924FC2; /* Highlighted blue */
     }
 
     /* Responsive: stack links on small screens */

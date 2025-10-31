@@ -6,7 +6,7 @@
     <title>Manager Panel - Course Management</title>
     <style>
         :root {
-            --primary-color: #4f46e5;
+            --primary-color: #924FC2;
             --sidebar-width: 240px;
         }
 

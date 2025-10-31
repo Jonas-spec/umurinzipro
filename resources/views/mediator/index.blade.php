@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    /* Keep all existing CSS exactly as-is */
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: #f5f7fa; color: #333; padding: 20px; margin-top: 60px; }
     .dash-unique-wrapper { max-width: 1200px; margin-left: 240px; width: 80%; }
@@ -46,19 +45,20 @@
     </div>
 
     <div class="dash-unique-stats">
-      <div class="dash-unique-card">
-        <h3>Scheduled Meetings</h3>
-        <p>{{ $scheduledMeetings }}</p>
-      </div>
-      <div class="dash-unique-card">
-        <h3>New Clients</h3>
-        <p>{{ $newClients }}</p>
-      </div>
-      <div class="dash-unique-card">
-        <h3>Unread Feedback</h3>
-        <p>{{ $unreadFeedback }}</p>
-      </div>
-    </div>
+  <div class="dash-unique-card">
+    <h3>Scheduled Meetings</h3>
+    <p>{{ $scheduledMeetings ?? 0 }}</p>
+  </div>
+  <div class="dash-unique-card">
+    <h3>New Clients</h3>
+    <p>{{ $newClients ?? 0 }}</p>
+  </div>
+  <div class="dash-unique-card">
+    <h3>Unread Feedback</h3>
+    <p>{{ $unreadFeedback ?? 0 }}</p>
+  </div>
+</div>
+
 
     <div class="dash-unique-charts">
       <div class="dash-unique-chart-box">
@@ -80,18 +80,22 @@
         <span>Status</span>
       </div>
 
-      @foreach($recentBookings as $booking)
+      @foreach($recentBookings ?? [] as $booking)
       <div class="dash-unique-table-row">
         <div class="dash-unique-product-image">
-          <img src="/images/user1.jpg" alt="Client">
+          <img src="{{ $booking->client->photo ?? '/images/user1.jpg' }}" alt="Client">
           <div>
-            <div class="dash-unique-product-name">{{ $booking->client->name }}</div>
-            <div class="dash-unique-product-desc">{{ $booking->client->notes ?? $booking->client->phone }}</div>
+            <div class="dash-unique-product-name">
+                {{ $booking->client->name ?? 'No Client' }}
+            </div>
+            <div class="dash-unique-product-desc">
+                {{ $booking->client->notes ?? $booking->client->phone ?? 'No details' }}
+            </div>
           </div>
         </div>
         <div>{{ $booking->assigned_type ?? 'N/A' }}</div>
-        <div>{{ \Carbon\Carbon::parse($booking->preferred_date)->format('M d') }}</div>
-        <div>{{ $booking->status }}</div>
+        <div>{{ \Carbon\Carbon::parse($booking->preferred_date)->format('M d') ?? 'N/A' }}</div>
+        <div>{{ $booking->status ?? 'N/A' }}</div>
       </div>
       @endforeach
     </div>
@@ -105,19 +109,15 @@
         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
         datasets: [{
           label: 'Bookings',
-          data: @json($bookingsData),
+          data: @json($bookingsData ?? []),
           backgroundColor: '#00C853',
           borderRadius: 8
         }]
       },
       options: {
         responsive: true,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          y: { beginAtZero: true }
-        }
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
       }
     });
 

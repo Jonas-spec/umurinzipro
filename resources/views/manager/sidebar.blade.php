@@ -9,17 +9,23 @@
             <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
-        <a href="{{url('manager/register_repair')}}" class="admin-menu-item">
+        <a href="{{ route('manager.devices.index') }}" class="admin-menu-item">
             <i class="fa fa-tools"></i>
             <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="{{url('manager/clients')}}" class="admin-menu-item">
+
+        <a href="{{ route('manager.self-register.access-link') }}" class="admin-menu-item">
+            <i class="fa fa-user-plus"></i> 
+            <span class="admin-label">Self Register</span>
+        </a>
+        
+        <a href="{{route('manager.clients.index')}}" class="admin-menu-item">
             <i class="fa fa-user"></i>
             <span class="admin-label">Clients</span>
         </a>
 
-        <a href="{{url('manager/view_booking')}}" class="admin-menu-item">
-            <i class="fa fa-cogs"></i>
+        <a href="{{ route('manager.bookings.index') }}"" class="admin-menu-item">
+            <i class="fa fa-calendar-check"></i>
             <span class="admin-label">Bookings & Services</span>
         </a>
         <a href="/manager/meetings" class="admin-menu-item">
@@ -37,7 +43,7 @@
             <span class="admin-label">Manage Team (Web)</span>
         </a>
 
-        <a href="{{ route('manager.create_products') }}" class="admin-menu-item">
+        <a href="{{ route('manager.create_products.index') }}" class="admin-menu-item">
             <i class="fa fa-box"></i>        
             <span class="admin-label">Manage Products (Web)</span>
         </a>
@@ -45,10 +51,6 @@
         <a href="{{ route('manager.stock') }}" class="admin-menu-item">
             <i class="fa fa-boxes"></i>
             <span class="admin-label">Stock Management</span>
-        </a>
-        <a href="/bookings" class="admin-menu-item">
-            <i class="fa fa-calendar-check"></i>
-            <span class="admin-label">Bookings & Services</span>
         </a>
         <a href="{{ route('manager.e-learning') }}" class="admin-menu-item">
             <i class="fa fa-graduation-cap"></i>
@@ -62,11 +64,6 @@
     <a href="{{ route('manager.connections') }}" class="admin-menu-item">
         <i class="fa fa-network-wired"></i>
         <span class="admin-label">Connections</span>
-    </a>
-
-    <a href="{{ route('manager.reports') }}" class="admin-menu-item">
-        <i class="fa fa-trophy"></i>
-        <span class="admin-label">Reports & Analytics</span>
     </a>
 
     <a href="{{ route('manager.feedback') }}" class="admin-menu-item">
@@ -184,12 +181,12 @@
 
 .admin-menu-item:hover {
     background: #ebe9ff;
-    color: #4f46e5;
+    color: #924FC2;
 }
 
 .admin-menu-item:hover i.fa,
 .admin-menu-item:hover .admin-label {
-    color: #4f46e5;
+    color: #924FC2;
 }
 
 /* Mobile responsive sidebar */

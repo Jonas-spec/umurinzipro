@@ -42,7 +42,7 @@
                     <th>User Name</th>
                     <th>Email</th>
                     <th>Plan</th>
-                    <th>Price</th>
+                    <th>Price (FRW)</th>
                     <th>Status</th>
                     <th>Start Date</th>
                     <th>End Date</th>
@@ -57,7 +57,7 @@
                         <td>{{ $subscription->user->name ?? '-' }}</td>
                         <td>{{ $subscription->email ?? '-' }}</td>
                         <td>{{ $subscription->plan ?? 'No Plan' }}</td>
-                        <td>${{ number_format($subscription->price, 2) }}</td>
+                        <td>{{ number_format($subscription->price, 0) }} FRW</td>
                         <td>
                             @if($subscription->status === 'active')
                                 <span class="badge bg-success modern-badge">Active</span>
@@ -76,7 +76,7 @@
                                     <option value="">Select Plan</option>
                                     @foreach($availablePlans as $plan)
                                         <option value="{{ $plan['name'] }}" data-price="{{ $plan['price'] }}" {{ $subscription->plan === $plan['name'] ? 'selected' : '' }}>
-                                            {{ $plan['name'] }} (${{ $plan['price'] }})
+                                            {{ $plan['name'] }} ({{ number_format($plan['price'], 0) }} FRW)
                                         </option>
                                     @endforeach
                                 </select>
@@ -143,7 +143,7 @@ document.getElementById('apply-bulk').addEventListener('click', function(){
     transition: all 0.3s;
 }
 .modern-input:focus {
-    border-color: #4f46e5;
+    border-color: #924FC2;
     box-shadow: 0 0 8px rgba(79,70,229,0.3);
     outline: none;
 }
@@ -155,7 +155,7 @@ document.getElementById('apply-bulk').addEventListener('click', function(){
     transition: all 0.3s;
 }
 .modern-select:focus {
-    border-color: #4f46e5;
+    border-color: #924FC2;
     box-shadow: 0 0 6px rgba(79,70,229,0.2);
     outline: none;
 }
@@ -163,12 +163,12 @@ document.getElementById('apply-bulk').addEventListener('click', function(){
 /* Buttons */
 .modern-btn {
     border-radius: 0.5rem;
-    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    background: linear-gradient(90deg, #924FC2, #6366f1);
     color: #fff;
     transition: all 0.3s;
 }
 .modern-btn:hover {
-    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    background: linear-gradient(90deg, #6366f1, #924FC2);
 }
 
 /* Table styling */
@@ -187,7 +187,7 @@ document.getElementById('apply-bulk').addEventListener('click', function(){
     background: rgba(79,70,229,0.05);
 }
 .table-modern-head {
-    background: linear-gradient(to right, #4f46e5, #6366f1);
+    background: linear-gradient(to right, #924FC2, #6366f1);
     color: #fff;
     font-weight: 600;
 }

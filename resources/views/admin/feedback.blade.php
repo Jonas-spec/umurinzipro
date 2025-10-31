@@ -21,7 +21,7 @@
     }
 
     h2 {
-        color: #4f46e5;
+        color: #924FC2;
         margin-bottom: 20px;
         font-weight: 600;
     }
@@ -51,7 +51,7 @@
 
     button,
     .btn {
-        background-color: #4f46e5;
+        background-color: #924FC2;
         color: white;
         border: none;
         border-radius: 5px;

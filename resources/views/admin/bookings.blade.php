@@ -28,7 +28,6 @@ th, td { padding:10px; text-align:center; border-bottom:1px solid #FFB600; }
 th { color:#FFB600; }
 .action-btn { background:#FFB600; color:black; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; margin:2px; }
 
-/* Modal styles */
 .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.7); }
 .modal-content { background:#112240; margin:10% auto; padding:20px; border:1px solid #FFB600; width:60%; max-width:600px; border-radius:8px; color:white; }
 .close { color:#FFB600; float:right; font-size:24px; font-weight:bold; cursor:pointer; }
@@ -70,36 +69,36 @@ th { color:#FFB600; }
         <p style="text-align:center;">No bookings yet.</p>
     @else
     <table>
-    <tr>
-        <th>Client Name</th>
-        <th>Service Name</th>
-        <th>Description</th>
-        <th>Price</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-    @foreach($bookings as $booking)
-    <tr id="booking-{{ $booking->id }}">
-        <td>{{ $booking->client->name }}</td>
-        <td>{{ $booking->service->name }}</td>
-        <td>{{ $booking->service->description }}</td>
-        <td>{{ $booking->service->price }}</td>
-        <td id="status-{{ $booking->id }}">{{ $booking->status }}</td>
-        <td>
-            @if($booking->status !== 'Confirmed')
-            <button class="action-btn" onclick="confirmBooking({{ $booking->id }})">Confirm</button>
-            @endif
-            <button class="action-btn" onclick="editBooking({{ $booking->id }})">Edit</button>
-            <button class="action-btn" onclick="deleteBooking({{ $booking->id }})">Delete</button>
-        </td>
-    </tr>
-    @endforeach
+        <tr>
+            <th>Client Name</th>
+            <th>Service Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        @foreach($bookings as $booking)
+        <tr id="booking-{{ $booking->id }}">
+            <td>{{ $booking->client->name }}</td>
+            <td>{{ $booking->service->name }}</td>
+            <td>{{ $booking->service->description }}</td>
+            <td>{{ $booking->service->price }}</td>
+            <td id="status-{{ $booking->id }}">{{ $booking->status }}</td>
+            <td>
+                @if($booking->status !== 'Confirmed')
+                <button class="action-btn" onclick="confirmBooking({{ $booking->id }})">Confirm</button>
+                @endif
+                <button class="action-btn" onclick="editBooking({{ $booking->id }})">Edit</button>
+                <button class="action-btn" onclick="deleteBooking({{ $booking->id }})">Delete</button>
+            </td>
+        </tr>
+        @endforeach
     </table>
     @endif
 
 </div> <!-- content-wrapper -->
 
-<!-- Modal for Create Service -->
+<!-- Modal: Create Service -->
 <div id="createModal" class="modal">
   <div class="modal-content">
     <span class="close" id="closeCreateModal">&times;</span>
@@ -122,13 +121,13 @@ th { color:#FFB600; }
   </div>
 </div>
 
-<!-- Modal for View All Services -->
+<!-- Modal: View Services -->
 <div id="viewModal" class="modal">
   <div class="modal-content">
     <span class="close" id="closeViewModal">&times;</span>
     <h3 style="color:#FFB600;">All Available Services</h3>
     <div class="overflow-x-auto">
-      <table>
+      <table id="servicesTable">
         <tr>
           <th>Name</th>
           <th>Duration</th>
@@ -149,42 +148,64 @@ th { color:#FFB600; }
 
 <script>
 $(document).ready(function(){
-    // Open modals
-    $('#openCreateModal').click(function(){ $('#createModal').show(); });
-    $('#openViewModal').click(function(){ $('#viewModal').show(); });
 
-    // Close modals
-    $('#closeCreateModal').click(function(){ $('#createModal').hide(); });
-    $('#closeViewModal').click(function(){ $('#viewModal').hide(); });
-
-    $(window).click(function(e){
-        if(e.target.id == 'createModal') $('#createModal').hide();
-        if(e.target.id == 'viewModal') $('#viewModal').hide();
+    // CSRF setup
+    $.ajaxSetup({
+        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
     });
 
-    // Submit create service via AJAX
+    // Open/Close modals
+    $('#openCreateModal').click(()=>$('#createModal').show());
+    $('#openViewModal').click(()=>$('#viewModal').show());
+    $('#closeCreateModal').click(()=>$('#createModal').hide());
+    $('#closeViewModal').click(()=>$('#viewModal').hide());
+    $(window).click(function(e){
+        if(e.target.id=='createModal') $('#createModal').hide();
+        if(e.target.id=='viewModal') $('#viewModal').hide();
+    });
+
+    // Create Service via AJAX
     $('#createServiceForm').submit(function(e){
         e.preventDefault();
         let formData = $(this).serialize();
-        $.post('{{ route("services.store") }}', formData, function(res){
-            if(res.success){
-                $('#serviceMessage').text(res.message);
-                $('#createServiceForm')[0].reset();
-            } else {
-                $('#serviceMessage').text(res.message);
+        $.ajax({
+            url: '{{ route("services.store") }}',
+            method: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(res){
+                if(res.success){
+                    $('#serviceMessage').text(res.message);
+                    $('#createServiceForm')[0].reset();
+
+                    // Add new service to the View modal table
+                    let newRow = `<tr>
+                        <td>${res.service.name}</td>
+                        <td>${res.service.duration || '-'}</td>
+                        <td>${res.service.price || '-'}</td>
+                    </tr>`;
+                    $('#servicesTable').append(newRow);
+                } else {
+                    $('#serviceMessage').text(res.message || 'Failed to create service.');
+                }
+            },
+            error: function(xhr){
+                console.log(xhr);
+                let errors = xhr.responseJSON?.errors || {};
+                let errorMsg = Object.values(errors).map(e=>e[0]).join(' ');
+                $('#serviceMessage').text(errorMsg || xhr.responseJSON?.message || 'Something went wrong.');
             }
         });
     });
+
 });
 
 // Booking actions
 function confirmBooking(id){
     if(!confirm('Confirm this booking?')) return;
     $.post('/admin/bookings/confirm/' + id, {_token:'{{ csrf_token() }}'}, function(res){
-        if(res.success){
-            $('#status-' + id).text('Confirmed');
-            alert(res.message);
-        } else { alert(res.message); }
+        if(res.success){ $('#status-' + id).text('Confirmed'); alert(res.message); }
+        else { alert(res.message); }
     });
 }
 function deleteBooking(id){
@@ -194,10 +215,8 @@ function deleteBooking(id){
         type:'DELETE',
         data:{_token:'{{ csrf_token() }}'},
         success:function(res){
-            if(res.success){
-                $('#booking-' + id).remove();
-                alert(res.message);
-            } else { alert(res.message); }
+            if(res.success){ $('#booking-' + id).remove(); alert(res.message); }
+            else { alert(res.message); }
         }
     });
 }
@@ -205,14 +224,13 @@ function editBooking(id){
     let newStatus = prompt('Enter new status (Pending, Confirmed, Cancelled):');
     if(!newStatus) return;
     $.post('/admin/bookings/edit/' + id, {_token:'{{ csrf_token() }}', status:newStatus}, function(res){
-        if(res.success){
-            $('#status-' + id).text(newStatus);
-            alert(res.message);
-        } else { alert(res.message); }
+        if(res.success){ $('#status-' + id).text(newStatus); alert(res.message); }
+        else { alert(res.message); }
     });
 }
 </script>
 
 </body>
 </html>
+
 @include('admin.footer')

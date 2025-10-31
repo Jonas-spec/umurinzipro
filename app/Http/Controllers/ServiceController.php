@@ -32,10 +32,26 @@ class ServiceController extends Controller
      * Store a new service
      */
     public function store(Request $request)
-    {
-        Service::create($request->all());
-        return back()->with('success', 'Service added successfully!');
-    }
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'price' => 'required|numeric',
+        'duration' => 'nullable|string',
+        'available_time' => 'nullable|string',
+        'is_active' => 'required|boolean',
+        'category' => 'nullable|string',
+    ]);
+
+    $service = Service::create($validated);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Service created successfully!',
+        'service' => $service
+    ]);
+}
+
 
     /**
      * Update an existing service

@@ -58,7 +58,7 @@ class ReportController extends Controller
         ));
     }
 
-    /** PDF example (unchanged except for imports) */
+    /** PDF generation */
     public function generatePdf(Request $request)
     {
         $data = [
@@ -77,7 +77,6 @@ class ReportController extends Controller
 
         $pdf = Pdf::loadView('admin.pdf_report', $data);
 
-        // Example: trigger your own notification helper if you have it
         if (function_exists('createNotification') && auth()->check()) {
             createNotification('system', 'Daily report generated successfully.', auth()->id());
         }
@@ -85,7 +84,7 @@ class ReportController extends Controller
         return $pdf->download('dashboard_full_report.pdf');
     }
 
-    /** Download example */
+    /** Download sample PDF */
     public function downloadPdf()
     {
         $file = public_path('files/example.pdf');
@@ -93,7 +92,7 @@ class ReportController extends Controller
         return response()->download($file);
     }
 
-    /** Excel example */
+    /** Excel download */
     public function downloadExcel(Request $request)
     {
         $startDate = $request->input('start_date', '2000-01-01');
@@ -101,14 +100,14 @@ class ReportController extends Controller
         return Excel::download(new DevicesExport($startDate, $endDate), 'devices_report.xlsx');
     }
 
-    /** Manager */
+    /** Manager view clients */
     public function registerViewData()
     {
         $clients = Client::all();
         return view('manager.view_data', compact('clients'));
     }
 
-    /** Supervisor filter */
+    /** Supervisor filter reports */
     public function filter(Request $request)
     {
         $interval = $request->input('interval', 'all');
@@ -160,8 +159,7 @@ class ReportController extends Controller
         ));
     }
 
-    
-    /** AJAX filter — FIX: always return JSON with rendered partial + PAGINATE + keep query string */
+    /** AJAX filter for client transactions */
     public function filterTransactions(Request $request)
     {
         if (!auth()->check()) {
@@ -171,7 +169,7 @@ class ReportController extends Controller
         $request->validate([
             'start_date' => ['nullable','date'],
             'end_date'   => ['nullable','date','after_or_equal:start_date'],
-            'type'       => ['nullable','in:payment,refund'], // adapt to your allowed types
+            'type'       => ['nullable','in:payment,refund'],
         ]);
 
         $client = auth()->user();
@@ -190,7 +188,7 @@ class ReportController extends Controller
 
         $transactions = $query->orderBy('created_at', 'desc')
             ->paginate(10)
-            ->withQueryString(); // keeps filters when clicking pagination
+            ->withQueryString();
 
         $html = view('client.partials.transactions_table', compact('transactions'))->render();
 

@@ -15,8 +15,9 @@ class ManagerBookingController extends Controller
         $users = User::all();
         $clients = User::where('role', 'client')->get();
         $services = Service::all();
+        $technicians = User::where('role', 'technician')->get();
 
-        return view('manager.view_booking', compact('bookings', 'users', 'clients', 'services'));
+        return view('manager.view_booking', compact('bookings', 'users', 'clients', 'technicians', 'services'));
     }
 
     public function storeBooking(Request $request)
@@ -77,18 +78,17 @@ class ManagerBookingController extends Controller
     }
 
     public function assignBooking(Request $request)
-{
-    $request->validate([
-        'booking_id' => 'required|exists:bookings,id',
-        'technician_id' => 'required|exists:users,id',
-    ]);
+    {
+        $request->validate([
+            'booking_id'    => 'required|exists:bookings,id',
+            'technician_id' => 'required|exists:users,id',
+        ]);
 
-    $booking = Booking::findOrFail($request->booking_id);
-    $booking->technician_id = $request->technician_id;
-    $booking->status = 'Assigned';
-    $booking->save();
+        $booking = Booking::findOrFail($request->booking_id);
+        $booking->technician_id = $request->technician_id;
+        $booking->status = 'Assigned'; // Make sure 'Assigned' is allowed in DB
+        $booking->save();
 
-    return back()->with('success', 'Booking assigned successfully.');
-}
-
+        return back()->with('success', 'Booking assigned successfully.');
+    }
 }

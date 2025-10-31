@@ -17,9 +17,9 @@ class AdminSubscriptionController extends Controller
 
         // Example list of plans (could also be dynamic from a plans table)
         $availablePlans = [
-            ['name' => 'Basic', 'price' => 10],
-            ['name' => 'Standard', 'price' => 25],
-            ['name' => 'Premium', 'price' => 50],
+            ['name' => 'Basic', 'price' => 10000],
+            ['name' => 'Standard', 'price' => 25000],
+            ['name' => 'Premium', 'price' => 50000],
         ];
 
         return view('admin.subscriptions', compact('subscriptions', 'availablePlans'));
@@ -48,23 +48,23 @@ class AdminSubscriptionController extends Controller
 
         return redirect()->back()->with('success', 'Subscription updated successfully!');
     }
+
     public function bulkUpdate(Request $request)
-{
-    $request->validate([
-        'subscription_ids' => 'required|array',
-        'action' => 'required|string|in:activate,deactivate,cancel'
-    ]);
+    {
+        $request->validate([
+            'subscription_ids' => 'required|array',
+            'action' => 'required|string|in:activate,deactivate,cancel'
+        ]);
 
-    $statusMap = [
-        'activate' => 'active',
-        'deactivate' => 'inactive',
-        'cancel' => 'cancelled'
-    ];
+        $statusMap = [
+            'activate' => 'active',
+            'deactivate' => 'inactive',
+            'cancel' => 'cancelled'
+        ];
 
-    Subscription::whereIn('id', $request->subscription_ids)
-        ->update(['status' => $statusMap[$request->action]]);
+        Subscription::whereIn('id', $request->subscription_ids)
+            ->update(['status' => $statusMap[$request->action]]);
 
-    return redirect()->back()->with('success', 'Selected subscriptions updated successfully!');
-}
-
+        return redirect()->back()->with('success', 'Selected subscriptions updated successfully!');
+    }
 }

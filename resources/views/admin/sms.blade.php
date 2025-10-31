@@ -14,7 +14,7 @@
     background-color: #fff;
     margin: 0;
     padding: 0.5rem 1rem;
-    color: #4f46e5;
+    color: #924FC2;
     width: 80%;
     margin-left: 240px;
     margin-top: 80px;
@@ -69,7 +69,7 @@
     cursor: pointer;
   }
   .btn-reply {
-    background-color: #4f46e5;
+    background-color: #924FC2;
     color: white;
   }
   .btn-delete {
@@ -77,7 +77,7 @@
     color: white;
   }
   .btn-reply:hover {
-    background-color: #4f46e5;
+    background-color: #924FC2;
   }
   .btn-delete:hover {
     background-color: #e53935;
@@ -128,7 +128,7 @@
 </head>
 <body>
 
-<h1>SMS Contacts List</h1>
+<h1 style="text-align:center;">SMS Contacts (Website Contact Forms)</h1>
 
 @if(session('success'))
 <div style="color: green; font-size: 0.85rem; margin-bottom: 10px;">

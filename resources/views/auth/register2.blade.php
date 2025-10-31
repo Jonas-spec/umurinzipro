@@ -102,62 +102,29 @@
       background-color: rgb(255, 182, 0);
     }
 
-    /* 📱 Smallest screen styles */
     @media (max-width: 600px) {
-      .container {
-        margin-top: 160px;
-        padding: 16px;
-      }
-
-      .header {
-        padding: 30px 15px;
-        font-size: 1.6rem;
-      }
-
-      .title {
-        font-size: 1.2rem;
-      }
-
-      .subtitle {
-        font-size: 0.85rem;
-        margin-bottom: 16px;
-      }
-
-      .option {
-        padding: 10px 12px;
-      }
-
-      .icon {
-        font-size: 1.4rem;
-        margin-right: 10px;
-      }
-
-      .option-title {
-        font-size: 1rem;
-      }
-
-      .option-desc {
-        font-size: 0.8rem;
-      }
-
-      .submit-btn {
-        font-size: 0.95rem;
-        padding: 10px;
-      }
+      .container { margin-top: 160px; padding: 16px; }
+      .header { padding: 30px 15px; font-size: 1.6rem; }
+      .title { font-size: 1.2rem; }
+      .subtitle { font-size: 0.85rem; margin-bottom: 16px; }
+      .option { padding: 10px 12px; }
+      .icon { font-size: 1.4rem; margin-right: 10px; }
+      .option-title { font-size: 1rem; }
+      .option-desc { font-size: 0.8rem; }
+      .submit-btn { font-size: 0.95rem; padding: 10px; }
     }
   </style>
 </head>
 <body>
 
-<div class="header">
-  IVARA
-</div>
+<div class="header">IVARA</div>
 
 <div class="container">
   <div class="title">One Last Step</div>
   <div class="subtitle">Select your membership type</div>
 
-  <form id="businessForm">
+  <form id="businessForm" method="POST" action="{{ route('auth.saveBusinessType') }}">
+    @csrf
     @php
       $options = [
         'BusinessPerson' => ['icon' => '💼', 'desc' => 'Entrepreneurs, Freelancers'],
@@ -186,17 +153,6 @@
 </div>
 
 <script>
-  // Map each type to the correct route
-  const routeMap = {
-    'BusinessPerson': "{{ route('business.index') }}",
-    'Technician': "{{ route('technician.dashboard') }}",
-    'Mechanic': "{{ route('mechanic.dashboard') }}",
-    'Tailor': "{{ route('tailor.dashboard') }}",
-    'Craftsperson': "{{ route('craftsperson.dashboard') }}",
-    'Mediator': "{{ route('mediator.index') }}",
-    'Client': "{{ route('client.dashboard') }}"
-  };
-
   function selectOption(element) {
     document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
     element.classList.add('selected');
@@ -204,11 +160,9 @@
   }
 
   document.getElementById('businessForm').addEventListener('submit', function(e) {
-    e.preventDefault();
     const selected = document.getElementById('businessType').value;
-    if (selected && routeMap[selected]) {
-      window.location.href = routeMap[selected];
-    } else {
+    if (!selected) {
+      e.preventDefault();
       alert('Please select a business type.');
     }
   });

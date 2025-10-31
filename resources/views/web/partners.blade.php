@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>umurinzi Dashboard Preview</title>
+    <title>IVARA Dashboard Preview</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         /* ===== RESET ONLY FOR THIS PAGE ===== */
-        .umurinzi-body {
+        .ivara-body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif; /* Changed to Poppins */
             color: white;
         }
 
         /* ===== HERO SECTION ===== */
-        .umurinzi-hero {
+        .ivara-hero {
             padding: 40px 20px;
             display: flex;
             justify-content: center;
         }
 
-        .umurinzi-hero-content {
+        .ivara-hero-content {
             display: flex;
             align-items: center;
             position: relative;
@@ -28,32 +32,32 @@
             top:45px;
         }
 
-        .umurinzi-left-image img {
+        .ivara-left-image img {
             width: 250px;
             z-index: 2;
             max-width: 100%;
         }
 
-        .umurinzi-dashboard-preview img {
+        .ivara-dashboard-preview img {
             width: 700px;
             border-radius: 8px;
             max-width: 100%;
         }
 
-        .umurinzi-mobile-preview {
+        .ivara-mobile-preview {
             position: absolute;
             right: -40px;
             bottom: -50px;
         }
 
-        .umurinzi-mobile-preview img {
+        .ivara-mobile-preview img {
             width: 200px;
             max-width: 100%;
         }
 
         /* Responsive adjustments */
         @media (max-width: 992px) {
-            .umurinzi-mobile-preview {
+            .ivara-mobile-preview {
                 position: relative;
                 right: 0;
                 bottom: 0;
@@ -62,37 +66,37 @@
         }
 
         /* ===== PARTNERS SECTION ===== */
-        .umurinzi-partners-section {
+        .ivara-partners-section {
             background: #f5f5f5;
             padding: 20px;
             text-align: center;
             color: black;
         }
 
-        .umurinzi-partners-section h3 {
+        .ivara-partners-section h3 {
             margin-bottom: 20px;
             font-weight: 500;
         }
 
-        .umurinzi-partners-marquee {
+        .ivara-partners-marquee {
             overflow: hidden;
             position: relative;
             white-space: nowrap;
         }
 
-        .umurinzi-marquee-content {
+        .ivara-marquee-content {
             display: inline-flex;
-            animation: umurinzi-marquee 15s linear infinite;
+            animation: ivara-marquee 15s linear infinite;
         }
 
-        .umurinzi-marquee-content img {
+        .ivara-marquee-content img {
             height: 50px;
             margin: 0 30px;
             object-fit: contain;
             max-width: 100%;
         }
 
-        @keyframes umurinzi-marquee {
+        @keyframes ivara-marquee {
             from {
                 transform: translateX(0);
             }
@@ -102,33 +106,33 @@
         }
 
         /* Pause animation on hover */
-        .umurinzi-partners-marquee:hover .umurinzi-marquee-content {
+        .ivara-partners-marquee:hover .ivara-marquee-content {
             animation-play-state: paused;
         }
     </style>
 </head>
-<body class="umurinzi-body">
+<body class="ivara-body">
 
     <!-- Main Container -->
-    <section class="umurinzi-hero">
-        <div class="umurinzi-hero-content">
-            <div class="umurinzi-left-image">
+    <section class="ivara-hero">
+        <div class="ivara-hero-content">
+            <div class="ivara-left-image">
                 <img src="{{asset('images/invoices.png')}}" alt="Woman Thumbs Up">
             </div>
-            <div class="umurinzi-dashboard-preview">
+            <div class="ivara-dashboard-preview">
                 <img src="{{asset('images/toop.png')}}" alt="Dashboard">
             </div>
-            <div class="umurinzi-mobile-preview">
+            <div class="ivara-mobile-preview">
                 <img src="{{asset('images/permissions.png')}}" alt="Mobile View">
             </div>
         </div>
     </section>
 
     <!-- Partners Section -->
-    <section class="umurinzi-partners-section">
+    <section class="ivara-partners-section">
         <h3>❤️ & Trusted by:</h3>
-        <div class="umurinzi-partners-marquee">
-            <div class="umurinzi-marquee-content">
+        <div class="ivara-partners-marquee">
+            <div class="ivara-marquee-content">
                 <img src="{{asset('images/mtn.png')}}" alt="Partner 1">
                 <img src="{{asset('images/tigo.png')}}" alt="Partner 2">
                 <img src="{{asset('images/5g.jpg')}}" alt="Partner 3">

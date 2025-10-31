@@ -6,7 +6,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>UMURINZI | Welcome</title>
+  <title>IVARA | Welcome</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,21 +35,21 @@
       margin-right: 0.4rem;
     }
     .link-button-indigo {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
     }
     .link-button-indigo:hover {
       background-color: #FFB700;
     }
     .link-button-blue-light {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
     }
     .link-button-blue-light:hover {
       background-color: #FFB700;
     }
     .link-button-green {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
     }
     .link-button-green:hover {
@@ -65,7 +65,7 @@
     <div class="md:w-1/2 w-full bg-cover bg-center relative" style="background-image: url('{{ asset('images/iPhone.png') }}'); min-height: 320px;">
       <div class="absolute inset-0 bg-overlay"></div>
       <div class="absolute bottom-6 left-6 text-white z-10 max-w-xs md:max-w-md" data-aos="fade-up">
-        <h1 class="text-3xl font-bold mb-1">UMURINZI</h1>
+        <h1 class="text-3xl font-bold mb-1">IVARA</h1>
         <p class="text-sm">Your trusted guardian platform for community resilience, alerts, and coordination.</p>
       </div>
     </div>
@@ -73,9 +73,9 @@
     <!-- Right Column -->
     <div class="md:w-1/2 w-full flex flex-col justify-center items-center md:items-start p-6 space-y-6 bg-white">
       <div data-aos="fade-down" class="text-center w-full max-w-md">
-        <img src="{{ asset('images/support3.png') }}" alt="UMURINZI Logo" class="mx-auto mb-2 max-w-full h-auto" style="width: 320px;">
+        <img src="{{ asset('images/support3.png') }}" alt="IVARA Logo" class="mx-auto mb-2 max-w-full h-auto" style="width: 320px;">
         <p class="text-gray-600 text-sm">
-          "Want to keep your device safe? Register it now with UMURINZI and ensure secure tracking!"
+          "Want to keep your device safe? Register it now with IVARA and ensure secure tracking!"
         </p>
       </div>
 

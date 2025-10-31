@@ -135,5 +135,33 @@ public function last_booking()
         return $this->hasMany(Message::class, 'receiver_id');
     }
 
+    // App\Models\User.php
+
+
+
+public function notifications()
+{
+    return $this->hasMany(Notification::class, 'client_id');
+}
+// Client has many products via pivot table
+public function products()
+{
+    return $this->belongsToMany(Product::class, 'client_product')
+                ->withPivot('quantity', 'price')
+                ->withTimestamps();
+}
+
+// Client has many orders
+public function orders()
+{
+    return $this->hasMany(Order::class, 'client_id');
+}
+
+// Client has many payments
+public function payments()
+{
+    return $this->hasMany(Payment::class, 'client_id');
+}
+
 
 }

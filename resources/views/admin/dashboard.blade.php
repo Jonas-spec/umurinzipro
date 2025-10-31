@@ -15,7 +15,7 @@
 
     .dash-unique-wrapper { max-width: 1200px; margin-left: 240px; width: 80%; }
     .dash-unique-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-    .dash-unique-header h1 { font-size: 22px; font-weight: 600; color: #4f46e5; }
+    .dash-unique-header h1 { font-size: 22px; font-weight: 600; color: #924FC2; }
     .username { font-weight: 700; color: #007B33; white-space: nowrap; opacity: 0; transform: translateY(-10px); transition: opacity 1.2s ease, transform 1s ease; }
 
     /* Stats Cards */
@@ -23,27 +23,27 @@
     .dash-unique-card { background: #fff; flex: 1 1 200px; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
     .dash-unique-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
     .dash-unique-card h3 { font-size: 14px; color: #888; margin-bottom: 10px; }
-    .dash-unique-card h3 i { margin-right: 8px; color: #4f46e5; }
-    .dash-unique-card p { font-size: 22px; font-weight: bold; color: #4f46e5; }
+    .dash-unique-card h3 i { margin-right: 8px; color: #924FC2; }
+    .dash-unique-card p { font-size: 22px; font-weight: bold; color: #924FC2; }
 
     /* Charts */
     .dash-unique-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
     .dash-unique-chart-box { background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    .dash-unique-chart-box h4 { margin-bottom: 15px; font-size: 16px; color: #4f46e5; }
+    .dash-unique-chart-box h4 { margin-bottom: 15px; font-size: 16px; color: #924FC2; }
 
     /* Recent Activity */
     .dash-unique-activity { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 40px; }
-    .dash-unique-activity h4 { font-size: 18px; margin-bottom: 20px; color: #4f46e5; }
+    .dash-unique-activity h4 { font-size: 18px; margin-bottom: 20px; color: #924FC2; }
     .activity-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
     .activity-item { display: flex; gap: 15px; align-items: flex-start; padding: 10px; border-radius: 12px; transition: background 0.3s; }
     .activity-item:hover { background: #f0f9f4; }
-    .activity-icon { width: 40px; height: 40px; background: #e0f2f1; color: #4f46e5; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 18px; flex-shrink: 0; }
+    .activity-icon { width: 40px; height: 40px; background: #e0f2f1; color: #924FC2; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 18px; flex-shrink: 0; }
     .activity-content p { margin: 0; font-size: 14px; color: #555; }
     .activity-time { font-size: 12px; color: #888; }
 
     /* Products Table */
     .dash-unique-product-sell { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    .dash-unique-product-sell h4 { font-size: 18px; margin-bottom: 20px; color: #4f46e5; }
+    .dash-unique-product-sell h4 { font-size: 18px; margin-bottom: 20px; color: #924FC2; }
     .dash-unique-table-header, .dash-unique-table-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
     .dash-unique-table-header { font-weight: bold; color: #999; }
     .dash-unique-product-image { display: flex; align-items: center; gap: 10px; }
@@ -52,7 +52,7 @@
     .dash-unique-product-desc { font-size: 12px; color: #888; }
     .dash-unique-table-row:hover { background: #f0f9f4; transition: background 0.3s; }
     .stock-badge { padding: 4px 10px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 600; }
-    .in-stock { background-color: #4f46e5; }
+    .in-stock { background-color: #924FC2; }
     .low-stock { background-color: #FF6F00; }
 
     @media (max-width: 768px) {
@@ -161,7 +161,7 @@
     // Gradient Bar Chart
     const ctxBar = document.getElementById('barChart').getContext('2d');
     const gradient = ctxBar.createLinearGradient(0,0,0,400);
-    gradient.addColorStop(0,'#4f46e5');
+    gradient.addColorStop(0,'#924FC2');
     gradient.addColorStop(1,'#a5d6a7');
     new Chart(ctxBar, {
       type: 'bar',
@@ -172,7 +172,7 @@
     // Pie Chart
     new Chart(document.getElementById('pieChart').getContext('2d'), {
       type:'doughnut',
-      data:{ labels: pieLabels, datasets:[{ data: pieValues, backgroundColor:['#4f46e5','#a5d6a7','#e0f2f1'], borderWidth:0 }] },
+      data:{ labels: pieLabels, datasets:[{ data: pieValues, backgroundColor:['#924FC2','#a5d6a7','#e0f2f1'], borderWidth:0 }] },
       options:{ responsive:true, cutout:'70%', plugins:{ legend:{ position:'bottom' } } }
     });
 

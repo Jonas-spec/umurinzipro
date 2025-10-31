@@ -32,7 +32,7 @@
     form h3 {
       margin-top: 0;
       margin-bottom: 15px;
-      color: #4f46e5;
+      color: #924FC2;
     }
     label {
       display: block;
@@ -54,8 +54,8 @@
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-bottom-color: #4f46e5;
-      box-shadow: 0 2px 6px #4f46e5a0;
+      border-bottom-color: #924FC2;
+      box-shadow: 0 2px 6px #924FC2a0;
     }
     textarea {
       resize: vertical;
@@ -65,7 +65,7 @@
     button[type="submit"] {
       margin-top: 15px;
       padding: 10px 25px;
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
       font-weight: 700;
       border: none;

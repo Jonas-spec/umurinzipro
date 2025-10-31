@@ -2,7 +2,7 @@
 @include('admin.sidebar')
 @include('admin.connect')
 
-use as:@php
+@php
 $companyLogo = $companyLogo ?? asset('images/company_logo.png');
 $companyName = $companyName ?? 'IVARA';
 @endphp
@@ -22,13 +22,13 @@ $companyName = $companyName ?? 'IVARA';
 .section {margin-bottom:40px;}
 table {width:100%; border-collapse:collapse; margin-top:15px; background:#fff;}
 th,td {border:1px solid #ddd; padding:12px; text-align:left;}
-th {background:#4f46e5; color:#fff; position:sticky; top:0; z-index:2;}
+th {background:#924FC2; color:#fff; position:sticky; top:0; z-index:2;}
 tr:nth-child(even){background:#f9f9f9;}
 .actions button {background:crimson; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;}
 .actions button:hover {background:darkred;}
 .chart-container {margin-top:30px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
 #exportPdfBtn,#exportReportBtn {margin-top:15px; padding:10px 20px; color:white; border:none; border-radius:8px; cursor:pointer;}
-#exportPdfBtn {background:#4f46e5;}
+#exportPdfBtn {background:#924FC2;}
 #exportReportBtn {background:#4CAF50;}
 #filterControls {margin-bottom:20px;}
 #filterControls select, #filterControls input {padding:6px 12px; margin-right:10px; border-radius:6px; border:1px solid #ccc;}
@@ -90,15 +90,15 @@ $totalLosses = max($totalCosts - $totalRevenue, 0);
 
     {{-- KPI CARDS --}}
     <div class="kpi-cards">
-        <div class="card"><h2 id="kpiRevenue">${{ number_format($totalRevenue,2) }}</h2><p>Total Revenue</p></div>
+        <div class="card"><h2 id="kpiRevenue">FRW {{ number_format($totalRevenue,2) }}</h2><p>Total Revenue</p></div>
         <div class="card"><h2 id="kpiOrders">{{ $totalOrders }}</h2><p>Total Orders</p></div>
         <div class="card"><h2 id="kpiTasks">{{ $tasksCompleted }}</h2><p>Tasks Completed</p></div>
         <div class="card"><h2 id="kpiActiveSubs">{{ $activeSubscriptions }}</h2><p>Active Subscriptions</p></div>
     </div>
 
     <div class="kpi-cards">
-        <div class="card"><h2 id="kpiProfits">${{ number_format($totalProfits,2) }}</h2><p>Total Profits</p></div>
-        <div class="card"><h2 id="kpiLosses">${{ number_format($totalLosses,2) }}</h2><p>Total Losses</p></div>
+        <div class="card"><h2 id="kpiProfits">FRW {{ number_format($totalProfits,2) }}</h2><p>Total Profits</p></div>
+        <div class="card"><h2 id="kpiLosses">FRW {{ number_format($totalLosses,2) }}</h2><p>Total Losses</p></div>
         <div class="card"><h2 id="kpiUnits">{{ $totalSales }}</h2><p>Units Sold</p></div>
     </div>
 
@@ -153,7 +153,7 @@ $totalLosses = max($totalCosts - $totalRevenue, 0);
             <thead><tr><th>ID</th><th>User</th><th>Status</th><th>Price</th></tr></thead>
             <tbody>
                 @foreach($subscriptions as $sub)
-                <tr><td>{{ $sub->id }}</td><td>{{ $sub->user->name ?? 'N/A' }}</td><td>{{ $sub->status }}</td><td>${{ $sub->price ?? 0 }}</td></tr>
+                <tr><td>{{ $sub->id }}</td><td>{{ $sub->user->name ?? 'N/A' }}</td><td>{{ $sub->status }}</td><td>FRW {{ $sub->price ?? 0 }}</td></tr>
                 @endforeach
             </tbody>
         </table>
@@ -169,9 +169,9 @@ $totalLosses = max($totalCosts - $totalRevenue, 0);
         <canvas id="stackedRevenueChart" style="display:block;"></canvas>
         <canvas id="pieRevenueChart" style="display:none;"></canvas>
         <p id="chartSummary">
-            <strong>Devices:</strong> Revenue ${{ number_format($deviceRevenue,2) }}, Profit ${{ number_format($deviceProfit,2) }}, Cost ${{ number_format($devicesCost,2) }}<br>
-            <strong>Subscriptions:</strong> Revenue ${{ number_format($subscriptionsRevenue,2) }}, Profit ${{ number_format($subscriptionProfit,2) }}, Cost ${{ number_format($subscriptionsCost,2) }}<br>
-            <strong>Inventory:</strong> Revenue ${{ number_format($inventoryRevenue,2) }}, Profit ${{ number_format($inventoryProfit,2) }}, Cost ${{ number_format($inventoryCost,2) }}
+            <strong>Devices:</strong> Revenue FRW {{ number_format($deviceRevenue,2) }}, Profit FRW {{ number_format($deviceProfit,2) }}, Cost FRW {{ number_format($devicesCost,2) }}<br>
+            <strong>Subscriptions:</strong> Revenue FRW {{ number_format($subscriptionsRevenue,2) }}, Profit FRW {{ number_format($subscriptionProfit,2) }}, Cost FRW {{ number_format($subscriptionsCost,2) }}<br>
+            <strong>Inventory:</strong> Revenue FRW {{ number_format($inventoryRevenue,2) }}, Profit FRW {{ number_format($inventoryProfit,2) }}, Cost FRW {{ number_format($inventoryCost,2) }}
         </p>
 
         <button id="exportReportBtn">Export Report (CSV)</button>
@@ -185,7 +185,7 @@ $totalLosses = max($totalCosts - $totalRevenue, 0);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-// --- Charts ---
+// Update all chart labels to use FRW instead of $
 const stackedCanvas = document.getElementById('stackedRevenueChart').getContext('2d');
 const pieCanvas = document.getElementById('pieRevenueChart').getContext('2d');
 const chartSummary = document.getElementById('chartSummary');
@@ -195,8 +195,8 @@ const stackedChart = new Chart(stackedCanvas, {
     data:{
         labels:['Devices','Subscriptions','Inventory'],
         datasets:[
-            {label:'Cost', data:[{{ $devicesCost }}, {{ $subscriptionsCost }}, {{ $inventoryCost }}], backgroundColor:['#E53935','#8E24AA','#FF5722']},
-            {label:'Profit', data:[{{ $deviceProfit }}, {{ $subscriptionProfit }}, {{ $inventoryProfit }}], backgroundColor:['#4CAF50','#4f46e5','#FFC107']}
+            {label:'Cost (FRW)', data:[{{ $devicesCost }}, {{ $subscriptionsCost }}, {{ $inventoryCost }}], backgroundColor:['#E53935','#8E24AA','#FF5722']},
+            {label:'Profit (FRW)', data:[{{ $deviceProfit }}, {{ $subscriptionProfit }}, {{ $inventoryProfit }}], backgroundColor:['#4CAF50','#924FC2','#FFC107']}
         ]
     },
     options:{responsive:true, plugins:{legend:{position:'top'}}, scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}
@@ -206,7 +206,7 @@ const pieChart = new Chart(pieCanvas, {
     type:'pie',
     data:{
         labels:['Devices','Subscriptions','Inventory'],
-        datasets:[{data:[{{ $deviceRevenue }}, {{ $subscriptionsRevenue }}, {{ $inventoryRevenue }}], backgroundColor:['#4CAF50','#4f46e5','#FFC107']}]
+        datasets:[{data:[{{ $deviceRevenue }}, {{ $subscriptionsRevenue }}, {{ $inventoryRevenue }}], backgroundColor:['#4CAF50','#924FC2','#FFC107']}]
     },
     options:{
         responsive:true,
@@ -218,7 +218,7 @@ const pieChart = new Chart(pieCanvas, {
                         let total = {{ ($deviceRevenue + $subscriptionsRevenue + $inventoryRevenue) ?: 1 }};
                         let value = context.raw;
                         let percent = ((value/total)*100).toFixed(1);
-                        return context.label+': $'+value.toFixed(2)+' ('+percent+'%)';
+                        return context.label+': FRW '+value.toFixed(2)+' ('+percent+'%)';
                     }
                 }
             }
@@ -226,13 +226,13 @@ const pieChart = new Chart(pieCanvas, {
     }
 });
 
-// --- Toggle Charts ---
+// Toggle stacked/pie charts update summary
 document.getElementById('toggleStacked').addEventListener('click', function(){
     stackedCanvas.canvas.style.display='block';
     pieCanvas.canvas.style.display='none';
-    chartSummary.innerHTML = `<strong>Devices:</strong> Revenue ${{ number_format($deviceRevenue,2) }}, Profit ${{ number_format($deviceProfit,2) }}, Cost ${{ number_format($devicesCost,2) }}<br>
-        <strong>Subscriptions:</strong> Revenue ${{ number_format($subscriptionsRevenue,2) }}, Profit ${{ number_format($subscriptionProfit,2) }}, Cost ${{ number_format($subscriptionsCost,2) }}<br>
-        <strong>Inventory:</strong> Revenue ${{ number_format($inventoryRevenue,2) }}, Profit ${{ number_format($inventoryProfit,2) }}, Cost ${{ number_format($inventoryCost,2) }}`;
+    chartSummary.innerHTML = `<strong>Devices:</strong> Revenue FRW {{ number_format($deviceRevenue,2) }}, Profit FRW {{ number_format($deviceProfit,2) }}, Cost FRW {{ number_format($devicesCost,2) }}<br>
+        <strong>Subscriptions:</strong> Revenue FRW {{ number_format($subscriptionsRevenue,2) }}, Profit FRW {{ number_format($subscriptionProfit,2) }}, Cost FRW {{ number_format($subscriptionsCost,2) }}<br>
+        <strong>Inventory:</strong> Revenue FRW {{ number_format($inventoryRevenue,2) }}, Profit FRW {{ number_format($inventoryProfit,2) }}, Cost FRW {{ number_format($inventoryCost,2) }}`;
 });
 document.getElementById('togglePie').addEventListener('click', function(){
     stackedCanvas.canvas.style.display='none';
@@ -265,7 +265,7 @@ intervalFilter.addEventListener('change', filterTables);
 document.getElementById('exportReportBtn').addEventListener('click', function(){
     let csv="data:text/csv;charset=utf-8,";
     csv+="Metric,Value\n";
-    csv+="Total Revenue,{{ $totalRevenue }}\nTotal Orders,{{ $totalOrders }}\nTasks Completed,{{ $tasksCompleted }}\nActive Subscriptions,{{ $activeSubscriptions }}\nTotal Profits,{{ $totalProfits }}\nTotal Losses,{{ $totalLosses }}\n\n";
+    csv+="Total Revenue,FRW {{ $totalRevenue }}\nTotal Orders,{{ $totalOrders }}\nTasks Completed,{{ $tasksCompleted }}\nActive Subscriptions,{{ $activeSubscriptions }}\nTotal Profits,FRW {{ $totalProfits }}\nTotal Losses,FRW {{ $totalLosses }}\n\n";
     @foreach($devices as $device)
     csv+="{{ $device->id }},{{ $device->client->name ?? 'N/A' }},{{ $device->technician->name ?? 'N/A' }},{{ $device->created_at->format('Y-m-d') }}\n";
     @endforeach
@@ -281,7 +281,7 @@ document.getElementById('exportReportBtn').addEventListener('click', function(){
     document.body.removeChild(link);
 });
 
-// --- PDF Export with page numbers, repeated headers, polished colors ---
+// --- PDF Export ---
 document.getElementById('exportPdfBtn').addEventListener('click', async function(){
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF('p','pt','a4');
@@ -290,7 +290,6 @@ document.getElementById('exportPdfBtn').addEventListener('click', async function
     const pageMargin = 20;
     let currentHeight = pageMargin;
 
-    // Clone container to hide buttons
     const cloneContainer = document.querySelector('.reports-container').cloneNode(true);
     cloneContainer.querySelectorAll('#exportPdfBtn,#exportReportBtn').forEach(el=>el.remove());
     document.body.appendChild(cloneContainer);
@@ -311,7 +310,6 @@ document.getElementById('exportPdfBtn').addEventListener('click', async function
 
         pdf.addImage(imgData,'PNG',pageMargin,currentHeight,imgWidth,imgHeight);
 
-        // Add page number at bottom
         const pageNumber = pdf.getCurrentPageInfo().pageNumber;
         pdf.setFontSize(10);
         pdf.text(`Page ${pageNumber}`, pdfWidth - 50, pdfHeight - 10);
@@ -327,3 +325,4 @@ document.getElementById('exportPdfBtn').addEventListener('click', async function
 </body>
 </html>
 @include('admin.footer')
+

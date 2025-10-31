@@ -25,6 +25,7 @@
     .modal-content { background:#112240; margin:5% auto; padding:20px; border:1px solid #FFB600; width:50%; max-width:600px; border-radius:8px; color:white; position:relative; }
     .close { color:#FFB600; float:right; font-size:24px; font-weight:bold; cursor:pointer; }
     .modal input, .modal textarea, .modal select { width:100%; padding:8px; margin:5px 0 15px 0; border-radius:5px; border:none; }
+    .modal input::placeholder, .modal textarea::placeholder { color:#999; font-style:italic; }
     .modal button { background:#FFB600; color:black; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold; }
     @media (max-width: 768px) { .content-wrapper { width:100%; margin-left:0; padding:10px; margin-top:70px; } .modal-content { width:90%; margin-top:30%; } }
   </style>
@@ -116,7 +117,7 @@
                 @csrf
                 @method('PUT')
                 <label>Preferred Date</label>
-                <input type="date" name="preferred_date" value="{{ $booking->preferred_date ?? '' }}">
+                <input type="date" name="preferred_date" value="{{ $booking->preferred_date ?? '' }}" placeholder="Select preferred date">
                 <label>Status</label>
                 <select name="status">
                   <option value="Pending" {{ ($booking->status ?? '')=='Pending'?'selected':'' }}>Pending</option>
@@ -124,11 +125,11 @@
                   <option value="Cancelled" {{ ($booking->status ?? '')=='Cancelled'?'selected':'' }}>Cancelled</option>
                 </select>
                 <label>Notes</label>
-                <textarea name="notes">{{ $booking->notes ?? '' }}</textarea>
+                <textarea name="notes" placeholder="Enter booking notes">{{ $booking->notes ?? '' }}</textarea>
                 <label>Price</label>
-                <input type="number" step="0.01" name="price" value="{{ $booking->price ?? '' }}">
+                <input type="number" step="0.01" name="price" value="{{ $booking->price ?? '' }}" placeholder="Enter price">
                 <label>Duration</label>
-                <input type="text" name="duration" value="{{ $booking->duration ?? '' }}">
+                <input type="text" name="duration" value="{{ $booking->duration ?? '' }}" placeholder="Enter duration (e.g., 2 hours)">
                 <button type="submit">Update</button>
               </form>
             </div>
@@ -163,22 +164,22 @@
       <form action="{{ route('manager.store_service') }}" method="POST">
         @csrf
         <label>Name</label>
-        <input type="text" name="name" required>
+        <input type="text" name="name" placeholder="Enter service name" required>
         <label>Description</label>
-        <textarea name="description"></textarea>
+        <textarea name="description" placeholder="Enter service description"></textarea>
         <label>Price</label>
-        <input type="number" step="0.01" name="price">
+        <input type="number" step="0.01" name="price" placeholder="Enter service price">
         <label>Duration</label>
-        <input type="text" name="duration">
+        <input type="text" name="duration" placeholder="Enter duration (e.g., 1 hour)">
         <label>Available Time</label>
-        <input type="text" name="available_time">
+        <input type="text" name="available_time" placeholder="e.g., 9AM - 5PM">
         <label>Status</label>
         <select name="is_active">
           <option value="1" selected>Active</option>
           <option value="0">Inactive</option>
         </select>
         <label>Category</label>
-        <input type="text" name="category">
+        <input type="text" name="category" placeholder="Enter service category">
         <label>Created By</label>
         <select name="created_by">
           @foreach($users as $user)

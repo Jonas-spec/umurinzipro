@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Device;
+use App\Models\Client;
 use App\Models\Activity;
 use App\Events\ActivityCreated;
 use Illuminate\Support\Facades\Auth;
@@ -135,5 +136,13 @@ class DeviceController extends Controller
             'message' => 'Device deleted successfully.'
         ]);
     }
+
+
+public function edit(Device $device)  // <--- type-hint Device
+{
+    $clients = Client::all();
+    return view('admin.edit_device', compact('device', 'clients'));
+}
+
 
 }

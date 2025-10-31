@@ -26,23 +26,21 @@ class ClientSubscriptionController extends Controller
         $invoices = Invoice::where('client_id', $userId)->orderBy('created_at', 'desc')->get();
 
         $availablePlans = [
-            ['name' => 'Basic', 'price' => 10],
-            ['name' => 'Standard', 'price' => 25],
-            ['name' => 'Premium', 'price' => 50],
+            ['name' => 'Basic', 'price' => 1000], // Example in FRW
+            ['name' => 'Standard', 'price' => 2500],
+            ['name' => 'Premium', 'price' => 5000],
         ];
 
         return view('client.subscription_billing', compact('subscriptions', 'paymentMethods', 'invoices', 'availablePlans'));
     }
 
-    // Show upgrade/downgrade plan page
     public function upgrade()
     {
-        $plans = Subscription::all(); // fetch all available plans
-        $currentPlan = auth()->user()->subscription; // current user's plan
+        $plans = Subscription::all();
+        $currentPlan = auth()->user()->subscription;
         return view('client.upgrade', compact('plans', 'currentPlan'));
     }
 
-    // Remove payment method
     public function removePayment($id)
     {
         $method = auth()->user()->paymentMethods()->findOrFail($id);
@@ -52,7 +50,6 @@ class ClientSubscriptionController extends Controller
                          ->with('success', 'Payment method removed.');
     }
 
-    // Download invoice PDF
     public function downloadInvoice($id)
     {
         $invoice = Invoice::where('id', $id)
@@ -90,12 +87,8 @@ class ClientSubscriptionController extends Controller
         return redirect()->back()->with('success', 'Subscription updated successfully!');
     }
 
-    // --------------------- ADD PAYMENT METHODS ---------------------
-
-    // Add Payment Method
     public function addPaymentMethod(Request $request)
     {
-        // Validate the request
         $request->validate([
             'method' => 'required|string',
             'payment_amount' => 'required|numeric|min:1',
@@ -106,25 +99,20 @@ class ClientSubscriptionController extends Controller
             'last_four' => 'sometimes|required_if:method,card|max:4',
         ]);
 
-        // Create payment record
         $payment = new PaymentMethod();
-        $payment->client_id = auth()->user()->id; // Assuming clients are logged in
+        $payment->client_id = auth()->user()->id;
         $payment->method = $request->method;
         $payment->amount = $request->payment_amount;
-
-        // Optional fields
         $payment->mtn_phone = $request->mtn_phone ?? null;
         $payment->airtel_phone = $request->airtel_phone ?? null;
         $payment->card_bank = $request->card_bank ?? null;
         $payment->bank_account = $request->bank_account ?? null;
         $payment->last_four = $request->last_four ?? null;
-
         $payment->save();
 
         return redirect()->route('client.subscription_billing')->with('success', 'Payment added successfully.');
     }
 
-    // Show the add payment method form
     public function showAddPaymentForm()
     {
         $availableMethods = [
@@ -138,21 +126,16 @@ class ClientSubscriptionController extends Controller
         return view('client.payment_add', compact('availableMethods'));
     }
 
-    // --------------------- EXISTING METHODS CONTINUE ---------------------
-
-    // Remove Payment Method
     public function removePaymentMethod($id)
     {
         $payment = PaymentMethod::where('id', $id)
                     ->where('client_id', auth()->id())
                     ->firstOrFail();
-
         $payment->delete();
 
         return redirect()->back()->with('success', 'Payment method removed successfully!');
     }
 
-    // Process subscription payment
     public function paySubscription(Request $request, $subscriptionId)
     {
         $subscription = Subscription::where('id', $subscriptionId)
@@ -224,55 +207,47 @@ class ClientSubscriptionController extends Controller
     }
 
    public function storePayment(Request $request)
-{
-    $method = $request->input('method');
+   {
+       $method = $request->input('method');
 
-    // Base validation
-    $rules = [
-        'method' => 'required|in:cash,mtn_momo,airtel_money,card,bank',
-        'payment_amount' => 'required|numeric|min:100', // Now required for all
-    ];
+       $rules = [
+           'method' => 'required|in:cash,mtn_momo,airtel_money,card,bank',
+           'payment_amount' => 'required|numeric|min:100', // FRW
+       ];
 
-    // Method-specific validation
-    switch ($method) {
-        case 'mtn_momo':
-            $rules['mtn_phone'] = 'required|string|regex:/^07[0-9]{8}$/';
-            break;
+       switch ($method) {
+           case 'mtn_momo':
+               $rules['mtn_phone'] = 'required|string|regex:/^07[0-9]{8}$/';
+               break;
+           case 'airtel_money':
+               $rules['airtel_phone'] = 'required|string|regex:/^07[0-9]{8}$/';
+               break;
+           case 'card':
+               $rules['card_bank'] = 'required|string|max:100';
+               $rules['last_four'] = 'required|digits:4';
+               break;
+           case 'bank':
+               $rules['bank_name'] = 'required|string|max:100';
+               $rules['account_number'] = 'required|string|max:50';
+               $rules['account_holder'] = 'required|string|max:100';
+               break;
+       }
 
-        case 'airtel_money':
-            $rules['airtel_phone'] = 'required|string|regex:/^07[0-9]{8}$/';
-            break;
+       $validated = $request->validate($rules);
 
-        case 'card':
-            $rules['card_bank'] = 'required|string|max:100';
-            $rules['last_four'] = 'required|digits:4';
-            break;
+       $payment = \App\Models\Payment::create([
+           'invoice_id' => null,
+           'client_id' => auth()->id(),
+           'plan' => 1,
+           'method' => $method,
+           'transaction_id' => 'TXN-' . strtoupper(\Illuminate\Support\Str::random(10)),
+           'payment_amount' => $request->payment_amount,
+           'invoice_path' => '',
+           'status' => 'pending',
+           'paid_at' => null,
+           'meta' => json_encode($request->except('_token','payment_amount')),
+       ]);
 
-        case 'bank':
-            $rules['bank_name'] = 'required|string|max:100';
-            $rules['account_number'] = 'required|string|max:50';
-            $rules['account_holder'] = 'required|string|max:100';
-            break;
-    }
-
-    $validated = $request->validate($rules);
-
-    // Save payment into DB
-    $payment = \App\Models\Payment::create([
-        'invoice_id' => null,
-        'client_id' => auth()->id(),
-        'plan' => 1, // default plan, adjust if needed
-        'method' => $method,
-        'transaction_id' => 'TXN-' . strtoupper(\Illuminate\Support\Str::random(10)),
-        'payment_amount' => $request->payment_amount,
-        'invoice_path' => '',
-        'status' => 'pending', // pending by default
-        'paid_at' => null,
-        'meta' => json_encode($request->except('_token','payment_amount')),
-    ]);
-
-    return back()->with('success', ucfirst($method) . ' payment processed and saved successfully!');
-}
-
-
+       return back()->with('success', ucfirst($method) . ' payment processed and saved successfully!');
+   }
 }

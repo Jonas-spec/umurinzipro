@@ -13,7 +13,7 @@
     /* Reset */
     body, html {
       margin: 0; padding: 0; height: 100%;
-      background: #4f46e5;
+      background: #924FC2;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
       justify-content: center;
@@ -55,7 +55,7 @@
       font-weight: 700;
       margin-bottom: 1.5rem;
       text-align: center;
-      color: #4f46e5;
+      color: #924FC2;
     }
 
     /* Buttons container */
@@ -94,12 +94,12 @@
     }
 
     a.bg-green-600 {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
-      box-shadow: 0 0 12px #4f46e5;
+      box-shadow: 0 0 12px #924FC2;
     }
     a.bg-green-600:hover {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: #0A1128;
     }
 

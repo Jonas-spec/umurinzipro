@@ -8,30 +8,48 @@
         <a href="{{ route('business.index') }}" class="admin-menu-item active">            <i class="fa fa-dashboard"></i>
             <span class="admin-label">Dashboard</span>
         </a>
-        <a href="/clients" class="admin-menu-item">
-            <i class="fa fa-user"></i>
-            <span class="admin-label">Clients</span>
+        
+        <a href="{{ route('business.register_repair') }}" class="admin-menu-item">
+            <i class="fa fa-tools"></i>
+            <span class="admin-label">Register & Repair</span>
         </a>
-        <a href="/businessperson/meetings" class="admin-menu-item">
+
+        <a href="{{ route('business.my_products') }}" class="admin-menu-item">
+            <i class="fa fa-user"></i>
+            <span class="admin-label">My Products</span>
+        </a>
+
+        <a href="{{ route('business.meetings') }}" class="admin-menu-item">
             <i class="fa fa-calendar-alt"></i>
             <span class="admin-label">Meetings</span>
         </a>
-        <a href="/bookings" class="admin-menu-item">
+
+        <a href="{{ route('business.connections.index') }}" class="admin-menu-item">
             <i class="fa fa-calendar-check"></i>
-            <span class="admin-label">Bookings & Services</span>
+            <span class="admin-label">Connections</span>
         </a>
-        <a href="/transactions" class="admin-menu-item">
-            <i class="fa fa-file-invoice-dollar"></i>
-            <span class="admin-label">Invoices & Transactions</span>
+
+         <a href="{{ route('business.subscription_billing') }}" class="admin-menu-item">
+           <i class="fa fa-file-invoice-dollar"></i>
+            <span class="admin-label">Subscriptions $ Billing</span>
         </a>
-        <a href="/learning" class="admin-menu-item">
-            <i class="fa fa-graduation-cap"></i>
+
+        <a href="{{ route('business.e-learning') }}" class="admin-menu-item">
+            <i class="fa fa-chalkboard-teacher"></i>
             <span class="admin-label">Online Learning</span>
         </a>
-        <a href="/feedback" class="admin-menu-item">
-            <i class="fa fa-comments"></i>
-            <span class="admin-label">User Feedback</span>
+
+          <a href="{{ route('business.privacy_security') }}" class="admin-menu-item">
+           <i class="fa fa-shield"></i>
+            <span class="admin-label">Privacy and Security</span>
         </a>
+
+        @if(auth()->user()->role !== 'mediator')
+        <a href="{{ route(strtolower(auth()->user()->role) . '.switch-account') }}" class="admin-menu-item">
+            <i class="fa fa-exchange"></i>
+            <span class="admin-label">Switch Account</span>
+        </a>
+        @endif
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf

@@ -13,7 +13,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     body {
@@ -39,7 +39,7 @@
     .dash-unique-header h1 {
       font-size: 22px;
       font-weight: 600;
-      color: #4f46e5;
+      color: #924FC2;
     }
 
     .username {
@@ -79,7 +79,7 @@
     .dash-unique-card p {
       font-size: 22px;
       font-weight: bold;
-      color: #4f46e5;
+      color: #924FC2;
     }
 
     .dash-unique-charts {
@@ -99,7 +99,7 @@
     .dash-unique-chart-box h4 {
       margin-bottom: 15px;
       font-size: 16px;
-      color: #4f46e5;
+      color: #924FC2;
     }
 
     .dash-unique-product-sell {
@@ -112,7 +112,7 @@
     .dash-unique-product-sell h4 {
       font-size: 18px;
       margin-bottom: 20px;
-      color: #4f46e5;
+      color: #924FC2;
     }
 
     .dash-unique-table-header,

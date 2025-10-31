@@ -15,7 +15,8 @@ class ConnectionController extends Controller
      */
     public function adminConnections()
     {
-        $mediators = Mediator::all(); // Fetch all mediators
+        // Use pagination instead of all() so ->links() works in Blade
+        $mediators = Mediator::paginate(10); 
         return view('admin.connections', compact('mediators'));
     }
 
@@ -44,7 +45,7 @@ class ConnectionController extends Controller
             'approved_by_admin' => 0,
         ]);
 
-        // Optionally, you can log activity
+        // Log activity
         Activity::create([
             'user_id' => Auth::id(),
             'action' => "Added mediator: {$mediator->fullname}",
@@ -101,15 +102,14 @@ class ConnectionController extends Controller
     /**
      * Approve mediator by admin
      */
-   public function approve($id)
-{
-    $mediator = Mediator::findOrFail($id);
-    $mediator->approved_by_admin = 1;
-    $mediator->save();
+    public function approve($id)
+    {
+        $mediator = Mediator::findOrFail($id);
+        $mediator->approved_by_admin = 1;
+        $mediator->save();
 
-    return redirect()->back()->with('success', 'Mediator approved successfully.');
-}
-
+        return redirect()->back()->with('success', 'Mediator approved successfully.');
+    }
 
     /**
      * Optional: View mediator details (for modal)
@@ -119,5 +119,4 @@ class ConnectionController extends Controller
         $mediator = Mediator::findOrFail($id);
         return response()->json($mediator);
     }
-    
 }

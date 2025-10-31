@@ -1,64 +1,118 @@
-@include($role . '.header')
-@include($role . '.sidebar')
-@include($role . '.connect')
+@include('mechanic.header')
+@include('mechanic.sidebar')
 
-<style>
-/* Container */
-.container {
-    width: 80%;
-    margin-left: 240px;
-    margin-top: 50px;
-    padding: 1rem;
-}
-
-/* Headings */
-h1, h2, h3 { font-family: 'Inter', sans-serif; }
-h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
-
-/* Tables */
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-th, td { border: 1px solid #e5e7eb; padding: 0.75rem 1rem; text-align: left; vertical-align: middle; }
-thead tr { background-color: #f3f4f6; }
-tbody tr:hover { background-color: #f9fafb; }
-
-/* Alert messages */
-.bg-green-100 { background-color: #d1fae5; color: #047857; padding: 0.75rem 1rem; border-radius: 0.375rem; margin-bottom: 1.5rem; }
-</style>
-
-
-<div class="container mx-auto px-4 py-6">
-    <h1 class="text-2xl font-bold mb-4">Mechanician Meetings</h1>
+<div class="mechanic-meetings-body">
+    <h2>Published Meetings</h2>
 
     @if($meetings->isEmpty())
-        <div class="bg-red-100 text-red-800 p-4 rounded">No meeting published!</div>
+        <p class="no-meetings">No published meetings available.</p>
     @else
-        <table class="min-w-full bg-white border border-gray-200">
-            <thead>
-                <tr>
-                    <th class="py-2 px-4 border-b">Time</th>
-                    <th class="py-2 px-4 border-b">Link</th>
-                    <th class="py-2 px-4 border-b">Description</th>
-                    <th class="py-2 px-4 border-b">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($meetings as $meeting)
-                <tr>
-                    <td class="py-2 px-4 border-b">{{ $meeting->time }}</td>
-                    <td class="py-2 px-4 border-b">
-                        <a href="{{ $meeting->link }}" target="_blank" class="text-blue-500 underline">
-                            Join Meeting
-                        </a>
-                    </td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->description }}</td>
-                    <td class="py-2 px-4 border-b">{{ $meeting->status }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="meeting-list">
+            @foreach($meetings as $meeting)
+                @php
+                    // Ensure roles is an array
+                    $roles = is_string($meeting->roles) ? json_decode($meeting->roles, true) : $meeting->roles;
+                @endphp
+                <div class="meeting-card">
+                    <div class="meeting-time">
+                        <strong>Time:</strong> {{ $meeting->time }}
+                    </div>
+                    <div class="meeting-description">
+                        {{ $meeting->description ?? 'No description provided.' }}
+                    </div>
+                    <div class="meeting-link">
+                        <a href="{{ $meeting->link }}" target="_blank">Join Meeting</a>
+                    </div>
+                    <div class="meeting-roles">
+                        <small>Visible to: {{ is_array($roles) ? implode(', ', $roles) : $roles }}</small>
+                    </div>
+                </div>
+            @endforeach
+        </div>
     @endif
 </div>
 
+<style>
+.mechanic-meetings-body {
+    width: 80%;
+    margin-left: 240px;
+    margin-top: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
+.mechanic-meetings-body h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
 
-@include($role . '.footer')
+.no-meetings {
+    padding: 15px;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 8px;
+}
+
+.meeting-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.meeting-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.meeting-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.meeting-time {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+.meeting-description {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.meeting-link a {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.meeting-link a:hover {
+    background: #2980b9;
+}
+
+.meeting-roles {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .mechanic-meetings-body {
+        width: 95%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+</style>
+
+@include('mechanic.footer')

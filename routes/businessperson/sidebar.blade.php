@@ -50,6 +50,13 @@
             <span class="admin-label">Reports & Analytics</span>
         </a>
 
+        @if(auth()->user()->role !== 'mediator')
+        <a href="{{ route(strtolower(auth()->user()->role) . '.switch-account') }}" class="admin-menu-item">
+            <i class="fa fa-exchange"></i>
+            <span class="admin-label">Switch Account</span>
+        </a>
+        @endif
+
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline;">
             @csrf
             <button type="submit" class="admin-menu-item bg-transparent border-0 text-left w-full">

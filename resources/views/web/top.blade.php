@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Image Carousel</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
@@ -12,8 +16,10 @@
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
       background: #0A1128;
+      color: #fff;
     }
 
     .section-container {
@@ -65,13 +71,13 @@
 
     .dots {
       text-align: center;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .dot {
-      height: 10px;
-      width: 10px;
-      margin: 0 4px;
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
       background-color: #bbb;
       border-radius: 50%;
       display: inline-block;
@@ -84,33 +90,34 @@
     }
 
     .hero-tagline {
-      font-size: 4.5rem;         /* large font */
-      font-weight: 600;
-      color: white;
+      font-size: 3.5rem;      
+      font-weight: 700;
+      color: #ffffff;
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 1.5rem 1rem 0.5rem 1rem;
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.2;
     }
 
     .hero-subtext {
-      font-size: 1rem;
+      font-size: 1.125rem; /* 18px */
       font-weight: 400;
-      color: white;
+      color: #e6e6e6;
       text-align: center;
       max-width: 800px;
       margin: 0 auto;
       padding: 1rem 1.5rem;
       font-family: 'Inter', sans-serif;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     /* 📱 Smallest screen styles */
     @media (max-width: 600px) {
       .carousel-wrapper {
         height: auto;
-        margin-top:135px;
-        width:100%;
+        margin-top: 120px;
+        width: 100%;
       }
 
       .carousel-container {
@@ -120,12 +127,13 @@
       .hero-tagline {
         font-size: 2rem;
         padding: 1rem;
+        line-height: 1.3;
       }
 
       .hero-subtext {
-        font-size: 0.9rem;
+        font-size: 1rem;
         padding: 0.5rem 1rem;
-        line-height: 1.4;
+        line-height: 1.5;
       }
 
       .dots {
@@ -167,10 +175,12 @@
       <p class="hero-tagline">Secure Your Business <br> & Assets</p>
 
       <p class="hero-subtext">
-      UMURINZI empowers local entrepreneurs with smart tools to streamline sales, monitor stock, <br> and grow customer loyalty — Designed for small businesses <br> across Africa.
+        IVARA empowers local entrepreneurs with smart tools to streamline sales, monitor stock, 
+        and grow customer loyalty — Designed for small businesses across Africa.
       </p>
   </div>
 </div>
+
 <script>
   let currentSlide = 0;
   const slides = document.querySelectorAll('.slide');

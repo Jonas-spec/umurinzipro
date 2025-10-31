@@ -1,3 +1,6 @@
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <footer class="umur-footer">
   <div class="umur-footer-column">
     <h3>IVARA</h3>
@@ -59,6 +62,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  body, .umur-footer, .umur-footer-bottom {
+    font-family: 'Poppins', sans-serif;
+  }
+
   .umur-footer {
     background:#2A2A2A;
     color: #fff;
@@ -66,8 +79,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    font-family: Arial, sans-serif;
-    margin-top:30px;
+    margin-top: 30px;
   }
 
   .umur-footer-column {
@@ -76,8 +88,10 @@
   }
 
   .umur-footer h3 {
-    font-size: 16px;
+    font-size: 18px; 
+    font-weight: 700;
     margin-bottom: 10px;
+    color: rgb(255, 182, 0);
   }
 
   .umur-footer p,
@@ -96,7 +110,7 @@
     border-radius: 2px;
   }
 
-  .umur-footer #sub{
+  .umur-footer #sub {
     padding: 8px 12px;
     background: transparent;
     border: 1px solid #fff;

@@ -4,22 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>IVARA</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', sans-serif;
       padding-top: 70px;
       background-color: #0A1128;
       color: white;
+      font-size: 15px;
+      line-height: 1.6;
     }
 
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
       background-color: #0A1128;
-      border-bottom: 1px solid #eee;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border-bottom: 1px solid #1c243a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
       z-index: 1000;
       height: 70px;
       display: flex;
@@ -32,13 +41,15 @@
     .logo {
       display: flex;
       align-items: center;
-      font-weight: bold;
-      font-size: 20px;
+      font-weight: 700;
+      font-size: 22px;
       color: white;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 1px;
     }
 
     .logo img {
-      height: 30px;
+      height: 32px;
       margin-right: 8px;
     }
 
@@ -52,10 +63,11 @@
     nav a {
       text-decoration: none;
       color: #ccc;
-      font-size: 14px;
-      padding: 8px 12px; /* increased padding for better click area */
-      border-radius: 4px; /* subtle rounding for better UX */
-      transition: 0.2s;
+      font-size: 15px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: 0.25s;
     }
 
     nav a.active {
@@ -66,7 +78,7 @@
     nav a:hover {
       border-bottom: 2px solid white;
       color: orange;
-      background-color: rgba(255, 165, 0, 0.1); /* subtle highlight on hover */
+      background-color: rgba(255, 165, 0, 0.1);
     }
 
     .auth-links {
@@ -75,13 +87,14 @@
     }
 
     .auth-links a {
-      padding: 5px 12px;
+      padding: 6px 14px;
       border: 1px solid #fff;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 14px;
       text-decoration: none;
       color: white;
-      transition: background 0.3s;
+      font-weight: 500;
+      transition: 0.3s;
     }
 
     .auth-links a:hover {
@@ -94,8 +107,8 @@
       color: white;
       border: 1px solid #444;
       border-radius: 4px;
-      padding: 5px 10px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 14px;
     }
 
     main {
@@ -108,6 +121,11 @@
         align-items: flex-start;
         height: auto;
         gap: 10px;
+        padding: 12px 16px;
+      }
+
+      nav {
+        gap: 12px;
       }
 
       .auth-links {
@@ -215,10 +233,7 @@
 
     document.getElementById('logo-text').childNodes[1].textContent = translations[lang].logo;
   }
-
-  
 </script>
-
 
 </body>
 </html>

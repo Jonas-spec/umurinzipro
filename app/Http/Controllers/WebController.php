@@ -7,7 +7,7 @@ use App\Models\Client;
 use App\Models\Device;
 use App\Models\Technician;
 use App\Models\Activity;
-use App\Events\ActivityCreated;
+use App\Events\ActivityCreated;       
 
 class WebController extends Controller
 {
@@ -67,7 +67,7 @@ class WebController extends Controller
             'purchase_date'         => 'nullable|date',
             'warranty_expiry'       => 'nullable|date',
             'location'              => 'nullable|string|max:255',
-            'notes'                 => 'nullable|string',
+            'notes'                 => 'nullable|string',                 
         ]);
 
         $device = Device::create($validated);

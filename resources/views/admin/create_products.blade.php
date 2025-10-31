@@ -17,7 +17,7 @@
   h1 {
     text-align: center;
     font-size: 2rem;
-    color: #4f46e5;
+    color: #924FC2;
     margin-bottom: 20px;
   }
   .product-form {
@@ -46,12 +46,12 @@
   }
   .product-form input:focus,
   .product-form textarea:focus {
-    border-bottom-color: #4f46e5;
+    border-bottom-color: #924FC2;
   }
   .product-form button {
     padding: 10px 18px;
-    background: linear-gradient(135deg, #4f46e5, #ffb74d);
-    color: #4f46e5;
+    background: linear-gradient(135deg, #924FC2, #ffb74d);
+    color: #fff;
     border: none;
     border-radius: 8px;
     font-weight: bold;
@@ -60,8 +60,7 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
   .product-form button:hover {
-    background: linear-gradient(135deg, #4f46e5, #0d2557);
-    color: #4f46e5;
+    background: linear-gradient(135deg, #924FC2, #0d2557);
   }
   table {
     width: 100%;
@@ -78,7 +77,7 @@
     vertical-align: middle;
   }
   th {
-    background: #4f46e5;
+    background: #924FC2;
     color: #fff;
     font-weight: bold;
     font-size: 0.8rem;
@@ -87,7 +86,7 @@
     background: #f4f4f4;
   }
   tr:hover {
-    background: #4f46e5;
+    background: #924FC2;
     color: #fff;
   }
   .actions {
@@ -106,10 +105,10 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
   .actions .edit {
-    background: #4f46e5;
+    background: #924FC2;
     color: #fff;
-    width:60px;
-    height:26px;
+    width: 60px;
+    height: 26px;
   }
   .actions .edit:hover {
     background: #4caf50;
@@ -119,24 +118,12 @@
     background: #e53935;
     color: #fff;
   }
-  .actions .delete:hover {
-    background: #e53935;
-    color: #4f46e5;
-  }
   .actions .publish {
     background: #4caf50;
     color: #fff;
   }
-  .actions .publish:hover {
-    background: #00C853;
-    color: #fff;
-  }
   .actions .unpublish {
     background: #00C853;
-    color: #fff;
-  }
-  .actions .unpublish:hover {
-    background: #ffb74d;
     color: #fff;
   }
   .message {
@@ -210,7 +197,7 @@
       <label for="description">Description</label>
       <textarea name="description" id="description" rows="4" placeholder="Enter product description" required></textarea>
 
-      <label for="price">Price</label>
+      <label for="price">Price (FRW)</label>
       <input type="number" name="price" step="0.01" id="price" placeholder="Enter price" required>
 
       <label for="image">Image</label>
@@ -227,7 +214,7 @@
         <th>Image</th>
         <th>Name</th>
         <th>Description</th>
-        <th>Price</th>
+        <th>Price (FRW)</th>
         <th>Status</th>
         <th>Created At</th>
         <th>Action</th>
@@ -242,7 +229,7 @@
         </td>
         <td>{{ Str::limit($product->name, 20) }}</td>
         <td>{{ Str::limit($product->description, 30) }}</td>
-        <td>${{ $product->price }}</td>
+        <td>{{ number_format($product->price) }} FRW</td>
         <td>{{ $product->status ?? 'Draft' }}</td>
         <td>{{ $product->created_at }}</td>
         <td class="actions">
@@ -281,13 +268,13 @@
       @csrf
       @method('PUT')
       <label for="edit_name">Product Name</label>
-      <input type="text" name="name" id="edit_name" placeholder="Enter product name" required>
+      <input type="text" name="name" id="edit_name" required>
 
       <label for="edit_description">Description</label>
-      <textarea name="description" id="edit_description" rows="4" placeholder="Enter product description" required></textarea>
+      <textarea name="description" id="edit_description" rows="4" required></textarea>
 
-      <label for="edit_price">Price</label>
-      <input type="number" name="price" step="0.01" id="edit_price" placeholder="Enter price" required>
+      <label for="edit_price">Price (FRW)</label>
+      <input type="number" name="price" step="0.01" id="edit_price" required>
 
       <label for="edit_image">Image</label>
       <input type="file" name="image" id="edit_image">

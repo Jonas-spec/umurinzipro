@@ -21,7 +21,7 @@ th { background: #f1f1f1; font-weight: bold; }
 .status-completed { background: #059669; }
 .status-paid { background: #1e40af; }
 
-.btn { background: #4f46e5; color: #fff; padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; margin-right: 5px; }
+.btn { background: #924FC2; color: #fff; padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; margin-right: 5px; }
 .btn:hover { background: #6366f1; }
 .btn-danger { background: #ef4444; }
 .btn-danger:hover { background: #dc2626; }
@@ -129,7 +129,7 @@ th { background: #f1f1f1; font-weight: bold; }
 function showNotification(message, type='success'){
     const notif = document.getElementById('notification');
     notif.innerText = message;
-    notif.style.backgroundColor = type==='success' ? '#059669' : type==='error' ? '#EF4444' : '#4f46e5';
+    notif.style.backgroundColor = type==='success' ? '#059669' : type==='error' ? '#EF4444' : '#924FC2';
     notif.style.display='block';
     setTimeout(()=>{ notif.style.display='none'; }, 4000);
 }

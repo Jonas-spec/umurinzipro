@@ -21,7 +21,7 @@
       padding: 20px;
       box-sizing: border-box;
     }
-    h1 { margin-bottom: 20px; color: #4f46e5; }
+    h1 { margin-bottom: 20px; color: #924FC2; }
     .flex-row {
       display: flex;
       gap: 20px;
@@ -51,7 +51,7 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    .role-item.active { background: #4f46e5; color: white; font-weight: bold; }
+    .role-item.active { background: #924FC2; color: white; font-weight: bold; }
     .permission-item label { margin-left: 10px; }
     .role-item:hover { background: #eef2ff; }
 
@@ -69,7 +69,7 @@
     }
 
     button {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
       border: none;
       border-radius: 5px;
@@ -79,7 +79,7 @@
       transition: background 0.3s ease;
       margin-top: 10px;
     }
-    button:hover { background-color: #4f46e5; }
+    button:hover { background-color: #924FC2; }
 
     .user-result-list {
       border: 1px solid #ccc;

@@ -22,7 +22,7 @@ img { border-radius:5px; max-width:40px; }
 
 /* Publish Button */
 button.toggle { padding:4px 8px; border:none; border-radius:4px; cursor:pointer; transition:0.3s; font-size:12px; }
-button.toggle.published { background:#4f46e5; color:#fff; }
+button.toggle.published { background:#924FC2; color:#fff; }
 button.toggle.unpublished { background:#00C853; color:#fff; }
 button.toggle.published:hover{ background:#00C853; color:#fff; }
 button.toggle.unpublished:hover{ background:#ffb74d; color:#fff; }

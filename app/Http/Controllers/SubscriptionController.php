@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Subscription;
 use App\Models\Payment;
 use App\Models\Profile;
+use Illuminate\Support\Facades\Session;
 
 class SubscriptionController extends Controller
 {
@@ -80,5 +81,22 @@ class SubscriptionController extends Controller
 
         return redirect()->route('client.subscription')
             ->with('success', 'Subscription upgraded successfully.');
+    }
+    public function subscribe(Request $request)
+    {
+        // Validate email
+        $request->validate([
+            'email' => 'required|email|unique:subscriptions,email',
+        ]);
+
+        // Save email to subscriptions table
+        Subscription::create([
+            'email' => $request->email,
+        ]);
+
+        // Set success message
+        Session::flash('success', 'Subscribed successfully!');
+
+        return redirect()->back();
     }
 }

@@ -9,7 +9,7 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef2f7; color:#333; }
 
-  .container { width:90%; max-width:1200px; margin:160px auto 0 auto; padding:40px 0; display:flex; flex-direction:column; gap:40px; }
+  .container { width:90%; max-width:1200px; margin:0px auto 0 auto; padding:40px 0; display:flex; flex-direction:column; gap:40px; }
 
   /* Top Row */
   .top-row {
@@ -119,7 +119,7 @@
 
     <div class="center-section">
       <h2>Contact & Help</h2>
-      <p><i class="fa fa-phone" style="color:white;"></i> <a href="tel:+250788446936">+250788446936</a></p>
+      <p><i class="fa fa-phone" style="color:white;"></i><a href="tel:+250788446936">+250788446936</a></p>
       <p><i class="fa fa-envelope"></i> <a href="mailto:info@ivara.rw">info@ivara.rw</a></p>
       <p>Our team is ready to guide you through any challenges, provide solutions, and ensure your success!</p>
     </div>

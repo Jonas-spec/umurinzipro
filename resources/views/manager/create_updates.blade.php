@@ -24,7 +24,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #4f46e5;
+            border-bottom: 2px solid #924FC2;
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
@@ -144,7 +144,7 @@
         }
 
         form.updates-form button {
-            background-color: #4f46e5;
+            background-color: #924FC2;
             color: #fff;
             border: none;
             border-radius: 6px;

@@ -1,8 +1,12 @@
 @extends('layouts.app')
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    margin-top: 0px;
+    font-family: 'Poppins', sans-serif; /* Changed to Poppins */
+    margin-top: 0;
     padding: 20px;
     background: #fff;
     color: #000;
@@ -10,17 +14,16 @@
 
   .section {
     max-width: 800px;
-    margin: auto;
-    margin-top: 50px;
+    margin: 50px auto 0 auto;
     color: #000;
   }
 
   .label {
     display: flex;
     align-items: center;
-    font-size: 12px;
+    font-size: 18px;
     color: #FCD72B;
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 10px;
     font-family: inherit;
   }
@@ -35,13 +38,13 @@
   }
 
   .heading {
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
     margin-bottom: 20px;
   }
 
   .content {
-    font-size: 16px; /* 🔽 Made text smaller */
+    font-size: 0.95rem; /* slightly smaller for readability */
     line-height: 1.6;
     font-weight: 500;
     transition: opacity 0.3s ease;
@@ -62,16 +65,17 @@
     height: 36px;
     font-size: 18px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
   }
 
   .arrow-btn:hover {
     background: #ddd;
+    transform: translateY(-2px);
   }
 
   @media (max-width: 600px) {
     .content {
-      font-size: 15px; /* 🔽 Also smaller on mobile */
+      font-size: 0.9rem; 
     }
 
     .arrow-btn {
@@ -99,14 +103,11 @@
   const content = document.getElementById("evuba-text");
 
   const textSlides = [
-  `IVARA’s mission is to empower communities by providing reliable, fast, and secure access to essential digital services. We simplify processes and improve everyday efficiency for all users.`,
-
-  `Our vision is to become the leading platform for digital trust and transformation in Africa—supporting growth, collaboration, and empowerment through technology everyone can access.`,
-
-  `We uphold core values of transparency, innovation, and service. At IVARA, we believe in putting people first, building trust, and continuously improving to meet real-world needs.`,
-
-  `Through every feature, IVARA reflects our commitment to accessibility, data protection, and user-centered design—ensuring a secure and dependable experience at every step.`
-   ];
+    `IVARA’s mission is to empower communities by providing reliable, fast, and secure access to essential digital services. We simplify processes and improve everyday efficiency for all users.`,
+    `Our vision is to become the leading platform for digital trust and transformation in Africa—supporting growth, collaboration, and empowerment through technology everyone can access.`,
+    `We uphold core values of transparency, innovation, and service. At IVARA, we believe in putting people first, building trust, and continuously improving to meet real-world needs.`,
+    `Through every feature, IVARA reflects our commitment to accessibility, data protection, and user-centered design—ensuring a secure and dependable experience at every step.`
+  ];
 
   let currentIndex = 0;
 

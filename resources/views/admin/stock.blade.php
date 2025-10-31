@@ -65,7 +65,7 @@
     .card-number {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #4f46e5;
+      color: #924FC2;
       margin-bottom: 8px;
     }
 
@@ -130,7 +130,7 @@
       type: 'bar',
       data: {
         labels: ['Item A','Item B','Item C','Item D'],
-        datasets: [{ label: 'Stock', data: [30,25,40,25], backgroundColor: '#4f46e5' }]
+        datasets: [{ label: 'Stock', data: [30,25,40,25], backgroundColor: '#924FC2' }]
       },
       options: { responsive:true, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true } } }
     });
@@ -138,7 +138,7 @@
     // Inventory Mini Chart
     new Chart(document.getElementById('inventoryMiniChart'), {
       type: 'line',
-      data: { labels:['Mon','Tue','Wed','Thu'], datasets:[{ data:[10,12,8,15], borderColor:'#4f46e5', backgroundColor:'rgba(59,130,246,0.2)', fill:true, tension:0.3 }] },
+      data: { labels:['Mon','Tue','Wed','Thu'], datasets:[{ data:[10,12,8,15], borderColor:'#924FC2', backgroundColor:'rgba(59,130,246,0.2)', fill:true, tension:0.3 }] },
       options: { responsive:true, plugins:{ legend:{ display:false } }, scales:{ y:{ display:false }, x:{ display:false } } }
     });
 
@@ -159,7 +159,7 @@
     // Transactions Main Chart
     new Chart(document.getElementById('transactionsChart'), {
       type: 'doughnut',
-      data: { labels:['Completed','Pending','Failed'], datasets:[{ data:[25,15,5], backgroundColor:['#4f46e5','#facc15','#ef4444'] }] },
+      data: { labels:['Completed','Pending','Failed'], datasets:[{ data:[25,15,5], backgroundColor:['#924FC2','#facc15','#ef4444'] }] },
       options: { responsive:true, plugins:{ legend:{ position:'bottom', labels:{ font:{ size:10 } } } } }
     });
 

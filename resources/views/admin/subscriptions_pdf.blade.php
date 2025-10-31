@@ -6,7 +6,7 @@
     <style>
         table { width:100%; border-collapse: collapse; }
         th, td { border:1px solid #333; padding:5px; text-align:center; }
-        th { background:#4f46e5; color:white; }
+        th { background:#924FC2; color:white; }
     </style>
 </head>
 <body>

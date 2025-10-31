@@ -27,7 +27,7 @@
     }
 
     h1 {
-      color: #4f46e5;
+      color: #924FC2;
       margin-bottom: 20px;
     }
 
@@ -70,7 +70,7 @@
     }
 
     button {
-      background-color: #4f46e5;
+      background-color: #924FC2;
       color: white;
       border: none;
       border-radius: 5px;

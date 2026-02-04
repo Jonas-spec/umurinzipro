@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `umurinzi`
+-- Database: `ivara`
 --
 
 -- --------------------------------------------------------
@@ -181,7 +181,7 @@ CREATE TABLE `clients` (
 
 INSERT INTO `clients` (`id`, `name`, `phone`, `email`, `address`, `city`, `country`, `national_id`, `gender`, `date_of_birth`, `notes`, `created_at`, `updated_at`) VALUES
 (10, 'Kabera', '+250787832490', 'kabera@gmail.com', 'Kigali', 'Nyamirambo', 'Rwanda', '11111111111111111', 'Male', '2025-08-15', 'Good', '2025-08-03 12:11:01', '2025-08-03 12:11:01'),
-(11, 'Girbert', '+25078782323', 'gilbert@gmail.com', 'Kigali', 'Nyamirambo', 'Rwanda', '11111111111111111', 'Male', '2025-07-31', 'Umurinzi Services', '2025-08-03 16:29:12', '2025-08-03 16:29:12'),
+(11, 'Girbert', '+25078782323', 'gilbert@gmail.com', 'Kigali', 'Nyamirambo', 'Rwanda', '11111111111111111', 'Male', '2025-07-31', 'Ivara Services', '2025-08-03 16:29:12', '2025-08-03 16:29:12'),
 (12, 'Umwiza Umwali', '+250787832490', 'umu@gmail.com', 'Kigali Nyamirambo', 'Kigali, Kigali City, Rwanda', 'Rwanda', '122000035336633', 'Female', '2025-08-21', 'Keep it safe', '2025-08-10 16:23:28', '2025-08-10 16:23:28'),
 (13, 'Umuhoza Dianne', '787832490', 'umuhoza@gmail.com', 'Kigali-Nyamirambo', 'Kigali', 'Rwanda', '111122233322211111', 'Female', '2022-06-09', 'Phone repair', '2025-08-12 19:30:00', '2025-08-12 19:30:00');
 

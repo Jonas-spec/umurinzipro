@@ -37,7 +37,7 @@ class MediatorController extends Controller
                                  ->get();
 
         // Bookings overview (monthly)
-        $bookingsByMonth = Booking::selectRaw('MONTH(preferred_date) as month, COUNT(*) as count')
+        $bookingsByMonth = Booking::selectRaw("strftime('%m', preferred_date) as month, COUNT(*) as count")
                                   ->where('assigned_id', $mediator_id)
                                   ->groupBy('month')
                                   ->pluck('count', 'month')
@@ -46,7 +46,8 @@ class MediatorController extends Controller
         $months = range(1, 7); // Jan-Jul
         $bookingsData = [];
         foreach ($months as $m) {
-            $bookingsData[] = $bookingsByMonth[$m] ?? 0;
+            $monthKey = str_pad($m, 2, '0', STR_PAD_LEFT); // Convert 1 to "01", 2 to "02", etc.
+            $bookingsData[] = $bookingsByMonth[$monthKey] ?? 0;
         }
 
         // Notification reach chart

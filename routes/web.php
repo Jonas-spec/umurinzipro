@@ -362,14 +362,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 
-// Admin dashboard rout
-Route::get('admin/index', function () {
-    return view('admin.index');
+// Admin dashboard routes
+Route::get('/admin', function () {
+    return redirect('/admin/index');
 });
 Route::get('/admin/index', [AdminController::class, 'dashboard'])
     ->name('admin.dashboard')
     ->middleware('auth');
-Route::get('/admin/index', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
 
 Route::middleware(['auth'])->group(function () {
@@ -378,9 +377,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/auth/register2', fn() => view('auth.register2'))->name('register2');
 
 });
-Route::get('/admin/users', [UserController::class, 'index'])
-    ->name('admin.users')
-    ->middleware('auth');
 
 
 //
@@ -629,7 +625,6 @@ Route::view('/index', 'web.index')->name('index');
 Route::view('/aboutus', 'web.aboutus')->name('aboutus');
 Route::view('/support', 'web.support')->name('support');
 Route::view('/products', 'web.products')->name('products');
-Route::view('/team', 'web.team')->name('team');
 Route::get('/team', [TeamController::class, 'index'])->name('team');
 
 
@@ -852,9 +847,6 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/register', [RegisteredUserController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisteredUserController::class, 'register'])->name('register.submit');
 Route::get('/register2', [RegisteredUserController::class, 'showRegister2'])->name('auth.register2');
-
-// Optional: Login route if not already defined
-Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLogin'])->name('login');
 
 // Login Routes
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

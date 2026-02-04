@@ -55,7 +55,7 @@
 </footer>
 
 <div class="umur-footer-bottom">
-  © Copyright UMURINZI 2022. All rights reserved
+  © Copyright IVARA 2022. All rights reserved
 </div>
 
 <!-- Font Awesome for icons -->

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UMURINZI CTA</title>
+  <title>Ivara CTA</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     body {
@@ -11,25 +11,25 @@
       padding: 0;
     }
 
-    .umurunzi-cta-section {
+    .ivara-cta-section {
       position: absolute;         /* Float near sidebar */
       top: 200px;                 /* Distance from top */
       left: 85px;                 /* Distance from left */
       max-width: 150px;
-      animation: umurunzi-slideIn 1s ease-out forwards;
+      animation: ivara-slideIn 1s ease-out forwards;
       opacity: 0;
       transition: transform 0.3s ease-in-out;
       z-index: 10;                /* On top of content */
     }
 
-    .umurunzi-cta-section img {
+    .ivara-cta-section img {
       width: 100%;
       height: auto;
       display: block;
       border-radius: 8px;
     }
 
-    @keyframes umurunzi-slideIn {
+    @keyframes ivara-slideIn {
       from {
         transform: translateX(-50px);
         opacity: 0;
@@ -41,22 +41,22 @@
     }
 
     @media (max-width: 600px) {
-      .umurunzi-cta-section {
+      .ivara-cta-section {
         display: none !important;  /* Hide on small screens */
       }
     }
   </style>
 </head>
 <body>
-  <!-- UMURINZI CTA Block -->
-  <div class="umurunzi-cta-section" id="umurunzi">
-    <img src="{{ asset('images/arrows.png') }}" alt="UMURINZI CONNECT NOW" />
+  <!-- Ivara CTA Block -->
+  <div class="ivara-cta-section" id="ivara">
+    <img src="{{ asset('images/arrows.png') }}" alt="Ivara CONNECT NOW" />
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      const umurunziSection = document.getElementById("umurunzi");
-      umurunziSection.style.opacity = "1";
+      const ivaraSection = document.getElementById("ivara");
+      ivaraSection.style.opacity = "1";
     });
   </script>
 </body>
